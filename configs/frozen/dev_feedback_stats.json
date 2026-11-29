@@ -1,0 +1,30 @@
+{
+  "zhuoer_dev_C1": {
+    "episodes": 16,
+    "feedback_rounds": 85,
+    "rounds_with_filter_trigger": 8,
+    "rounds_with_visible_feedback_change": 8,
+    "filtered_events": 8
+  },
+  "zhuoer_dev_C2": {
+    "episodes": 16,
+    "feedback_rounds": 83,
+    "rounds_with_filter_trigger": 5,
+    "rounds_with_visible_feedback_change": 5,
+    "filtered_events": 5
+  },
+  "zhuoer_dev_C3": {
+    "episodes": 16,
+    "feedback_rounds": 83,
+    "rounds_with_filter_trigger": 5,
+    "rounds_with_visible_feedback_change": 5,
+    "filtered_events": 5
+  },
+  "zhuoer_dev_D": {
+    "episodes": 16,
+    "feedback_rounds": 83,
+    "rounds_with_filter_trigger": 0,
+    "rounds_with_visible_feedback_change": 0,
+    "filtered_events": 0
+  }
+}
