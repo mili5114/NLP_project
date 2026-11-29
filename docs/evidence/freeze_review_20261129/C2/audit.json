@@ -1,0 +1,89 @@
+{
+  "complete": true,
+  "condition_mismatch_slots": [],
+  "conditions": [
+    "C"
+  ],
+  "config_by_condition": {
+    "C": [
+      "1be913f0b5aff3cb3a3e6e1e22f2505e1f9b6fe4e23723bebd211722561ab39c"
+    ]
+  },
+  "duplicate_slots": [],
+  "errors": [],
+  "expected_slot_count": 16,
+  "expected_slots": [
+    "message_decoder/maximum_value_decoding|C",
+    "message_decoder/multi_step_decoding_challenge|C",
+    "message_decoder/specific_decoded_character|C",
+    "trade_calculator/bulk_trade_quantity_discount|C",
+    "trade_calculator/interstellar_trade_transaction|C",
+    "trade_calculator/optimizing_bulk_purchase_discounts|C",
+    "travel_itinerary_planning/adventure_trip|C",
+    "travel_itinerary_planning/cheapest_new_york_trip|C",
+    "travel_itinerary_planning/multi_city_business_trip|C",
+    "travel_itinerary_planning/new_york_trip_with_specific_preferences|C",
+    "web_browsing/email_of_allison_hill|C",
+    "web_browsing/expertise_of_allison_hill|C",
+    "web_browsing/people_in_sales|C",
+    "web_browsing/price_of_legendary_potion|C",
+    "web_browsing/price_of_legendary_wand|C",
+    "web_browsing/total_price_of_selected_items_0|C"
+  ],
+  "expected_task_count": 16,
+  "final_answer_semantics": "produced_final_answer marks the call whose output is the final Answer (interaction turn, 384 cap); is_final_answer_turn marks the dedicated final-only turn after budget exhaustion (128 cap, no tools). Pending A's real turns schema; map fields once in turns_reader.",
+  "formal_version_checks": true,
+  "input_fingerprint": "aeec5fce7c5bf0fc30ce5500e7141791a6b5207b057a21eb73dc10a5aea7bb5c",
+  "missing_slots": [],
+  "mode": "formal",
+  "owner_hints": {
+    "A": "trajectory_path, turns.jsonl fields, token usage, versions in manifest/episode",
+    "B": "condition config, frozen commit/config_sha256, method-side feedback metadata",
+    "C": "reference file, explicit synthetic expectation set, offline aggregation"
+  },
+  "recorded_failures": [],
+  "recorded_slot_count": 16,
+  "recorded_slots": [
+    "message_decoder/maximum_value_decoding|C",
+    "message_decoder/multi_step_decoding_challenge|C",
+    "message_decoder/specific_decoded_character|C",
+    "trade_calculator/bulk_trade_quantity_discount|C",
+    "trade_calculator/interstellar_trade_transaction|C",
+    "trade_calculator/optimizing_bulk_purchase_discounts|C",
+    "travel_itinerary_planning/adventure_trip|C",
+    "travel_itinerary_planning/cheapest_new_york_trip|C",
+    "travel_itinerary_planning/multi_city_business_trip|C",
+    "travel_itinerary_planning/new_york_trip_with_specific_preferences|C",
+    "web_browsing/email_of_allison_hill|C",
+    "web_browsing/expertise_of_allison_hill|C",
+    "web_browsing/people_in_sales|C",
+    "web_browsing/price_of_legendary_potion|C",
+    "web_browsing/price_of_legendary_wand|C",
+    "web_browsing/total_price_of_selected_items_0|C"
+  ],
+  "run_ids": [
+    "DEV-C-message_decoder_maximum_value_decoding-s4051",
+    "DEV-C-message_decoder_multi_step_decoding_challenge-s4051",
+    "DEV-C-message_decoder_specific_decoded_character-s4051",
+    "DEV-C-trade_calculator_bulk_trade_quantity_discount-s4051",
+    "DEV-C-trade_calculator_interstellar_trade_transaction-s4051",
+    "DEV-C-trade_calculator_optimizing_bulk_purchase_discounts-s4051",
+    "DEV-C-travel_itinerary_planning_adventure_trip-s4051",
+    "DEV-C-travel_itinerary_planning_cheapest_new_york_trip-s4051",
+    "DEV-C-travel_itinerary_planning_multi_city_business_trip-s4051",
+    "DEV-C-travel_itinerary_planning_new_york_trip_with_specific_preferences-s4051",
+    "DEV-C-web_browsing_email_of_allison_hill-s4051",
+    "DEV-C-web_browsing_expertise_of_allison_hill-s4051",
+    "DEV-C-web_browsing_people_in_sales-s4051",
+    "DEV-C-web_browsing_price_of_legendary_potion-s4051",
+    "DEV-C-web_browsing_price_of_legendary_wand-s4051",
+    "DEV-C-web_browsing_total_price_of_selected_items_0-s4051"
+  ],
+  "split": "DEV",
+  "status": "PASS",
+  "synthetic": false,
+  "unknown_task_slots": [],
+  "unverifiable": [],
+  "warnings": [],
+  "wrong_split_slots": []
+}

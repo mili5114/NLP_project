@@ -115,3 +115,7 @@ python scripts/plot_results.py --summary results/synthetic/summary.json \
 ## 2026-11-27：B 方法初步交接核验
 
 独立检查 PR #4 a02fdd9，隔离运行 B 方法/runner 与 C 测试共 145 项通过，补 6 个候选 × 条件 CPU 接入样例并经 C adapter / 工具审计，回放 v5 的 219 条反馈生成候选触发与可见变化统计。撰写 C_B_METHOD_REVIEW_20261127.md，保留验证脚本与回执。未改 B 实现，未替 B 选阈值，未运行 GPU/EVAL。
+
+## 2026-11-29：冻结验收与正式 EVAL 启动准备
+
+独立核验四候选/消融共64条 DEV，重跑审计、离线评分、绑定汇总；重建334条动作反馈并比对文本及元数据；确认固定运行代码、课程字节、C2方法和各条件 hash，以及候选选择规则。145项CPU测试通过，公开验收证据归档。准备隔离checkout、版本/模型预检、唯一输出目录和四条件提交回执的EVAL启动脚本（bash -n通过）。SSH主机身份校验未满足，未投GPU/EVAL，不把准备当作实际运行。
