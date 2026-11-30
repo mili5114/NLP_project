@@ -15,6 +15,26 @@ C has one more success than B and 1.53% lower mean input tokens. However, D has 
 
 Figures: [success rate](../figures/eval_freeze_v1/success_rate.png), [tokens](../figures/eval_freeze_v1/token_cost.png), [paired outcomes](../figures/eval_freeze_v1/paired_outcomes.png); each also has a PDF. Source tables and exact values: docs/evidence/eval_freeze_v1_20261130/.
 
+## Category and execution-cost breakdown
+
+| Category (tasks) | A correct | B correct | C correct | D correct |
+|---|---:|---:|---:|---:|
+| Message decoder (2) | 1/2 | 1/2 | 2/2 | 2/2 |
+| Trade calculator (5) | 3/5 | 4/5 | 4/5 | 4/5 |
+| Travel planning (9) | 6/9 | 8/9 | 8/9 | 9/9 |
+| Web browsing (11) | 9/11 | 9/11 | 9/11 | 9/11 |
+
+These are success-rate numerators/denominators on small, unequal category sets; the one-task C/B gain lies in message decoding and the one-task C/D loss lies in travel. Do not average category percentages to obtain the overall task-weighted success rate. Full category metrics: category_summary.csv in the evidence directory.
+
+| Condition | Mean tool executions/task | Mean task wall seconds | Sum task wall seconds | Logged peak GPU memory (GB) |
+|---|---:|---:|---:|---:|
+| A | 10.93 | 39.93 | 1078.046 | 9.39 |
+| B | 7.52 | 29.25 | 789.789 | 9.73 |
+| C | 7.41 | 28.44 | 767.924 | 9.72 |
+| D | 7.33 | 29.53 | 797.176 | 9.72 |
+
+Peak memory is the backend-reported peak from each raw job stdout, not a separately sampled system-wide measurement. Task wall time includes recorded online execution/feedback time but excludes model loading and job warmup; the latter belong in the job resource ledger. Feedback-only processing time was not separately instrumented, so its marginal cost cannot be isolated. Job durations and task wall sums are different quantities.
+
 ## Paired outcomes and cases
 
 C versus B: 22 both correct, one C-only correct, zero B-only correct, four both wrong. C versus D: 23 both correct, zero C-only correct, one D-only correct, three both wrong. Each comparison has only one discordant task; no statistical superiority claim is warranted from these counts. Task-level input savings are not uniform.
@@ -39,3 +59,7 @@ Online records use HPC absolute paths. C retained the originals and made a local
 The four formal jobs are 14210032–14210035, one A40 each. WorkBuddy reports active durations 19m28s, 14m37s, 13m48s and 13m39s: 1.026 GPU-hours total, including job startup/warmup. This is a reported formal-job subtotal, not independently retrieved sacct evidence or total project cost; add preparation/verification/failed active jobs without double counting. Queue time is reported separately and is not GPU compute time. Host fingerprint comparison inside the same SSH session is not independent server authentication.
 
 Limitations include one model, one seed, 27 fixed tasks, feedback truncation, same-process execution and limited discordant pairs. DEV results and legacy EVAL/DEV v4 remain separate from this formal batch. Do not retune after EVAL. The final report must still be assembled with the setup/method sections and references within the course page limit.
+
+## Small future experiment
+
+On a new development split, retain a compact tool-name/argument label when suppressing duplicate return bodies, and compare it with the frozen renderer under the same budgets. Measure both association errors and whole-trajectory input tokens. This is a future proposal, not an additional candidate tested on the current EVAL.

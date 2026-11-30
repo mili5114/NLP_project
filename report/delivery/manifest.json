@@ -1,0 +1,142 @@
+{
+  "date": "2026-11-30",
+  "scope": "C presentation and audited public results",
+  "batch": "eval_freeze_v1_20261130_020552",
+  "runner_commit": "a02fdd9bd122238ad925e93c03135d3eaf9c26ba",
+  "open_items": [
+    "course poster size and registered author names",
+    "TA demo/recording format",
+    "B final report assembly",
+    "original environment verification and complete resource ledger attachments"
+  ],
+  "files": [
+    {
+      "path": "docs/evidence/eval_freeze_v1_20261130/audit.json",
+      "sha256": "17039dbe68d766fc777681e2a4227f83dea3142306aa7b8207fc807b31b0560f"
+    },
+    {
+      "path": "docs/evidence/eval_freeze_v1_20261130/cases.json",
+      "sha256": "fa281bde8ee4944b671134c572404849c3ab8fe4fee98a7ff2c73298aca04900"
+    },
+    {
+      "path": "docs/evidence/eval_freeze_v1_20261130/category_summary.csv",
+      "sha256": "819d426fed6fe3a715bc3ca34403e50161b2e2c870b46e805f9e3ce739732af3"
+    },
+    {
+      "path": "docs/evidence/eval_freeze_v1_20261130/condition_summary.csv",
+      "sha256": "fc1f37a5dd0e93e7d209d06df26fa5edf61f4455982ca3c2a53faf2101aa9b16"
+    },
+    {
+      "path": "docs/evidence/eval_freeze_v1_20261130/map_paths.py",
+      "sha256": "71f66b1baa5366cc377a69d1584f37ee40238b6df362329cb94494383d205811"
+    },
+    {
+      "path": "docs/evidence/eval_freeze_v1_20261130/paired_C_vs_B.csv",
+      "sha256": "6a71a7048664942336d12ffa5d6ccd653620ece9f8cedbd69144a9c36290b78b"
+    },
+    {
+      "path": "docs/evidence/eval_freeze_v1_20261130/paired_C_vs_D.csv",
+      "sha256": "e5aaaebf72144f3b40c51e12f28dd1e66c5a8eff8f6a953e8df824d40bce3417"
+    },
+    {
+      "path": "docs/evidence/eval_freeze_v1_20261130/per_task.csv",
+      "sha256": "f8af6f641b2b480e7b9f71281e0bce6a9d4f7da36c0e4e5a3b6857f9cb779f4d"
+    },
+    {
+      "path": "docs/evidence/eval_freeze_v1_20261130/sources.json",
+      "sha256": "45d49dffb7a71b5190ca7d11b1a09f38309078e61b2f84cf64f39fed1484fb81"
+    },
+    {
+      "path": "docs/evidence/eval_freeze_v1_20261130/summary.json",
+      "sha256": "6e86703e3e79fe1ccc680442fe9160a83093fc0bd106afd2ac2d5b2d9a19c776"
+    },
+    {
+      "path": "docs/evidence/eval_freeze_v1_20261130/verification.json",
+      "sha256": "eb29384cac4f60eb6d4c4b16494f1f483d260c975af913c0e5edcfc65f25f729"
+    },
+    {
+      "path": "docs/evidence/eval_freeze_v1_20261130/verify.py",
+      "sha256": "89d38504d4d5df6c6bc89f470913e457210a3544116ae06aa98ff671a936f557"
+    },
+    {
+      "path": "report/delivery/README.md",
+      "sha256": "0251d1ba55f52e8ca858a68dbf0151b8935ebe66f043ef4252ebf1c8dc3bd824"
+    },
+    {
+      "path": "report/demo/build_backup.py",
+      "sha256": "5ca1151c3ba990611f21c808e68a1a4275fbabcbb99af5b8e5838221cef5c7ff"
+    },
+    {
+      "path": "report/demo/build_demo.py",
+      "sha256": "f4a203b98e6a24a9311225681427292342b40049baa9854c24b258c447b4bfe8"
+    },
+    {
+      "path": "report/demo/C_interview_notes.md",
+      "sha256": "2bceced37c75d14fe997ab92dd413a24cb546372fc43d39ff5f5c54a40be180e"
+    },
+    {
+      "path": "report/demo/case_analysis.md",
+      "sha256": "7170494132e185f745c00740ed413f286f35bacc175a3a1313386c67892525d2"
+    },
+    {
+      "path": "report/demo/index.html",
+      "sha256": "ba328b5c69a2f59806d30e5176580716fc79817fa9d943f22efaa5575c4e66f5"
+    },
+    {
+      "path": "report/demo/preview.png",
+      "sha256": "4ecbc00dee8103a0998c8ac7e4c66a8e311122ebca052a3fd7837831d97a70a0"
+    },
+    {
+      "path": "report/demo/speaker_notes.md",
+      "sha256": "f7426433259a2dc4d3af096b254c589e884f4645152b2ccf1c0ddc9ad1ee643f"
+    },
+    {
+      "path": "report/demo/static_backup.pdf",
+      "sha256": "9cabfb686c82f0ea3b1878f225f6c50e2aa6b0b2a3edca59426660b0ec025fb9"
+    },
+    {
+      "path": "report/demo/template.html",
+      "sha256": "8a4015f42457014306aedfcb132bce1b9df33a999f7b963d69da512b7cae1d1e"
+    },
+    {
+      "path": "report/figures/eval_freeze_v1/paired_outcomes.pdf",
+      "sha256": "604cd34e8325eadaa6e3389d8a88f7f81664b509727698b478dfaa7f091a9f56"
+    },
+    {
+      "path": "report/figures/eval_freeze_v1/paired_outcomes.png",
+      "sha256": "7e10b9ea65a399245c17f4ba383b072eb5922e947d46a8c71f3dd757efca69d8"
+    },
+    {
+      "path": "report/figures/eval_freeze_v1/success_rate.pdf",
+      "sha256": "722e95aa902527fd03d97ed468341d05e7ca9af882b1eeac43c6edec0d949b8b"
+    },
+    {
+      "path": "report/figures/eval_freeze_v1/success_rate.png",
+      "sha256": "8e0939cf89aaa3d7adb6c58a3999e716c376a1e41e530d549c5febf89ae58f06"
+    },
+    {
+      "path": "report/figures/eval_freeze_v1/token_cost.pdf",
+      "sha256": "2773e3aa82d822175c3d31b88e0f24739e8435bc66a8e91d096ce6da3c5706ad"
+    },
+    {
+      "path": "report/figures/eval_freeze_v1/token_cost.png",
+      "sha256": "ecf1a53cc846b4df2cf3eb1a7c52e154650c4cc7a3540a323d9f93a053153fa6"
+    },
+    {
+      "path": "report/poster/build_poster.py",
+      "sha256": "a1d3d2573a25cfbdb754b3bdb1d206aeb9e3db60ee126a09ecec158eae6cd7f1"
+    },
+    {
+      "path": "report/poster/preview.png",
+      "sha256": "f855bf5c151f6dc47e63c13d1e1928110cbb697499299e49be51de9115a2f5bf"
+    },
+    {
+      "path": "report/poster.pdf",
+      "sha256": "6e286a4db3923c8e2d45619e29878697f191128b7db48b2a556537fc3f24bb1d"
+    },
+    {
+      "path": "report/sections/03_results.md",
+      "sha256": "5b13587f781cebf06e643e97e46f7e56189529465781b4ddbc37e04c1fb11ca0"
+    }
+  ]
+}

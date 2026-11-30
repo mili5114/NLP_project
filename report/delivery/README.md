@@ -1,0 +1,36 @@
+# C 最终交接入口（2026-11-30）
+
+## 可以直接使用的成品
+
+| 用途 | 文件 | 使用方式 |
+|---|---|---|
+| 海报PDF | report/poster.pdf | 当前A1横版；可缩放。课程尺寸/模板未明确，不能据此直接下单打印 |
+| 可编辑海报源 | report/poster/build_poster.py | 修改文本/尺寸/作者显示后重新导出；数据来自正式CSV |
+| 真实轨迹demo | report/demo/index.html | 双击离线打开，无GPU、服务器、CDN或参考答案 |
+| Demo源 | report/demo/template.html + build_demo.py | 修改模板后运行python report/demo/build_demo.py |
+| 静态备份 | report/demo/static_backup.pdf | 无交互时展示摘要和配对证据 |
+| 讲稿/操作卡 | report/demo/speaker_notes.md | 英文核心稿+中文理解稿，短/长排练版本 |
+| 案例证据 | report/demo/case_analysis.md | 6个案例，含工具返回/反馈/后续动作短摘录和原始路径 |
+| C面试准备 | report/demo/C_interview_notes.md | 真实数字追溯、代码解释与练习 |
+| 正式结果章节 | report/sections/03_results.md | B整合至六页以内正文报告 |
+| 图表与源表 | report/figures/eval_freeze_v1/；docs/evidence/eval_freeze_v1_20261130/ | PNG/PDF、每任务/配对/类别结果 |
+
+## 已检查
+
+Poster已渲染并视觉检查，修正文本越界；PDF一页A1横版。Demo六案例、前后切换、末轮边界、390px窄屏和浏览器JS错误检查通过。没有内嵌私有reference；所有展示来自已公开的正式轨迹和独立评分标记。Demo明确标注recorded replay，不是现场推理。
+
+## 团队仍需完成的收尾
+
+- B负责最终报告PDF及源文件组装，正文≤6页（参考/附录除外）；A/B确认各自章节、贡献署名。
+- 海报目前使用已知GitHub标识与C姓名；正式提交前换成课程登记姓名/学号并由三人确认。尺寸、展示时长、是否允许仅回放/录屏以TA说明为准；本包没有未经实录的视频。
+- WorkBuddy补存已有GPU验证/环境锁比较原始日志，以及sacct导出（含所有开发/失败/预热成本）；不重新跑来补好看数字。
+- 正式作业报告时长合计3692秒=1.026单卡GPU小时，只是正式四作业小计。不是整项目GPU预算账目。
+- 最终提交人核对课程平台所需格式、截止日期；不要把本文件当已经上传课程系统。GitHub PR合并也尚需团队实际执行。
+
+## 结论统一口径
+
+A/B/C/D成功19/22/23/24。C相对B输入token低1.53%，相对D低1.24%，但比D少成功1题。DEV选定C2不因EVAL中D更高而改选。主张可复现的公平比较和观察到的质量/成本取舍，不宣称全面提升。
+
+## 重建和便携包
+
+海报/静态备份构建需要Python reportlab（本次使用Codex bundled Python），demo构建只需要标准库和完整仓库原始轨迹。便携包C_delivery_20261130.zip包含已生成的PDF/HTML/讲稿和公开证据；解压后直接打开report/demo/index.html即可回放。源文件重建仍需完整仓库。包由scripts/build_C_delivery.py生成，公开文件hash在manifest.json中；zip本身不作为唯一原始证据。
