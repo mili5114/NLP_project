@@ -1,0 +1,6 @@
+JobID|JobName|State|Start|End|Elapsed|AllocTRES
+14153611|a-zhuoer-c1-pilot|COMPLETED|2026-11-27T04:40:50|2026-11-27T04:42:18|00:01:28|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1
+14194165|a-zhuoer-dev-c1|COMPLETED|2026-11-29T16:51:23|2026-11-29T17:02:09|00:10:46|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1
+14194166|a-zhuoer-dev-c2|COMPLETED|2026-11-29T17:54:11|2026-11-29T18:05:13|00:11:02|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1
+14194167|a-zhuoer-dev-c3|COMPLETED|2026-11-29T17:58:38|2026-11-29T18:08:21|00:09:43|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1
+14199243|a-zhuoer-dev-d|COMPLETED|2026-11-29T18:30:46|2026-11-29T18:41:15|00:10:29|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1
