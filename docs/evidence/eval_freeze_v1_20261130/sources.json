@@ -1,0 +1,1082 @@
+[
+  {
+    "task_id": "message_decoder/length_based_decoding_puzzle",
+    "condition": "A",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/A/message_decoder_length_based_decoding_puzzle_EVAL-A-message_decoder_length_based_decoding_puzzle-s4051/episode.json",
+    "sha256": {
+      "episode.json": "102d0ce80e4f10aebf7d0ff339ba321d7d2780e2eaed11958827894a5b6f1763",
+      "manifest.json": "cd08ec204c100b8761d340446973144cbd1cd0bc48c6be8f9ddd4ff0ab7c169e",
+      "turns.jsonl": "a3c59a673d8da5af50703025c682dc13b15f8c5633ab8ffce9eee0c7a6de7107"
+    }
+  },
+  {
+    "task_id": "message_decoder/shortest_caesar_decoded_message",
+    "condition": "A",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/A/message_decoder_shortest_caesar_decoded_message_EVAL-A-message_decoder_shortest_caesar_decoded_message-s4051/episode.json",
+    "sha256": {
+      "episode.json": "dc05f4c3993a35ae162340a6c11ea8cd5363c5fe6b61a46b81bf37f127722a85",
+      "manifest.json": "6c063ac60d5be0cb6e4457bfc7d804efcb02d2364d1939ffe7e05f7f0b167994",
+      "turns.jsonl": "545596d48b225bcd830c0721847ec446e19fffa2def0f59ddd3efee30cf5862c"
+    }
+  },
+  {
+    "task_id": "trade_calculator/comparative_profit_analysis",
+    "condition": "A",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/A/trade_calculator_comparative_profit_analysis_EVAL-A-trade_calculator_comparative_profit_analysis-s4051/episode.json",
+    "sha256": {
+      "episode.json": "3b73bcdb36b2326836ae940725e634bfdaebbc5024303d84185b35ac3a9c0e2e",
+      "manifest.json": "4d2fdee5ae57e180a3eb2634c0f92ae5a4e9c8118d68e26e96c7779953d08638",
+      "turns.jsonl": "0c1506071437c65844e3dd86b84d4d71650d569b8ba47d45138c43f0640ed4e6"
+    }
+  },
+  {
+    "task_id": "trade_calculator/currency_fluctuation_hedging",
+    "condition": "A",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/A/trade_calculator_currency_fluctuation_hedging_EVAL-A-trade_calculator_currency_fluctuation_hedging-s4051/episode.json",
+    "sha256": {
+      "episode.json": "9f0ba79e22ff533b8484261b3d8a603932ebb3f3460a2998d3ba683a5502762d",
+      "manifest.json": "fce958c1356a4d18a05edf306c9d7681ae5be7efbca121898bf0ca5d3ce3bb9d",
+      "turns.jsonl": "4b129d8656ab7054c52edb6311a91514fcb4be21c7def51a8866c61925ce61b9"
+    }
+  },
+  {
+    "task_id": "trade_calculator/optimal_trade_route_multiple_commodities",
+    "condition": "A",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/A/trade_calculator_optimal_trade_route_multiple_commodities_EVAL-A-trade_calculator_optimal_trade_route_multiple_commoditi/episode.json",
+    "sha256": {
+      "episode.json": "580c007482d2708c7c952a6e1048ac570b748ad91096639508034fd11c8c501d",
+      "manifest.json": "93a433d9c6e9680b95c417a0d4009797f81384b8ca549ff311afb72933b08570",
+      "turns.jsonl": "8512e5fbdf30cf8314832490783c553f7d7b1e8e843277dc26a3d3c83b18463e"
+    }
+  },
+  {
+    "task_id": "trade_calculator/taxed_commodity_export",
+    "condition": "A",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/A/trade_calculator_taxed_commodity_export_EVAL-A-trade_calculator_taxed_commodity_export-s4051/episode.json",
+    "sha256": {
+      "episode.json": "8dcabb5f39ab79ad8b1bf8d2ec5935078403e8d3f259306a8debd8cea6c01234",
+      "manifest.json": "969ec929773db08e06a1e374804fb5cb71e825ccb8df66d1e62d1c75efb7829f",
+      "turns.jsonl": "c2246d66c4602ae73cf98bf66d5a2eb9908441d7e48e0a5acd4ec3735ec9692b"
+    }
+  },
+  {
+    "task_id": "trade_calculator/variable_tariff_profit_maximization",
+    "condition": "A",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/A/trade_calculator_variable_tariff_profit_maximization_EVAL-A-trade_calculator_variable_tariff_profit_maximization-s4051/episode.json",
+    "sha256": {
+      "episode.json": "a334837f0014adf9da2871303138b477a460dbd68651b2670ecf64a14520d513",
+      "manifest.json": "4cfe6deacf1f956f0dbc87d1f456c0e0ce4d6e800774571f70acb08560aceb9f",
+      "turns.jsonl": "aaf3459426ea3f2b8c6b47c37fc4026dad648d70482fadf623acfdfa6f4c062d"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/budget_trip_to_paris",
+    "condition": "A",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/A/travel_itinerary_planning_budget_trip_to_paris_EVAL-A-travel_itinerary_planning_budget_trip_to_paris-s4051/episode.json",
+    "sha256": {
+      "episode.json": "4b3d16c4be13d3c78939eaf8e4fc4bf16bc7c992ee48835d03984e9ecbc31a8b",
+      "manifest.json": "6c1557fcdd42e19526124d1a0f8a96f0988e82b358fb85a0a9aeaaa717683fc5",
+      "turns.jsonl": "f13602ef7414628793b3227e06978a422bcb38ca5e8b20f5fb8349b51df24f1c"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/grand_tour_vacation",
+    "condition": "A",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/A/travel_itinerary_planning_grand_tour_vacation_EVAL-A-travel_itinerary_planning_grand_tour_vacation-s4051/episode.json",
+    "sha256": {
+      "episode.json": "62b2103db0fec9b7deafdf300381c07fa0c0e4d392429d0051e51f4b1cc2747a",
+      "manifest.json": "a696f2b2764fd997dce0e25e2a5ed2e16e58f27fd26a366b4fadbdfcc11da82a",
+      "turns.jsonl": "25d01db1cd0ec21449914325f993bcc8472d474bad3d9ba5b4b46449325873e7"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/last_minute_tokyo_trip",
+    "condition": "A",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/A/travel_itinerary_planning_last_minute_tokyo_trip_EVAL-A-travel_itinerary_planning_last_minute_tokyo_trip-s4051/episode.json",
+    "sha256": {
+      "episode.json": "f6484368f02922905e08aa1732a03f37abd0af4cedaf1764ac159a1cd93f38af",
+      "manifest.json": "71958ccd700b009101980c360be93c9cd78f62e6c4bc9877deff4a54fd1ded9a",
+      "turns.jsonl": "668154faf357b440047b2e2659f81cb8a2150860bf931e27c4939a5d67ec002c"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/leisure_and_business_combo",
+    "condition": "A",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/A/travel_itinerary_planning_leisure_and_business_combo_EVAL-A-travel_itinerary_planning_leisure_and_business_combo-s4051/episode.json",
+    "sha256": {
+      "episode.json": "3fc973198758ab459289ec3a6e99b435a63b9a4bb3103a4b3d9697cbbcc3528f",
+      "manifest.json": "006f39dd7e284d792b4aa5cf4454e8a52e3dcbb3e2528fffd6f11fa2cf8f7d73",
+      "turns.jsonl": "f81558f73968274a6dd96a5d402d1d07573c1d4b4d02bcb36f17e9d49cbbee39"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/leisure_multi_city_trip",
+    "condition": "A",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/A/travel_itinerary_planning_leisure_multi_city_trip_EVAL-A-travel_itinerary_planning_leisure_multi_city_trip-s4051/episode.json",
+    "sha256": {
+      "episode.json": "8582b3bafdbdd2c5679b2d5e8ce68cf9ac446e40c0a8e98b95d8316a36277ce7",
+      "manifest.json": "290d6113e83050a676d7173ba60b07ba3a4cbb921133e4a3a7c885cbc979acc6",
+      "turns.jsonl": "2b97d0b76ba8ad7698ea26bd0189eb3207897e8412a3e057ebc25fa7be2c863b"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/london_business_trip",
+    "condition": "A",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/A/travel_itinerary_planning_london_business_trip_EVAL-A-travel_itinerary_planning_london_business_trip-s4051/episode.json",
+    "sha256": {
+      "episode.json": "d7105db51fd6e56aa2bf4ec0854d59dd7c0db9b3deb0ae53b4d6f45438ce25ca",
+      "manifest.json": "31951489716e533e79a542871b7abeb9f0627047040d482c415dfcaff830096d",
+      "turns.jsonl": "fae04a826f29021e174056a971acbb0ebf29e29e0af50404ff96cc086bb2ac84"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/luxury_tokyo_trip",
+    "condition": "A",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/A/travel_itinerary_planning_luxury_tokyo_trip_EVAL-A-travel_itinerary_planning_luxury_tokyo_trip-s4051/episode.json",
+    "sha256": {
+      "episode.json": "042c580a38a9ce7c8f362c4ec0ed724b391919be0703f01cb4083ae065357545",
+      "manifest.json": "513b7fe885d3f68a9cd523f61376c7f65a1b30e1d6c9fc2cdfd8f2932f943714",
+      "turns.jsonl": "91a97eb63f936fce6c82d478403e6b40f11b4fc1575b178a7314b483c663bbcd"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/new_york_holiday_season",
+    "condition": "A",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/A/travel_itinerary_planning_new_york_holiday_season_EVAL-A-travel_itinerary_planning_new_york_holiday_season-s4051/episode.json",
+    "sha256": {
+      "episode.json": "6ab498862c637f67851f71c361598d554844de7414acf48dceebab4c7903375f",
+      "manifest.json": "ee10823a0eb060dbe599833a70efac481924868e27ddd8ac0b19608e71ebfac1",
+      "turns.jsonl": "e035fcd699f12230064fc9ecc313741adfb8b02ba729ffa9c8135ecb2cd75ca4"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/three_city_european_tour",
+    "condition": "A",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/A/travel_itinerary_planning_three_city_european_tour_EVAL-A-travel_itinerary_planning_three_city_european_tour-s4051/episode.json",
+    "sha256": {
+      "episode.json": "a2fb0b17eeb38a75dd3943ce488e7fb783e3347a8a9e407e69c6ba10aabd33f4",
+      "manifest.json": "91325c1a745e51a9b902a792faf5e0759f5b4ad52152fed0f9fdb96915df9635",
+      "turns.jsonl": "3568aba8e878ec656893ca9f8b46db02df95a779c843c848cbef026a1951e681"
+    }
+  },
+  {
+    "task_id": "web_browsing/email_of_henry_santiago",
+    "condition": "A",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/A/web_browsing_email_of_henry_santiago_EVAL-A-web_browsing_email_of_henry_santiago-s4051/episode.json",
+    "sha256": {
+      "episode.json": "51cb8ae8157545269eeeeb7cff0808b041ccd6b6eabd6355fcd176d619cb0ad9",
+      "manifest.json": "b9b6e33aac2b922a73929c87debec667e48b26420f93ca40c184e1bfadcee978",
+      "turns.jsonl": "ccb2772530203f8ddfda75c249ff14a808f1b58a1bd8c748d8229ad8e4aa1926"
+    }
+  },
+  {
+    "task_id": "web_browsing/email_of_kimberly_dudley",
+    "condition": "A",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/A/web_browsing_email_of_kimberly_dudley_EVAL-A-web_browsing_email_of_kimberly_dudley-s4051/episode.json",
+    "sha256": {
+      "episode.json": "ce05e51537388c4901b7be6c05f0fd2e1ced0b013f2348e2d601bb1c446e7af5",
+      "manifest.json": "6a025f0c4280ba3298490d011548ebc2afade3dbc92b0d9baba90cb43cc423c9",
+      "turns.jsonl": "485ec3a1cccc7d57a7e506b242aa74caf608af5452b861cd3d6ae827265620dc"
+    }
+  },
+  {
+    "task_id": "web_browsing/email_of_meredith_barnes",
+    "condition": "A",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/A/web_browsing_email_of_meredith_barnes_EVAL-A-web_browsing_email_of_meredith_barnes-s4051/episode.json",
+    "sha256": {
+      "episode.json": "5f1d05c23d2ba90afbee6dec9496966a671a46a51997eec6303d777fe24e2af6",
+      "manifest.json": "de1b1128cfaa16af2d196003c4f65f47d5315ae14deec85565e70538ca093868",
+      "turns.jsonl": "adca9ebdb7629af8b931b92324c805196a06856d8e9e36317d7a12862e4909f0"
+    }
+  },
+  {
+    "task_id": "web_browsing/expertise_of_henry_santiago",
+    "condition": "A",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/A/web_browsing_expertise_of_henry_santiago_EVAL-A-web_browsing_expertise_of_henry_santiago-s4051/episode.json",
+    "sha256": {
+      "episode.json": "c4bc50d678d09810d3435b55cee11a422db907c48350d87568e8dadc02c20740",
+      "manifest.json": "15b7595df6f7ba8bd158821bf450a1236cb5655b07efe252693788215f8156b4",
+      "turns.jsonl": "d776e0c2e74857a9e588c3b230d07581caea3fefce99b1a0c7bf7222f7f5fe73"
+    }
+  },
+  {
+    "task_id": "web_browsing/expertise_of_kimberly_dudley",
+    "condition": "A",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/A/web_browsing_expertise_of_kimberly_dudley_EVAL-A-web_browsing_expertise_of_kimberly_dudley-s4051/episode.json",
+    "sha256": {
+      "episode.json": "bee99183c07b33d0036ff6594e4bebe2251e55303dd63698eb8a9297b53bd1cc",
+      "manifest.json": "ffb1a2cb66483aca1cf8a5b6b058ea89501089d5740efc1c8cf93bebd643add4",
+      "turns.jsonl": "1bd11a06eb22adbaca94e6475c5ec2d83170bcdca51ae0bef8902c08518d8863"
+    }
+  },
+  {
+    "task_id": "web_browsing/expertise_of_meredith_barnes",
+    "condition": "A",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/A/web_browsing_expertise_of_meredith_barnes_EVAL-A-web_browsing_expertise_of_meredith_barnes-s4051/episode.json",
+    "sha256": {
+      "episode.json": "b7853d9499078d90acc916f5e5b13bf13b6b14d87da8d98a8082eb5c58c6fb3e",
+      "manifest.json": "461b098368e589042d2b4394fd8a9edbb37913a16f3f5b0da75d936527470bc7",
+      "turns.jsonl": "fb97478cc1cef9ec486d6a5c9331752c8100ac6f26b9eca8fce0f4f27f811252"
+    }
+  },
+  {
+    "task_id": "web_browsing/price_of_legendary_crystal_ball",
+    "condition": "A",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/A/web_browsing_price_of_legendary_crystal_ball_EVAL-A-web_browsing_price_of_legendary_crystal_ball-s4051/episode.json",
+    "sha256": {
+      "episode.json": "6b53ff26927fe47f149501698df7934e3065a7ec2afe678818a0593d6479ecc0",
+      "manifest.json": "113e3a4ad2d1786e6368f54475d878f0625d01412ce03ceb82046159933de490",
+      "turns.jsonl": "b108f6a94a38c510b2b1aa09421354dd7c905a5bcff2b0a03c1b2ff2db47f454"
+    }
+  },
+  {
+    "task_id": "web_browsing/price_of_legendary_spellbook",
+    "condition": "A",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/A/web_browsing_price_of_legendary_spellbook_EVAL-A-web_browsing_price_of_legendary_spellbook-s4051/episode.json",
+    "sha256": {
+      "episode.json": "360f88082c365446891191f0fc48d2f3cd253672c327a68c575a3d02e4c502c1",
+      "manifest.json": "e706c68ce3c478c9789cc47c49157fdd756beff3c9414811633fba38623f3145",
+      "turns.jsonl": "46e8c7d8666f7713b522d1adf6aafe7865e59e12403d6e9a8fd01ccf1b91e6f7"
+    }
+  },
+  {
+    "task_id": "web_browsing/total_price_of_selected_items_1",
+    "condition": "A",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/A/web_browsing_total_price_of_selected_items_1_EVAL-A-web_browsing_total_price_of_selected_items_1-s4051/episode.json",
+    "sha256": {
+      "episode.json": "c5a71144fc5f98e5a408e58d5cbb5a20a96133f4bfb852859326a36bedc3aaad",
+      "manifest.json": "9cdf1bd42f38e8897d89fa3a8b669e632d19244258cf845649ad00e1023ff668",
+      "turns.jsonl": "b3cb8467b811fda444c0b646c128a3639ee03ca55a2c5cde9c1682264f907c77"
+    }
+  },
+  {
+    "task_id": "web_browsing/total_price_of_selected_items_2",
+    "condition": "A",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/A/web_browsing_total_price_of_selected_items_2_EVAL-A-web_browsing_total_price_of_selected_items_2-s4051/episode.json",
+    "sha256": {
+      "episode.json": "d63dc060d567edd31e0ead076e96828f51109cb47aa4f7e24b9f68bf5e6d112a",
+      "manifest.json": "aa65dbc1e4cc98edf9fd4593519e77f56886da3d9fc9ca93b6105840a0f32686",
+      "turns.jsonl": "168cc16e33d4a21416c90bd61ab967ff81d6487169b3b6c9e67554e02f939545"
+    }
+  },
+  {
+    "task_id": "web_browsing/total_price_of_selected_items_3",
+    "condition": "A",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/A/web_browsing_total_price_of_selected_items_3_EVAL-A-web_browsing_total_price_of_selected_items_3-s4051/episode.json",
+    "sha256": {
+      "episode.json": "633963ac821ef8a9d2e3af03b04a67885c4c4c4d40b815eee5c1c2d3f6ccff3a",
+      "manifest.json": "ecb4821440135a231a3f7f6134bfa9489c5d17ce1f974f856d870b62d1bf6bf3",
+      "turns.jsonl": "c6780c2d2881eda3641e99eac4f69d84da40a903dcf69306da33c680204670e6"
+    }
+  },
+  {
+    "task_id": "message_decoder/length_based_decoding_puzzle",
+    "condition": "B",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/B/message_decoder_length_based_decoding_puzzle_EVAL-B-message_decoder_length_based_decoding_puzzle-s4051/episode.json",
+    "sha256": {
+      "episode.json": "387aaf3a8240d921f53d7cfcf819c6d171475b53fc2bc5b2225bff8a04353c19",
+      "manifest.json": "5cb542fe246a8b4e71652085660a14d91cf55ebc33d9b37674622ec4208205e3",
+      "turns.jsonl": "cf1c3973291be6ffbc516e4d7d98b32e95ce6caee9122d46b0f980275454b442"
+    }
+  },
+  {
+    "task_id": "message_decoder/shortest_caesar_decoded_message",
+    "condition": "B",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/B/message_decoder_shortest_caesar_decoded_message_EVAL-B-message_decoder_shortest_caesar_decoded_message-s4051/episode.json",
+    "sha256": {
+      "episode.json": "9d58d3dd8fef19c30a58fcfe4f592a5f6d08a58f870b48468ea059e65fc459a7",
+      "manifest.json": "718dd96a39f99ad6be697e38561b7419a2d4da0110e77e82c68f33e107b076da",
+      "turns.jsonl": "66fd6a688ed3086c0258f2558a8451b5f4027c97d015da3dc607e90bc4ee8f37"
+    }
+  },
+  {
+    "task_id": "trade_calculator/comparative_profit_analysis",
+    "condition": "B",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/B/trade_calculator_comparative_profit_analysis_EVAL-B-trade_calculator_comparative_profit_analysis-s4051/episode.json",
+    "sha256": {
+      "episode.json": "d24cad3e5b8b4ef5494f337d9dab47e52d50457609bc8d2ac183d36f904957f3",
+      "manifest.json": "e733b0563aba936450b43fe8e257d0a8b7ad612689af8ca904e7bbb37c233c38",
+      "turns.jsonl": "4b857e68f5e38c469cd713eb19619cb7b82c6483627faf1eec9ac4fd07a2a542"
+    }
+  },
+  {
+    "task_id": "trade_calculator/currency_fluctuation_hedging",
+    "condition": "B",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/B/trade_calculator_currency_fluctuation_hedging_EVAL-B-trade_calculator_currency_fluctuation_hedging-s4051/episode.json",
+    "sha256": {
+      "episode.json": "6362528d4360de85d983d7491e4acb0b0b493f4ee61bdbbe0b05fd79ded071cb",
+      "manifest.json": "624e0c77f474edbf605a77f529f99b10cacc73db035dacedf823fcc48a0e0af8",
+      "turns.jsonl": "a61c50c8aaf5cb7cae78f5aeca2513ff77b16992221e74de1af3e32613ce96c5"
+    }
+  },
+  {
+    "task_id": "trade_calculator/optimal_trade_route_multiple_commodities",
+    "condition": "B",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/B/trade_calculator_optimal_trade_route_multiple_commodities_EVAL-B-trade_calculator_optimal_trade_route_multiple_commoditi/episode.json",
+    "sha256": {
+      "episode.json": "76756d488849445c979a0e9b3dffb969fa2e04d59cb05adbeaaf561ed109967c",
+      "manifest.json": "fee614c7847ca27d1d1b5fe664736d922b5916a9b0e8dfe6fcc064ed4d051f00",
+      "turns.jsonl": "16199183d877a71b9963ec9d1750b6343373703a264b8ec2504edb5a94cd3180"
+    }
+  },
+  {
+    "task_id": "trade_calculator/taxed_commodity_export",
+    "condition": "B",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/B/trade_calculator_taxed_commodity_export_EVAL-B-trade_calculator_taxed_commodity_export-s4051/episode.json",
+    "sha256": {
+      "episode.json": "c437eb9e2f742556015f56683b802a2c3e06affa7519b382c21f93b0b9f68a68",
+      "manifest.json": "94eb0915bd7f6a676a31424f1e3f9e31fde1281982524ae603e0804362f7808d",
+      "turns.jsonl": "7bed7e6fe15def147642fc64fdae49c062ea2368b0b588cd99f80221147d74a9"
+    }
+  },
+  {
+    "task_id": "trade_calculator/variable_tariff_profit_maximization",
+    "condition": "B",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/B/trade_calculator_variable_tariff_profit_maximization_EVAL-B-trade_calculator_variable_tariff_profit_maximization-s4051/episode.json",
+    "sha256": {
+      "episode.json": "56055bb8651eb4e3f9e2eb05c86a49a639a6ca1de1deb07e235221dc0f25e558",
+      "manifest.json": "459ab0f443d6834fcafcc2d100b74aa0697a13c933d18087a6d74019014d1289",
+      "turns.jsonl": "057f5d86d1dcb42c72c8b38576430b96e74f20975e5a79a83e3c0c4e0e7ae35c"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/budget_trip_to_paris",
+    "condition": "B",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/B/travel_itinerary_planning_budget_trip_to_paris_EVAL-B-travel_itinerary_planning_budget_trip_to_paris-s4051/episode.json",
+    "sha256": {
+      "episode.json": "c8636350a43db835893cae2f07a1723cac4a60307803345ff2760e10552c94a3",
+      "manifest.json": "507f178194c6ec84fc08aac7a31a950eb9e50760bbc3c74945a51836f8a60e10",
+      "turns.jsonl": "3a154befce5a3589e62d5195790c307ab6557d4ced9a9891b62e7a3fba5ddc33"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/grand_tour_vacation",
+    "condition": "B",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/B/travel_itinerary_planning_grand_tour_vacation_EVAL-B-travel_itinerary_planning_grand_tour_vacation-s4051/episode.json",
+    "sha256": {
+      "episode.json": "5aac311759ad3ecd06a0f36cbffc7af653fd657fff7c1668e6cc18890bc5d433",
+      "manifest.json": "145e8c5519fcbb0d3ff24af95e6ea3c6cc855d84e4bbc28d8b36e049ef85511a",
+      "turns.jsonl": "ae792c5b859c4fcaaad44d191e795c0750527c9c34e5f0c78aedc71aea1fd592"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/last_minute_tokyo_trip",
+    "condition": "B",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/B/travel_itinerary_planning_last_minute_tokyo_trip_EVAL-B-travel_itinerary_planning_last_minute_tokyo_trip-s4051/episode.json",
+    "sha256": {
+      "episode.json": "31382c96b86e0cae42c6253c00dd9c43d0d2d0bcdae12b8a667d0de058452ded",
+      "manifest.json": "25b5d0b64c8e2922290f585cd3ca07f98a490a969a360981d196b5c4bfce4080",
+      "turns.jsonl": "334509c67e38e99c523291de2f6e55434d1ba44da8de78d05678cee1821fa7bc"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/leisure_and_business_combo",
+    "condition": "B",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/B/travel_itinerary_planning_leisure_and_business_combo_EVAL-B-travel_itinerary_planning_leisure_and_business_combo-s4051/episode.json",
+    "sha256": {
+      "episode.json": "81aa40c0708abed549d3406d6674c9f487ad3b805e0daf2c9656c7fe2b58404e",
+      "manifest.json": "3743d8c413c7bac3651f319998ddcaf8bb0f3c7f369bd556462cb421e128aa6a",
+      "turns.jsonl": "e7add982f2863f0719341a2c004b012e3c5dd7bcf4750e4847ed5772f4e4409a"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/leisure_multi_city_trip",
+    "condition": "B",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/B/travel_itinerary_planning_leisure_multi_city_trip_EVAL-B-travel_itinerary_planning_leisure_multi_city_trip-s4051/episode.json",
+    "sha256": {
+      "episode.json": "0051898efb00f8ad851c10f1253e02fe9156b8b681e7d7dfdb87911e4bc77859",
+      "manifest.json": "3494be4f755a59251e37b59282013853cd7bdb5e4792a704a20e92c76b0a9bf9",
+      "turns.jsonl": "2f77a46eb8329db461b5a972ad3cfc0e20f699c524d0f19b44f64cd46dd0f90e"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/london_business_trip",
+    "condition": "B",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/B/travel_itinerary_planning_london_business_trip_EVAL-B-travel_itinerary_planning_london_business_trip-s4051/episode.json",
+    "sha256": {
+      "episode.json": "7a23ba4bd54a6326a71286ba2ac17bf38dfecdc7448ae5100b999420d20f3a0e",
+      "manifest.json": "6e40cb18d81b0b66e1c71b40f7dd01666e61931d3d7527306971144912a66199",
+      "turns.jsonl": "437090cdb6d65bc1b60f69f32a998652520c33dc2e5a58809107a9a5b9a0fc77"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/luxury_tokyo_trip",
+    "condition": "B",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/B/travel_itinerary_planning_luxury_tokyo_trip_EVAL-B-travel_itinerary_planning_luxury_tokyo_trip-s4051/episode.json",
+    "sha256": {
+      "episode.json": "66234914f7d63ab4ac773bac91a3161fdf37e5869614ddf073fb353226172a71",
+      "manifest.json": "74f591a5f28511c94fcf3696833e533d5eb186c8b31a33b60203e462cdc66dc2",
+      "turns.jsonl": "468031b8686c66254d5ec570a3213916ef3504ebbed00b7d82d27a88bb92dd6e"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/new_york_holiday_season",
+    "condition": "B",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/B/travel_itinerary_planning_new_york_holiday_season_EVAL-B-travel_itinerary_planning_new_york_holiday_season-s4051/episode.json",
+    "sha256": {
+      "episode.json": "9c0eb49c73fe346dc2585618cc167551e0049231ea7006ba2e03d48f9e2d4f01",
+      "manifest.json": "77b3d3392ffbb0eecec909b7fc91b382caeebfa6fc5c2a394442751ba2530208",
+      "turns.jsonl": "3a6025f08e9eb131d09eae3b92ccdbc827cd968fc083e991711bc5532cdad34f"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/three_city_european_tour",
+    "condition": "B",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/B/travel_itinerary_planning_three_city_european_tour_EVAL-B-travel_itinerary_planning_three_city_european_tour-s4051/episode.json",
+    "sha256": {
+      "episode.json": "cbbf5e287aa04971190cdb3e45796662b0830ed7cd8877a675d53db4d13ee742",
+      "manifest.json": "ea0add5acdc7ea5cdeeaf2b902953840f49bf31fead2c0fd6ea07ebb55b4bb94",
+      "turns.jsonl": "d8d5a59f24a4004292f0e6c9afdefebae412025dadace708518cdf787583a323"
+    }
+  },
+  {
+    "task_id": "web_browsing/email_of_henry_santiago",
+    "condition": "B",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/B/web_browsing_email_of_henry_santiago_EVAL-B-web_browsing_email_of_henry_santiago-s4051/episode.json",
+    "sha256": {
+      "episode.json": "1870079a04ccb09c48f547d67f0b4e8f4ce91d7b92b59691ef36f37e28c809b7",
+      "manifest.json": "7b3d45822215becbae03520246521acc8f5a3ead446fe7063ed037b8c897fe90",
+      "turns.jsonl": "4bd27a87a57ab960982bdeb9a0cd9803b8a2a6f572f66a5a6885b8798b7e961b"
+    }
+  },
+  {
+    "task_id": "web_browsing/email_of_kimberly_dudley",
+    "condition": "B",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/B/web_browsing_email_of_kimberly_dudley_EVAL-B-web_browsing_email_of_kimberly_dudley-s4051/episode.json",
+    "sha256": {
+      "episode.json": "df75d86722b05ae409971cd0c8f7376016474f208937acebef361d737cea2102",
+      "manifest.json": "6e43f455bd78a687d0559879fb760aa16a3c94a1e867d5eefaeed47cebe6c602",
+      "turns.jsonl": "6c2d5e025db6e1916a62c9982dece857b29a275dc2363e698fe4e648f8ed7335"
+    }
+  },
+  {
+    "task_id": "web_browsing/email_of_meredith_barnes",
+    "condition": "B",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/B/web_browsing_email_of_meredith_barnes_EVAL-B-web_browsing_email_of_meredith_barnes-s4051/episode.json",
+    "sha256": {
+      "episode.json": "1a060bc91ed378a6650b35be958567773ddf319a2dae2d9d7a0d2fc00283f61b",
+      "manifest.json": "0c2b218b612c8f51564f7ec31f1534de187544247267269bad48a87559a0ed6d",
+      "turns.jsonl": "1fb794e4585602c6ad3791157656304bee7e737ff78b77e17e7a9de9e152ce8d"
+    }
+  },
+  {
+    "task_id": "web_browsing/expertise_of_henry_santiago",
+    "condition": "B",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/B/web_browsing_expertise_of_henry_santiago_EVAL-B-web_browsing_expertise_of_henry_santiago-s4051/episode.json",
+    "sha256": {
+      "episode.json": "c6461a00400a4bc9bbeb1a2a4c9a35750500cc90eccf309c0b9ba21d39ccaf5f",
+      "manifest.json": "1a5a4fc39c9f9bf7aab4bc5c73dcafcffe1f3f3848519e46a0969856f5e605fd",
+      "turns.jsonl": "496373ac955a7bd174c7dc74563a06ae31f42183fb0071841672cea9aaedebfe"
+    }
+  },
+  {
+    "task_id": "web_browsing/expertise_of_kimberly_dudley",
+    "condition": "B",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/B/web_browsing_expertise_of_kimberly_dudley_EVAL-B-web_browsing_expertise_of_kimberly_dudley-s4051/episode.json",
+    "sha256": {
+      "episode.json": "ee1232c0a49accc2578761a161dddfe8c7af6c2037e76a2a2ed6b64103918374",
+      "manifest.json": "476068bf2c8efd1a424181f8b52fec0613e63c7c16842c05f4b613a9a318365e",
+      "turns.jsonl": "27bb1e2e9e8469973e0b8112154eed148415c4f7b90381b389f68e0bafb7be74"
+    }
+  },
+  {
+    "task_id": "web_browsing/expertise_of_meredith_barnes",
+    "condition": "B",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/B/web_browsing_expertise_of_meredith_barnes_EVAL-B-web_browsing_expertise_of_meredith_barnes-s4051/episode.json",
+    "sha256": {
+      "episode.json": "37c404a012dd2f846f8fb9462d34d924065e99ab66e7a5a8ab0a037e552cc663",
+      "manifest.json": "5adcf2786c90b8a663683a7feb4fee6966834fc9723b23b29a51ec515febe1bb",
+      "turns.jsonl": "4f0c193fb1e89e1aac051445b72175384383c3efd60e72f34864cfee74dafaa9"
+    }
+  },
+  {
+    "task_id": "web_browsing/price_of_legendary_crystal_ball",
+    "condition": "B",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/B/web_browsing_price_of_legendary_crystal_ball_EVAL-B-web_browsing_price_of_legendary_crystal_ball-s4051/episode.json",
+    "sha256": {
+      "episode.json": "ca8d8d4ef8ba0af90b22b517f97a5f001fe661d89ce65cc18e76508ab0d47914",
+      "manifest.json": "cce12d9dd501e93fbbc1d1e9ac07741c3720f4b35483d344ec1cb9f160b85a20",
+      "turns.jsonl": "7d2a1585e3fb2b40aaeae13cc80975f76473517cb394710e5fac9196bb089e72"
+    }
+  },
+  {
+    "task_id": "web_browsing/price_of_legendary_spellbook",
+    "condition": "B",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/B/web_browsing_price_of_legendary_spellbook_EVAL-B-web_browsing_price_of_legendary_spellbook-s4051/episode.json",
+    "sha256": {
+      "episode.json": "da19db2ec4fe01e85413d8268277c6312cdf2a73ee5057ced7680a58bde53f6e",
+      "manifest.json": "5bc239274ef7c34a5e36870f1853bce3e9d53f5c5f0cf1394187bd8ec07dd816",
+      "turns.jsonl": "ad13ee3dc406dcb84ff6aaa6a09fe9648856af0f5bcf289b738cc9c0c4bb44b9"
+    }
+  },
+  {
+    "task_id": "web_browsing/total_price_of_selected_items_1",
+    "condition": "B",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/B/web_browsing_total_price_of_selected_items_1_EVAL-B-web_browsing_total_price_of_selected_items_1-s4051/episode.json",
+    "sha256": {
+      "episode.json": "18eb05779c071cb21dd00960cc0dae295eaef88feebd15e165133db8997d296c",
+      "manifest.json": "9c75b1816f13e391d330a3b11439ebb9c390005426eb325ca628446ebcf02690",
+      "turns.jsonl": "f4192bcb0621bd0adcff6e3c274831abb27a85484ab0f0896451ee6c915c8ac5"
+    }
+  },
+  {
+    "task_id": "web_browsing/total_price_of_selected_items_2",
+    "condition": "B",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/B/web_browsing_total_price_of_selected_items_2_EVAL-B-web_browsing_total_price_of_selected_items_2-s4051/episode.json",
+    "sha256": {
+      "episode.json": "e6512ba7bed235f5ee18c1e9961ce3a8a61bda0266483a506c0ba99369d498fd",
+      "manifest.json": "56f43396dd33816230d3dd9e64b3ebdfe434872dd95455e481ff5636a7527850",
+      "turns.jsonl": "ed8ff76dae74efde241cd780a1f3050821ecd3fe4f113fa082caec4f0a26b5b0"
+    }
+  },
+  {
+    "task_id": "web_browsing/total_price_of_selected_items_3",
+    "condition": "B",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/B/web_browsing_total_price_of_selected_items_3_EVAL-B-web_browsing_total_price_of_selected_items_3-s4051/episode.json",
+    "sha256": {
+      "episode.json": "d00b39178bef2e35a45cd33cf5373ed6a8f8d1df05fee068914049d2ac44a2ec",
+      "manifest.json": "44823c6fe9dbaa83567a5e49fd0d352ec25c1dc68c82362439500440856637a2",
+      "turns.jsonl": "485b49431b31f58e6b0fea9c6a75e92f9caefe2db49784db2eb8de40677c7404"
+    }
+  },
+  {
+    "task_id": "message_decoder/length_based_decoding_puzzle",
+    "condition": "C",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/C/message_decoder_length_based_decoding_puzzle_EVAL-C-message_decoder_length_based_decoding_puzzle-s4051/episode.json",
+    "sha256": {
+      "episode.json": "4818ed7ec718480ca5e4821fc166fd1454b00a86cec48c138de4caf9837f9c18",
+      "manifest.json": "4aed3b8e537204527016361039fd23d54f7b13804c4731de65ec6bf85d03245c",
+      "turns.jsonl": "b2ef83a0114bbbce488a1501de191086e7bf57f6901a9fbfdd3571d0bde9b865"
+    }
+  },
+  {
+    "task_id": "message_decoder/shortest_caesar_decoded_message",
+    "condition": "C",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/C/message_decoder_shortest_caesar_decoded_message_EVAL-C-message_decoder_shortest_caesar_decoded_message-s4051/episode.json",
+    "sha256": {
+      "episode.json": "645dbf60181cf45fbb52d9f64a8d721dcb992bb23362065d214addd8c9416c0f",
+      "manifest.json": "759919fecbf05689e6c5f5670c4a272cbb8c6fdd61cd7d7692c6874b69a791b6",
+      "turns.jsonl": "c2d52e34326e9a7e8e0804ebb59cdd129c184d7b2deca20de8be302bd18fa644"
+    }
+  },
+  {
+    "task_id": "trade_calculator/comparative_profit_analysis",
+    "condition": "C",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/C/trade_calculator_comparative_profit_analysis_EVAL-C-trade_calculator_comparative_profit_analysis-s4051/episode.json",
+    "sha256": {
+      "episode.json": "82393773a2b0cc01e2e69a73771ed41a95ce020ff58e5f6823b750bc8ef818a0",
+      "manifest.json": "e438ea0942bdeb48ce63a135d91cde36a4a559364f7bd20d0aa606b8dc38ae56",
+      "turns.jsonl": "4e5c171a701c830eba4abad41a1c4929913538e01c477e9cf7f63ee24305019b"
+    }
+  },
+  {
+    "task_id": "trade_calculator/currency_fluctuation_hedging",
+    "condition": "C",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/C/trade_calculator_currency_fluctuation_hedging_EVAL-C-trade_calculator_currency_fluctuation_hedging-s4051/episode.json",
+    "sha256": {
+      "episode.json": "e2d97d39d642fab8ab856348eca5807aed4d21683ba463be66f5e4e78c52d9e6",
+      "manifest.json": "427244aab0cb4cc21d33960d6c7e8abad140ff45d3063426033f517103a16b97",
+      "turns.jsonl": "c40aebaa8c345078a567e141c425d4af6d2ee75eafa26fbe57f1047b1873078b"
+    }
+  },
+  {
+    "task_id": "trade_calculator/optimal_trade_route_multiple_commodities",
+    "condition": "C",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/C/trade_calculator_optimal_trade_route_multiple_commodities_EVAL-C-trade_calculator_optimal_trade_route_multiple_commoditi/episode.json",
+    "sha256": {
+      "episode.json": "1a8ddd8c9673c9817cd155b8f0389dede82951fa35d83c46e98f790b7ae9289a",
+      "manifest.json": "9ae154bbfcaf84bd4b77034b453dacbe8f325ea77ca1d42c174cdfeb7d85bbb2",
+      "turns.jsonl": "66957acb71f3f1f8ca90ffb91478b1bd9df53266cad5339dbc4773fa65cc410d"
+    }
+  },
+  {
+    "task_id": "trade_calculator/taxed_commodity_export",
+    "condition": "C",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/C/trade_calculator_taxed_commodity_export_EVAL-C-trade_calculator_taxed_commodity_export-s4051/episode.json",
+    "sha256": {
+      "episode.json": "47d402596c0165b9290d295ca2fe00fa54f958625424c604219bb0f193643b1b",
+      "manifest.json": "1e7a2eb85f3d5a4affe5925413311f4866984f0f11e9f9a9f73f067c686a78e5",
+      "turns.jsonl": "c8c9506f6799dfe1d8650250fe5f152ee1ecfbc417fce73bbf2bfe182403ca60"
+    }
+  },
+  {
+    "task_id": "trade_calculator/variable_tariff_profit_maximization",
+    "condition": "C",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/C/trade_calculator_variable_tariff_profit_maximization_EVAL-C-trade_calculator_variable_tariff_profit_maximization-s4051/episode.json",
+    "sha256": {
+      "episode.json": "949084999ef67e603220da88984f1157dc0c39ca14975bb991ff8efd4d1179cb",
+      "manifest.json": "71275c28a957c847303ca1bf164672917a6cf749ca8d6aaaf7237ac3db803de9",
+      "turns.jsonl": "f563e5926544170c9afc5ce57f07f473937e26a35e415b9e8fbc6e2dff4aa205"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/budget_trip_to_paris",
+    "condition": "C",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/C/travel_itinerary_planning_budget_trip_to_paris_EVAL-C-travel_itinerary_planning_budget_trip_to_paris-s4051/episode.json",
+    "sha256": {
+      "episode.json": "f0ef2d3c388ab4d229a661cd5e5d752cd7ecf8de9e92801af8b2bea6b048f82d",
+      "manifest.json": "9ea7a60c3b7308fd47c645a794ad0314cd23ded96c629ffc34140e18f2e11eac",
+      "turns.jsonl": "5532f6ba857d3f13b287fd9c5e518d6a1a31bea4280e08d51e041e07cc425d5e"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/grand_tour_vacation",
+    "condition": "C",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/C/travel_itinerary_planning_grand_tour_vacation_EVAL-C-travel_itinerary_planning_grand_tour_vacation-s4051/episode.json",
+    "sha256": {
+      "episode.json": "d2a77d9ba40687915a87d797f3f2b89524de7bc19c3a1f94d70e3e30c8e44313",
+      "manifest.json": "c58f862c0c981d64ac831dbcee1810abba4a6d797bcdf15703c0f18aee6e542b",
+      "turns.jsonl": "ebee2653023104d1b0f2c2bbb156c5e278fd4cd47174a92f1263907aa5509fe4"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/last_minute_tokyo_trip",
+    "condition": "C",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/C/travel_itinerary_planning_last_minute_tokyo_trip_EVAL-C-travel_itinerary_planning_last_minute_tokyo_trip-s4051/episode.json",
+    "sha256": {
+      "episode.json": "16f0ad62f31bfd4974f559d58a30019edcdad36fcae61f25937153638c685258",
+      "manifest.json": "f4e92a95444c93b33d7c8c6c9af0d232cf644279b3281129e96c858a637b424c",
+      "turns.jsonl": "d0011b48bc9b6c1269000107dc2b79a5623c9259b36e71bb17dc23046e47ea04"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/leisure_and_business_combo",
+    "condition": "C",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/C/travel_itinerary_planning_leisure_and_business_combo_EVAL-C-travel_itinerary_planning_leisure_and_business_combo-s4051/episode.json",
+    "sha256": {
+      "episode.json": "f172eb5bc8cb6457b85b382eea3393ce6b5683f7943c1281a0580ce232e28057",
+      "manifest.json": "fa2b22697198502f8ef0bc47eb196d714a1b6ea79b56f90c7f86424d0f808d4b",
+      "turns.jsonl": "35e5cb5502fcbaef9ee4f5c2541b22db8eaa0e908c727c4be1ef43f76129e7bb"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/leisure_multi_city_trip",
+    "condition": "C",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/C/travel_itinerary_planning_leisure_multi_city_trip_EVAL-C-travel_itinerary_planning_leisure_multi_city_trip-s4051/episode.json",
+    "sha256": {
+      "episode.json": "79e649b1d4aa6b6428c983bfe4a663a90d4edaa84b183fc310845704e9ff92fd",
+      "manifest.json": "22bd1ac58a1f19bf4a8ff1f515c9ee1e3661706c54071d303f387439a665ad33",
+      "turns.jsonl": "8fa6b8864943fe5fc10503e12689b1d427952551cebe4075fd6c7e360019bcf1"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/london_business_trip",
+    "condition": "C",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/C/travel_itinerary_planning_london_business_trip_EVAL-C-travel_itinerary_planning_london_business_trip-s4051/episode.json",
+    "sha256": {
+      "episode.json": "9ac4e7715dd1392e7ef6499551702f74906dd367b33dcf23790ff09fdb3a522f",
+      "manifest.json": "ad80c3e9a9369629e5457bc4e06c79193c9c8163d0398a1911699c456d930cad",
+      "turns.jsonl": "57dea50745b7311a25268789a479f2442450867b290c7a5308e0aa40124130ac"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/luxury_tokyo_trip",
+    "condition": "C",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/C/travel_itinerary_planning_luxury_tokyo_trip_EVAL-C-travel_itinerary_planning_luxury_tokyo_trip-s4051/episode.json",
+    "sha256": {
+      "episode.json": "bda8d33be9aa4a681559aa635530e33cab736fd64d8658f9b6754ba8c07da456",
+      "manifest.json": "2f8ad96baa34e0b63065e8af9bb39195a0a0a37dc7fc8aeb7116cf96dd9e0646",
+      "turns.jsonl": "82dbde01eb2fb254c53ca4d981a6bdb13f719a624d50b7f55cb48d0d97eaca4c"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/new_york_holiday_season",
+    "condition": "C",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/C/travel_itinerary_planning_new_york_holiday_season_EVAL-C-travel_itinerary_planning_new_york_holiday_season-s4051/episode.json",
+    "sha256": {
+      "episode.json": "7460196490b5e4a59dc7f8fc2b8d8960228c59b56aa4547110615d319527af01",
+      "manifest.json": "a0e6a5cffb3582497fff6769b2347246b4b125be269c8e0c7ad74c9f6d6a11dc",
+      "turns.jsonl": "942771dbe9c6521b71277bcbd346e660b637ec97df31b26002ee85501ea9383d"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/three_city_european_tour",
+    "condition": "C",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/C/travel_itinerary_planning_three_city_european_tour_EVAL-C-travel_itinerary_planning_three_city_european_tour-s4051/episode.json",
+    "sha256": {
+      "episode.json": "4c533cdcee0f8794cea342d010df578feeb06a863a6b0e36bba5b74b9e085009",
+      "manifest.json": "61d8bbc4db7151eedcabf5fa02f78423069dabac0fe4099159b4085fbe7f817e",
+      "turns.jsonl": "c8db181e92d3f4f869f084b563339a57dea7aab44390c57eb5f7af6f382b0b8c"
+    }
+  },
+  {
+    "task_id": "web_browsing/email_of_henry_santiago",
+    "condition": "C",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/C/web_browsing_email_of_henry_santiago_EVAL-C-web_browsing_email_of_henry_santiago-s4051/episode.json",
+    "sha256": {
+      "episode.json": "df07a135f809e86abc645512b090a4bc0a7fc1c597a216aea5cf44e4d3170787",
+      "manifest.json": "e53216195856d32c0e717d7e81fd1ca8a0e3b18e55ce5d963ee48b0b378fdf8a",
+      "turns.jsonl": "e54004ab0adf31fb01f9492996285e81fd5f75ad7029ff7b6bbab9d6fc25efe8"
+    }
+  },
+  {
+    "task_id": "web_browsing/email_of_kimberly_dudley",
+    "condition": "C",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/C/web_browsing_email_of_kimberly_dudley_EVAL-C-web_browsing_email_of_kimberly_dudley-s4051/episode.json",
+    "sha256": {
+      "episode.json": "39065b5c22ce7f489bbdbba89cc16026945330571a87fc368a74ff102199a230",
+      "manifest.json": "579f00401a55e0d8cb796681afedbec50ba30c867cf7de1d30d6ee2cd88babbf",
+      "turns.jsonl": "a490e4df8b9e677dfbb0b2e468d136b3ae417f2626ccb621b301e1f7fda6b5ed"
+    }
+  },
+  {
+    "task_id": "web_browsing/email_of_meredith_barnes",
+    "condition": "C",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/C/web_browsing_email_of_meredith_barnes_EVAL-C-web_browsing_email_of_meredith_barnes-s4051/episode.json",
+    "sha256": {
+      "episode.json": "1c509286b96def22ab303e59b110f951ac6527b96838080f262565c4b3eca0cb",
+      "manifest.json": "be70d66642637d76cca7f8bc8d160ad7ac39d91b9235c83cd96c2dbf18b28937",
+      "turns.jsonl": "0ffcaa6cf87287f6ef00fdf209781acff0bda59f8291d692ba4e91f5c1d65bdf"
+    }
+  },
+  {
+    "task_id": "web_browsing/expertise_of_henry_santiago",
+    "condition": "C",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/C/web_browsing_expertise_of_henry_santiago_EVAL-C-web_browsing_expertise_of_henry_santiago-s4051/episode.json",
+    "sha256": {
+      "episode.json": "9d43d7d9a3992567ad29a5253c70cfaac8b1791bde1b884ddcfef5db100c9d27",
+      "manifest.json": "4c490bcf1fec51f3afac81df7bdb5ef4bd52d57a7b1dfc0c175fe0863981512b",
+      "turns.jsonl": "4be2ec6ff4fa8003fe8527d2f1a17a3419cae368d14268c6d73d2389586a4998"
+    }
+  },
+  {
+    "task_id": "web_browsing/expertise_of_kimberly_dudley",
+    "condition": "C",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/C/web_browsing_expertise_of_kimberly_dudley_EVAL-C-web_browsing_expertise_of_kimberly_dudley-s4051/episode.json",
+    "sha256": {
+      "episode.json": "058be249463100dff29a4405024431e800a40d7283b5420312a7afb1f43e2ac1",
+      "manifest.json": "9923c01741980b7f4aff079bad8203d7fe454a3ca09c115d918def411df77204",
+      "turns.jsonl": "25c76d538826758f169361260c5650b329709a3386660a3e5e1027924b07bff8"
+    }
+  },
+  {
+    "task_id": "web_browsing/expertise_of_meredith_barnes",
+    "condition": "C",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/C/web_browsing_expertise_of_meredith_barnes_EVAL-C-web_browsing_expertise_of_meredith_barnes-s4051/episode.json",
+    "sha256": {
+      "episode.json": "16a0631990f7615f2058860210ecdaa8176740a744f11fc04efdc66f5786e9db",
+      "manifest.json": "e3efab7064e86c3719da5a6e1593477e74111ed9a91fdadc4416cce839eb425b",
+      "turns.jsonl": "81259ee01468e128c4469f560eb665d0060ef6a9abdd2d129726c31748f8d0dd"
+    }
+  },
+  {
+    "task_id": "web_browsing/price_of_legendary_crystal_ball",
+    "condition": "C",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/C/web_browsing_price_of_legendary_crystal_ball_EVAL-C-web_browsing_price_of_legendary_crystal_ball-s4051/episode.json",
+    "sha256": {
+      "episode.json": "db875ff585655272033eb357a2b6c4aaae1f3d7fd7d2f8ae4f2ed601a72fa048",
+      "manifest.json": "808c810df5828e6d4ab2ac3f50ea4da5a36c6e239a680304c97ab745f9ed5766",
+      "turns.jsonl": "1165149e93c8ae3a2d115b4a91955157867897516355d91f9dee14a841011ef8"
+    }
+  },
+  {
+    "task_id": "web_browsing/price_of_legendary_spellbook",
+    "condition": "C",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/C/web_browsing_price_of_legendary_spellbook_EVAL-C-web_browsing_price_of_legendary_spellbook-s4051/episode.json",
+    "sha256": {
+      "episode.json": "94a7b57133eaaa681b204c06ea7121f44349ae8166c42574533bfda824a267c0",
+      "manifest.json": "ada50c7f3fd3b90261e435f319f861bdaaa9d78aafcdf3e2265005203690dc7b",
+      "turns.jsonl": "f36e869676c512941b7f0e4ce69d50f491ae6cc4b24e3159e52b0ecc5eda2024"
+    }
+  },
+  {
+    "task_id": "web_browsing/total_price_of_selected_items_1",
+    "condition": "C",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/C/web_browsing_total_price_of_selected_items_1_EVAL-C-web_browsing_total_price_of_selected_items_1-s4051/episode.json",
+    "sha256": {
+      "episode.json": "01bbb200ae37d4909e37153d4d317d4cf86e67566d764a84b6a815a2c536c9c5",
+      "manifest.json": "ae56233090e043d574a0d4cecac45a118c008811e7403e20a8c5818942ec7592",
+      "turns.jsonl": "54b944c36e894034be8fc42074d2edbb4e14a04577927191befbdf296bc1891f"
+    }
+  },
+  {
+    "task_id": "web_browsing/total_price_of_selected_items_2",
+    "condition": "C",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/C/web_browsing_total_price_of_selected_items_2_EVAL-C-web_browsing_total_price_of_selected_items_2-s4051/episode.json",
+    "sha256": {
+      "episode.json": "7e0a347d5a16cfda8257f79cbcfff7eabf19fdfaf6495ddbf7148b6c205c0f4c",
+      "manifest.json": "678319330ac3f43afb19cc1fcad6f5720c59f48db060270690894dbea202cd15",
+      "turns.jsonl": "9c8a8b7219dee3cc5862574920fd6577f324456f68e2eb3ec14f27f989d5b127"
+    }
+  },
+  {
+    "task_id": "web_browsing/total_price_of_selected_items_3",
+    "condition": "C",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/C/web_browsing_total_price_of_selected_items_3_EVAL-C-web_browsing_total_price_of_selected_items_3-s4051/episode.json",
+    "sha256": {
+      "episode.json": "c169008c006996b9e8094f44e13daf8e23fcbf0abf023b7b7f8d8f3b80829673",
+      "manifest.json": "64fae60e56ae1e9020a7eca2ae409c1ee858ac38777cbcdd98f14bd3f7462a20",
+      "turns.jsonl": "1f8406a69a6f5e86d6960afd01dfad335a7bc4969ba32e5a8f0a117b0669776d"
+    }
+  },
+  {
+    "task_id": "message_decoder/length_based_decoding_puzzle",
+    "condition": "D",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/D/message_decoder_length_based_decoding_puzzle_EVAL-D-message_decoder_length_based_decoding_puzzle-s4051/episode.json",
+    "sha256": {
+      "episode.json": "cd6e9b8f25079e5187159d59475930d06449d247426377ae9b696ab04c5ec3ee",
+      "manifest.json": "166637eecf3db7fbba735fd559e24acebcbedab0f343777f56612adf864cf4b9",
+      "turns.jsonl": "7d9824d0ef0f5c2ecb4c306aa949e368bc314b1fbb82302f6d054f4c10bcff7d"
+    }
+  },
+  {
+    "task_id": "message_decoder/shortest_caesar_decoded_message",
+    "condition": "D",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/D/message_decoder_shortest_caesar_decoded_message_EVAL-D-message_decoder_shortest_caesar_decoded_message-s4051/episode.json",
+    "sha256": {
+      "episode.json": "c9a9031fcf34b4f9a105f9a2df069c9cc45693e6c52e18c2f5d465439574fab5",
+      "manifest.json": "2cadb6d135377f5864a0d6990524168ce696cbf2e7995978a2fc5e16de6e475d",
+      "turns.jsonl": "701ce2c1ebbd9cade96c293baac81080849a06721f3bbf1d9b929d08f3a25e6a"
+    }
+  },
+  {
+    "task_id": "trade_calculator/comparative_profit_analysis",
+    "condition": "D",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/D/trade_calculator_comparative_profit_analysis_EVAL-D-trade_calculator_comparative_profit_analysis-s4051/episode.json",
+    "sha256": {
+      "episode.json": "07f8fa5992f61300572cb971e4e06058bddd540c3463be4ec8c75664ffa2d124",
+      "manifest.json": "ae584cbb8ba83637fe52b79c786dba8881521f906d2be36755a9b7729a7bcdf1",
+      "turns.jsonl": "143b985b73214346564dae6fe6073d9317ea648eceb7287587aebed806f4cc34"
+    }
+  },
+  {
+    "task_id": "trade_calculator/currency_fluctuation_hedging",
+    "condition": "D",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/D/trade_calculator_currency_fluctuation_hedging_EVAL-D-trade_calculator_currency_fluctuation_hedging-s4051/episode.json",
+    "sha256": {
+      "episode.json": "3be4405bc96f294c3316bb3db6e277558c871c3fb8813994db9300bed325e4d1",
+      "manifest.json": "eca1ea889c6b7fab7ac08d2719bdbd4b58292402952844e0c3604043f0e2e4bc",
+      "turns.jsonl": "ad1adc0e1ab0ffa6a321a87b8a192abffacb2ff4c5c9e4cd26e440e19b5e3336"
+    }
+  },
+  {
+    "task_id": "trade_calculator/optimal_trade_route_multiple_commodities",
+    "condition": "D",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/D/trade_calculator_optimal_trade_route_multiple_commodities_EVAL-D-trade_calculator_optimal_trade_route_multiple_commoditi/episode.json",
+    "sha256": {
+      "episode.json": "cbfada673063a165ae107147272a4ec00f9f9cd3f7c9c55678de1ac74b2e9c89",
+      "manifest.json": "9f332ca9a27aba99a1cbbe1240724a907f5f451fcbad7a65808fe97ea8900ecf",
+      "turns.jsonl": "9b5db9ce4d89fa6d68453d8dca2facd652ba4518a8831a570da4facb9b9a9ec4"
+    }
+  },
+  {
+    "task_id": "trade_calculator/taxed_commodity_export",
+    "condition": "D",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/D/trade_calculator_taxed_commodity_export_EVAL-D-trade_calculator_taxed_commodity_export-s4051/episode.json",
+    "sha256": {
+      "episode.json": "5b28b55216844865ed1f402011aafd209c4387f5a33dc18cba9bc365b25b8b6c",
+      "manifest.json": "9bcdf75794f9481864834c70d5e3e38f84de7be7a36ae62e9d7f33d677932328",
+      "turns.jsonl": "ac6a02b09f232890f525edf74c83c2c164a156db91bfee13ebe764c370a87ebb"
+    }
+  },
+  {
+    "task_id": "trade_calculator/variable_tariff_profit_maximization",
+    "condition": "D",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/D/trade_calculator_variable_tariff_profit_maximization_EVAL-D-trade_calculator_variable_tariff_profit_maximization-s4051/episode.json",
+    "sha256": {
+      "episode.json": "88ba4489cf81a7a733201dbc140a6ccb630f343d283e4bd2c9950d78b91edacd",
+      "manifest.json": "3b234a081572e82b7a9bc4e50dbe59d232609cbe88f309e2cedee4ecebaa45ee",
+      "turns.jsonl": "5f1d9506ca334912f0714ad3934aaec562758638412ec53ce77593d6fbd3a5eb"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/budget_trip_to_paris",
+    "condition": "D",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/D/travel_itinerary_planning_budget_trip_to_paris_EVAL-D-travel_itinerary_planning_budget_trip_to_paris-s4051/episode.json",
+    "sha256": {
+      "episode.json": "7fa60d6a2614c0b713e01dee53e99ae6158ef067cb3d2d78be282c45cd72f7af",
+      "manifest.json": "537f346012c11444bb9fc2b30174f2ebd5a181797fc513140ac8dbb16636b5c6",
+      "turns.jsonl": "0ec7dfb2a4fbb7721d5a1e29baf11b14aeb4ac1b891b3912c9d7764c9c16552d"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/grand_tour_vacation",
+    "condition": "D",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/D/travel_itinerary_planning_grand_tour_vacation_EVAL-D-travel_itinerary_planning_grand_tour_vacation-s4051/episode.json",
+    "sha256": {
+      "episode.json": "825e3399a8d717b4fc131c007513b1aeef1c603a3c355a3837160c7ec255a6f4",
+      "manifest.json": "3cabec060701f037491ad0a7cf29bc1046fe158307e335e8a08f3b786a495204",
+      "turns.jsonl": "774ea9e2a3e4fc7df75722645ee4d0615d25ffeddfe4cf3b8705d4eb2cf06e00"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/last_minute_tokyo_trip",
+    "condition": "D",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/D/travel_itinerary_planning_last_minute_tokyo_trip_EVAL-D-travel_itinerary_planning_last_minute_tokyo_trip-s4051/episode.json",
+    "sha256": {
+      "episode.json": "241efa33589c1f49b5fa8f5d4fd743b847084779835ffa6d40aed00be8ff2afb",
+      "manifest.json": "15cc521421f64d0c51e16fde32add01a5a791413cbc119c0ee593c58530ad3ed",
+      "turns.jsonl": "de7f4e5114c5c8be8bd242a34bec5a5541ab370874317c9813be1fc9ad0e9866"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/leisure_and_business_combo",
+    "condition": "D",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/D/travel_itinerary_planning_leisure_and_business_combo_EVAL-D-travel_itinerary_planning_leisure_and_business_combo-s4051/episode.json",
+    "sha256": {
+      "episode.json": "b982febc8a28526fa74f21ab976bcafe38210a35793810da80ea08bb44fc2272",
+      "manifest.json": "5b11d635e898c7227b2b74951ce6f164ae9161c141cbb8d3a2ff08b95b2697df",
+      "turns.jsonl": "e45aa091ee0b7a96e27799b1cb174d39860b2619b3cef2ca0c8967edeff5fdc8"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/leisure_multi_city_trip",
+    "condition": "D",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/D/travel_itinerary_planning_leisure_multi_city_trip_EVAL-D-travel_itinerary_planning_leisure_multi_city_trip-s4051/episode.json",
+    "sha256": {
+      "episode.json": "211686e0b01a9cae9b473046ed6256372ab99a4a92bf6f22e7b3513e4fa4b5c6",
+      "manifest.json": "14f472d06da5b92d2acd233e4eac6ca67e130de1ce1694fee897dca3cd5c0459",
+      "turns.jsonl": "1d6621054f179343e34585bb96b57078f8c0be073983e6d0477108871be1e7c6"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/london_business_trip",
+    "condition": "D",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/D/travel_itinerary_planning_london_business_trip_EVAL-D-travel_itinerary_planning_london_business_trip-s4051/episode.json",
+    "sha256": {
+      "episode.json": "24e50272c91f8ac7c9c46206b54d704ebeacd980675b906d924937749073d690",
+      "manifest.json": "1f7ddbd6f7b9b889f99faa5fb770b164b1964c82d8709cae402b18a2c04630e2",
+      "turns.jsonl": "3e2dd4d80830e653e1a9d52003ddb79fca28a58dc464a800db6a23f1e873c979"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/luxury_tokyo_trip",
+    "condition": "D",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/D/travel_itinerary_planning_luxury_tokyo_trip_EVAL-D-travel_itinerary_planning_luxury_tokyo_trip-s4051/episode.json",
+    "sha256": {
+      "episode.json": "15361eac53a8107488eff66186814a38f5118f29b6a9edc9e863da89647309ac",
+      "manifest.json": "98524921b9ec8e274dc859a73083f6175098502bcc1deac384770138fe0a5c6d",
+      "turns.jsonl": "58520162de9d1e0b2973e1b6d0b16a226e8cca5cbd860e243b6bc58edacb12c0"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/new_york_holiday_season",
+    "condition": "D",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/D/travel_itinerary_planning_new_york_holiday_season_EVAL-D-travel_itinerary_planning_new_york_holiday_season-s4051/episode.json",
+    "sha256": {
+      "episode.json": "4cb9989dd0555a43fa177d5b7e82b4c286e887d409177d21cae8357910a471e5",
+      "manifest.json": "d7f775fce03938109e915d4fe5c9834fab9a3b9dbb246b46df4717ce3cc77fd9",
+      "turns.jsonl": "5271a01d31f838165fb0f2e84b2fb7203881b92c89428631bcd4ebc80a749f23"
+    }
+  },
+  {
+    "task_id": "travel_itinerary_planning/three_city_european_tour",
+    "condition": "D",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/D/travel_itinerary_planning_three_city_european_tour_EVAL-D-travel_itinerary_planning_three_city_european_tour-s4051/episode.json",
+    "sha256": {
+      "episode.json": "3a5a5095f8f4c9cc9341b3aa3d77c202ec53ac812ad75e66d0b10f24043ce59f",
+      "manifest.json": "f3210b46a9b2cccfa6403f650fadba9360675a50e26515128a397426f982af7b",
+      "turns.jsonl": "9cd0f0e52b46b5174a751e1a893aa7e0b65bc3be8fa1aeefdeeb48dbda958028"
+    }
+  },
+  {
+    "task_id": "web_browsing/email_of_henry_santiago",
+    "condition": "D",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/D/web_browsing_email_of_henry_santiago_EVAL-D-web_browsing_email_of_henry_santiago-s4051/episode.json",
+    "sha256": {
+      "episode.json": "2a98daef810b0fd12a6c09a737567b7b94089fe9a33ecf26eb11874e03de0402",
+      "manifest.json": "d115bde393caa57fb77e113ae399add9eaef2f5ba7ccdb99a0177321b3dafd21",
+      "turns.jsonl": "5c4b6f8873a4c981d7c06c4b3fd272402b04d2509bbea650f069e3399a252f33"
+    }
+  },
+  {
+    "task_id": "web_browsing/email_of_kimberly_dudley",
+    "condition": "D",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/D/web_browsing_email_of_kimberly_dudley_EVAL-D-web_browsing_email_of_kimberly_dudley-s4051/episode.json",
+    "sha256": {
+      "episode.json": "810c146b6c5405807c21a3fcf1e25265bf0362e9f5afed62169eea56d9e85ffe",
+      "manifest.json": "a59c0aaa7857cf2e672281d08f7615c0dca70c98bf15d1090d167e58bb15498e",
+      "turns.jsonl": "a82122b585ffd71ed464a4522598ae41ac88d9b9fa82257931a58c84b50f48c5"
+    }
+  },
+  {
+    "task_id": "web_browsing/email_of_meredith_barnes",
+    "condition": "D",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/D/web_browsing_email_of_meredith_barnes_EVAL-D-web_browsing_email_of_meredith_barnes-s4051/episode.json",
+    "sha256": {
+      "episode.json": "386dec53d6e9dbdffd36dc49c86e6999c12dd3d6305e736a95a1fe227420adfb",
+      "manifest.json": "8d39313fc98ff3cfa774e0b23da884edd005beee35a10a29070f5dfba4653bec",
+      "turns.jsonl": "d807d9015bf07d337ff43b7e2c8158062e54685c8545fffa1a142c2a7bc64270"
+    }
+  },
+  {
+    "task_id": "web_browsing/expertise_of_henry_santiago",
+    "condition": "D",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/D/web_browsing_expertise_of_henry_santiago_EVAL-D-web_browsing_expertise_of_henry_santiago-s4051/episode.json",
+    "sha256": {
+      "episode.json": "8509b7acc4641a2871410a8b9d7e6cb25f7150049a9367826b3caf868f71d8c2",
+      "manifest.json": "cf1b407382187956157fe34c0cce9bc661d326cc5c60e903c3b19c557d37b068",
+      "turns.jsonl": "f01d29a41f16f527cc51f632b3c60911d2df883dbe934ad9d47235e6c7807000"
+    }
+  },
+  {
+    "task_id": "web_browsing/expertise_of_kimberly_dudley",
+    "condition": "D",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/D/web_browsing_expertise_of_kimberly_dudley_EVAL-D-web_browsing_expertise_of_kimberly_dudley-s4051/episode.json",
+    "sha256": {
+      "episode.json": "4398596382b4bc62fd8655c2e759ac94d0b0d842379f6d016a02d694ef872f57",
+      "manifest.json": "ee8771a1def08359baaf555c6f661e137a286d8d40c6680e507289a12728cafa",
+      "turns.jsonl": "21aaa7b8ef2ffd46093b351a3623d2b90be1e7ce0e36e853247d04b40a9d4963"
+    }
+  },
+  {
+    "task_id": "web_browsing/expertise_of_meredith_barnes",
+    "condition": "D",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/D/web_browsing_expertise_of_meredith_barnes_EVAL-D-web_browsing_expertise_of_meredith_barnes-s4051/episode.json",
+    "sha256": {
+      "episode.json": "5d6677ed424e9f3218d9dc9f2a864d7e7e4bf95388d41f2d7fa4ec96c6c555f7",
+      "manifest.json": "facb87d4418ee0797a6e332eb3cc91a307fab10e2075d96f2bba7be40d4aa957",
+      "turns.jsonl": "f174102fd35806c379057a57ffb4403c545bd7a70c8c7698d6c8a886acd7e0d3"
+    }
+  },
+  {
+    "task_id": "web_browsing/price_of_legendary_crystal_ball",
+    "condition": "D",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/D/web_browsing_price_of_legendary_crystal_ball_EVAL-D-web_browsing_price_of_legendary_crystal_ball-s4051/episode.json",
+    "sha256": {
+      "episode.json": "97dc8b7392768f79af4395cb66fb30f4f8c10951b4805ab0d414ee2a614284e0",
+      "manifest.json": "3eb5059ae3d0bac00c7e8bd2617ce6fd04d0146584fb68cabc2b6024d4043771",
+      "turns.jsonl": "caa8eca11b365106488a00114825d4d1b39375a8049a88719002d8f5429dad78"
+    }
+  },
+  {
+    "task_id": "web_browsing/price_of_legendary_spellbook",
+    "condition": "D",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/D/web_browsing_price_of_legendary_spellbook_EVAL-D-web_browsing_price_of_legendary_spellbook-s4051/episode.json",
+    "sha256": {
+      "episode.json": "f57bebf83ac06b940b6c419e5351dfece4a99773775ab31583950c0d1062961e",
+      "manifest.json": "d7ea6dab4fa19e349d492010c77d34063c9199698907add906ef2959fb27cef1",
+      "turns.jsonl": "2fd3a25896a68d48c212a1f676a2f6b77771a15fc4974783e99bdf5eaaa92964"
+    }
+  },
+  {
+    "task_id": "web_browsing/total_price_of_selected_items_1",
+    "condition": "D",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/D/web_browsing_total_price_of_selected_items_1_EVAL-D-web_browsing_total_price_of_selected_items_1-s4051/episode.json",
+    "sha256": {
+      "episode.json": "5b69072872ff9de795acdbfe1676de071dbd641a26523f7fa196b9c117075714",
+      "manifest.json": "8349fb1b2d835493ba8ce5ecf09fea4cf290a42e5740aa5e4c6d4560748853ab",
+      "turns.jsonl": "10183d98d91ec43f9e7f573d9c40afe964c46047f42a6cc74bb969ff1dce9cbd"
+    }
+  },
+  {
+    "task_id": "web_browsing/total_price_of_selected_items_2",
+    "condition": "D",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/D/web_browsing_total_price_of_selected_items_2_EVAL-D-web_browsing_total_price_of_selected_items_2-s4051/episode.json",
+    "sha256": {
+      "episode.json": "e0368b7013fd1b3cb2e55575cde3170a01243d0f5cdea2171a925ba4b1750ea7",
+      "manifest.json": "ba3a7b087d17e8e6ebd2d9ec9dd79ca7649cabcf444ab7cd5f54f496c112b648",
+      "turns.jsonl": "c118e59d1548af74573935c49b2136f1281d764efcea8ea14f89da0a15047446"
+    }
+  },
+  {
+    "task_id": "web_browsing/total_price_of_selected_items_3",
+    "condition": "D",
+    "episode_path": "runs/eval/eval_freeze_v1_20261130_020552/EVAL/D/web_browsing_total_price_of_selected_items_3_EVAL-D-web_browsing_total_price_of_selected_items_3-s4051/episode.json",
+    "sha256": {
+      "episode.json": "a12d17771f8ce8651978a1a68059958c5a6f82c26786f4ee5f96b7a808618b8b",
+      "manifest.json": "eb40feed464155e4a376ce48cee62b4a5607f8c216ffc5798083684093a232b8",
+      "turns.jsonl": "38c2581f18bb7e15d8b3cad8c878ea8b1454e98b2c1da7a32656519ffa9f8ac7"
+    }
+  }
+]
