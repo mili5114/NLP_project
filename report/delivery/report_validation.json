@@ -1,0 +1,8 @@
+{
+  "body_pages": 6,
+  "references_pages": 1,
+  "appendix_pages": 1,
+  "result_counts_checked_against": "docs/evidence/eval_freeze_v1_20261130/condition_summary.csv",
+  "visual_review": "all pages rendered; first and reference pages rechecked after literature update",
+  "status": "team review copy; registered author names and original resource attachments pending"
+}

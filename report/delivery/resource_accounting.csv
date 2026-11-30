@@ -1,0 +1,12 @@
+scope,job_id,gpu_hours,source,evidence_status
+A platform and baseline jobs through 2026-11-26,aggregate,3.06,docs/gpu_ledger.md,"owner-reported aggregate, rounded"
+B DEV/pilot,14153611,0.024444444444444446,configs/frozen/dev_gpu_ledger.psv,committed sacct-format export
+B DEV/pilot,14194165,0.17944444444444443,configs/frozen/dev_gpu_ledger.psv,committed sacct-format export
+B DEV/pilot,14194166,0.18388888888888888,configs/frozen/dev_gpu_ledger.psv,committed sacct-format export
+B DEV/pilot,14194167,0.16194444444444445,configs/frozen/dev_gpu_ledger.psv,committed sacct-format export
+B DEV/pilot,14199243,0.17472222222222222,configs/frozen/dev_gpu_ledger.psv,committed sacct-format export
+formal EVAL,14210032,0.3244444444444444,WorkBuddy execution handoff,reported; raw sacct export still pending
+formal EVAL,14210033,0.2436111111111111,WorkBuddy execution handoff,reported; raw sacct export still pending
+formal EVAL,14210034,0.23,WorkBuddy execution handoff,reported; raw sacct export still pending
+formal EVAL,14210035,0.2275,WorkBuddy execution handoff,reported; raw sacct export still pending
+C GPU environment verification and other active preparation jobs,14208402 and any other active validation jobs,,WorkBuddy execution handoff,duration missing; not assumed zero

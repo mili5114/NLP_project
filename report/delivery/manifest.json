@@ -6,7 +6,7 @@
   "open_items": [
     "course poster size and registered author names",
     "TA demo/recording format",
-    "B final report assembly",
+    "team review of integrated report",
     "original environment verification and complete resource ledger attachments"
   ],
   "files": [
@@ -60,7 +60,15 @@
     },
     {
       "path": "report/delivery/README.md",
-      "sha256": "0251d1ba55f52e8ca858a68dbf0151b8935ebe66f043ef4252ebf1c8dc3bd824"
+      "sha256": "ab4014b3a340ce00a89eb1012ccebd46c81a1642d63c7147395d808e4aca65af"
+    },
+    {
+      "path": "report/delivery/report_validation.json",
+      "sha256": "8fd8b3cb785fb68948bcd7077f3970bd4d1d65b51d72a91b52f762b69f90cd31"
+    },
+    {
+      "path": "report/delivery/resource_accounting.csv",
+      "sha256": "8cb0d1d2cba4e32aea17462585197a68bc59a04145ff07832c43acebf39f7fdb"
     },
     {
       "path": "report/demo/build_backup.py",
@@ -123,6 +131,14 @@
       "sha256": "ecf1a53cc846b4df2cf3eb1a7c52e154650c4cc7a3540a323d9f93a053153fa6"
     },
     {
+      "path": "report/final_report.md",
+      "sha256": "f6423743f2bd9057d5a85701d2a11867a1212aaffee02d87881329d123aac06e"
+    },
+    {
+      "path": "report/final_report.pdf",
+      "sha256": "d519f99061a05009c41ea7af9cb3ea760d73ceadd38562379f95896f209573e2"
+    },
+    {
       "path": "report/poster/build_poster.py",
       "sha256": "a1d3d2573a25cfbdb754b3bdb1d206aeb9e3db60ee126a09ecec158eae6cd7f1"
     },
@@ -137,6 +153,10 @@
     {
       "path": "report/sections/03_results.md",
       "sha256": "5b13587f781cebf06e643e97e46f7e56189529465781b4ddbc37e04c1fb11ca0"
+    },
+    {
+      "path": "scripts/build_final_report.py",
+      "sha256": "15f99093d6535c1eabd69d85219f833eff25b693e2b3ac357cc6c7b90cc91fb5"
     }
   ]
 }

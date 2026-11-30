@@ -2,10 +2,10 @@
 from pathlib import Path
 import json,hashlib,zipfile
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'report/delivery';OUT.mkdir(exist_ok=True)
-files=[ROOT/'report/poster.pdf',ROOT/'report/sections/03_results.md',OUT/'README.md']
+files=[ROOT/'report/poster.pdf',ROOT/'report/sections/03_results.md',ROOT/'report/final_report.pdf',ROOT/'report/final_report.md',ROOT/'scripts/build_final_report.py',OUT/'resource_accounting.csv',OUT/'report_validation.json',OUT/'README.md']
 for directory in ['report/poster','report/demo','report/figures/eval_freeze_v1','docs/evidence/eval_freeze_v1_20261130']:
  files.extend(p for p in (ROOT/directory).rglob('*') if p.is_file() and '__pycache__' not in p.parts)
-files=sorted(set(files));manifest={'date':'2026-11-30','scope':'C presentation and audited public results','batch':'eval_freeze_v1_20261130_020552','runner_commit':'a02fdd9bd122238ad925e93c03135d3eaf9c26ba','open_items':['course poster size and registered author names','TA demo/recording format','B final report assembly','original environment verification and complete resource ledger attachments'],'files':[{'path':p.relative_to(ROOT).as_posix(),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in files]}
+files=sorted(set(files));manifest={'date':'2026-11-30','scope':'C presentation and audited public results','batch':'eval_freeze_v1_20261130_020552','runner_commit':'a02fdd9bd122238ad925e93c03135d3eaf9c26ba','open_items':['course poster size and registered author names','TA demo/recording format','team review of integrated report','original environment verification and complete resource ledger attachments'],'files':[{'path':p.relative_to(ROOT).as_posix(),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in files]}
 (OUT/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf8')
 with zipfile.ZipFile(OUT/'C_delivery_20261130.zip','w',zipfile.ZIP_DEFLATED) as z:
  for p in files+[OUT/'manifest.json']:z.write(p,p.relative_to(ROOT))
