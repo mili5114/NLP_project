@@ -165,3 +165,36 @@ Thumbs.db
 !/runs/dev_full_v4/DEV/B/**/episode.json
 !/runs/dev_full_v4/DEV/B/**/manifest.json
 !/runs/dev_full_v4/DEV/B/**/turns.jsonl
+
+# 2026-11-30: 正式 EVAL 冻结批（27x4=108 槽位，运行代码 a02fdd9，批次 eval_freeze_v1_20261130_020552）
+# 只入 episode/manifest/turns、索引、作业账目与日志；敏感扫描无命中后入库。
+!/runs/eval/
+!/runs/eval/eval_freeze_v1_20261130_020552/
+!/runs/eval/eval_freeze_v1_20261130_020552/index.jsonl
+!/runs/eval/eval_freeze_v1_20261130_020552/freeze_manifest.json
+!/runs/eval/eval_freeze_v1_20261130_020552/jobs.tsv
+!/runs/eval/eval_freeze_v1_20261130_020552/launch.txt
+!/runs/eval/eval_freeze_v1_20261130_020552/prelaunch_status.txt
+!/runs/eval/eval_freeze_v1_20261130_020552/jobs/
+!/runs/eval/eval_freeze_v1_20261130_020552/EVAL/
+!/runs/eval/eval_freeze_v1_20261130_020552/EVAL/A/
+!/runs/eval/eval_freeze_v1_20261130_020552/EVAL/A/*/
+!/runs/eval/eval_freeze_v1_20261130_020552/EVAL/A/**/episode.json
+!/runs/eval/eval_freeze_v1_20261130_020552/EVAL/A/**/manifest.json
+!/runs/eval/eval_freeze_v1_20261130_020552/EVAL/A/**/turns.jsonl
+!/runs/eval/eval_freeze_v1_20261130_020552/EVAL/B/
+!/runs/eval/eval_freeze_v1_20261130_020552/EVAL/B/*/
+!/runs/eval/eval_freeze_v1_20261130_020552/EVAL/B/**/episode.json
+!/runs/eval/eval_freeze_v1_20261130_020552/EVAL/B/**/manifest.json
+!/runs/eval/eval_freeze_v1_20261130_020552/EVAL/B/**/turns.jsonl
+!/runs/eval/eval_freeze_v1_20261130_020552/EVAL/C/
+!/runs/eval/eval_freeze_v1_20261130_020552/EVAL/C/*/
+!/runs/eval/eval_freeze_v1_20261130_020552/EVAL/C/**/episode.json
+!/runs/eval/eval_freeze_v1_20261130_020552/EVAL/C/**/manifest.json
+!/runs/eval/eval_freeze_v1_20261130_020552/EVAL/C/**/turns.jsonl
+!/runs/eval/eval_freeze_v1_20261130_020552/EVAL/D/
+!/runs/eval/eval_freeze_v1_20261130_020552/EVAL/D/*/
+!/runs/eval/eval_freeze_v1_20261130_020552/EVAL/D/**/episode.json
+!/runs/eval/eval_freeze_v1_20261130_020552/EVAL/D/**/manifest.json
+!/runs/eval/eval_freeze_v1_20261130_020552/EVAL/D/**/turns.jsonl
+!/runs/eval/eval_freeze_v1_20261130_020552/jobs/*
