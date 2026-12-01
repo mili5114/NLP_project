@@ -60,15 +60,15 @@
     },
     {
       "path": "report/delivery/poster_revision_20261201.json",
-      "sha256": "0ac3dec75e4eeef8bfd3ecb4279fc73a630d89b2493d087471c890b2584e3390"
+      "sha256": "1557f3b097fc7074bbad7d45c9eac6998383cba743166f39897319efd2c9a93b"
     },
     {
       "path": "report/delivery/README.md",
-      "sha256": "eacc5dd6f1cc408275d0e0aaee8fd4b02edd8b05fbffc43c8b8a7e29b0463b1c"
+      "sha256": "8e5991a98e282c573b8d7a281ec6b2232a6ffe81075fa0c3730fab056e4eb1cf"
     },
     {
       "path": "report/delivery/report_validation.json",
-      "sha256": "8fd8b3cb785fb68948bcd7077f3970bd4d1d65b51d72a91b52f762b69f90cd31"
+      "sha256": "d252d4b9a612f5a1f9ebc17d060ba21160b722fda4298dbf940792f7a45dcc42"
     },
     {
       "path": "report/delivery/resource_accounting.csv",
@@ -140,11 +140,43 @@
     },
     {
       "path": "report/final_report.pdf",
-      "sha256": "d519f99061a05009c41ea7af9cb3ea760d73ceadd38562379f95896f209573e2"
+      "sha256": "166788c337753185aa378f4b0fc77ffad632ab04147bc0fba3bfc3f0269f0e8f"
+    },
+    {
+      "path": "report/overleaf/figures/token_cost.pdf",
+      "sha256": "2773e3aa82d822175c3d31b88e0f24739e8435bc66a8e91d096ce6da3c5706ad"
+    },
+    {
+      "path": "report/overleaf/main.pdf",
+      "sha256": "1f738894a3547e2f003036db23397c4cb100066d4eb36372049aede16d74b998"
+    },
+    {
+      "path": "report/overleaf/main.tex",
+      "sha256": "6eaf43c46c2395d29060560eb8ac6a38c379b97a7d19a5caaacc11eb461ac739"
+    },
+    {
+      "path": "report/overleaf/nips15submit_e.sty",
+      "sha256": "75f96d2d1f3d84b39eced83b47957d2a3b8f70da541aa37832aa7775f199baa0"
+    },
+    {
+      "path": "report/overleaf/PROJECT_URL.txt",
+      "sha256": "ce35d017fab93105caeb2c7ab9090b01aff3dc6527001b8af006d3c68f4c4ea3"
+    },
+    {
+      "path": "report/overleaf/README.md",
+      "sha256": "fb5235a2f9e6ffbca6895c466f47c847ba4fbddab73828f08e0aabb4001b55a1"
+    },
+    {
+      "path": "report/overleaf/validation.json",
+      "sha256": "956ee85045bb10d2f698b05132d4dce75fa25a7389af3fee749b8e16dabcc14d"
+    },
+    {
+      "path": "report/overleaf_project.zip",
+      "sha256": "9694c996efda78cbfdc49cfa43ccb115b96e89a314c447a39049ad4cdfe76d7d"
     },
     {
       "path": "report/poster/build_poster.py",
-      "sha256": "3c91c872aab97b63a25326239c5b79ac4ec1b5d9ee39c9627db864907760ffd6"
+      "sha256": "020ca8b45dc7bf26bfecf374d40666b3af2a6434d7d8dd02b697b204b44604e3"
     },
     {
       "path": "report/poster/build_small_poster.py",
@@ -152,19 +184,19 @@
     },
     {
       "path": "report/poster/poster_A2_portrait.pdf",
-      "sha256": "55e74c6b972521243a5bf49ff3c0a735a2e45bbcd2801ddd2aaae5f0a01f6475"
+      "sha256": "46d3edfbf17745ed69dda8a5cdd180a5b42fc773f72a317616975d298c50d599"
     },
     {
       "path": "report/poster/preview.png",
-      "sha256": "5372c33f695a592a1f0f23a6ec42e357219b947cc6caba5d9445a6c378b7d88e"
+      "sha256": "509a5011de798da8c3e63bc38e324aca0427912ec8cc95ef6c17ef3256a694bd"
     },
     {
       "path": "report/poster/preview_A2.png",
-      "sha256": "4edcc999e83cbbc3ef9d1429bda87005f9101089f6d40fbe9cc9287867ae1a73"
+      "sha256": "cb1afebe876e206926584dd01437419e58016dcb564c668a02b045d8e21e6316"
     },
     {
       "path": "report/poster.pdf",
-      "sha256": "6dc37a803c86f63c88dc805113d6d9eac1e8346d0c03e51adbeea356e941fb7c"
+      "sha256": "3dace41499285371c2590505c6007d36e21e53859c45098467e38c29c1a8886c"
     },
     {
       "path": "report/sections/03_results.md",
@@ -172,7 +204,11 @@
     },
     {
       "path": "scripts/build_final_report.py",
-      "sha256": "15f99093d6535c1eabd69d85219f833eff25b693e2b3ac357cc6c7b90cc91fb5"
+      "sha256": "2f4d41677e2b451dd497ed4d005c5197ea2e64afd207312edb746537e3437565"
+    },
+    {
+      "path": "scripts/build_overleaf.py",
+      "sha256": "d0262aa6f7fa26598a9adf9c86288e20a41ae355a6612b0a267c487221de10c3"
     }
   ]
 }

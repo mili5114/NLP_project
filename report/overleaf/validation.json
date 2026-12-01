@@ -1,0 +1,11 @@
+{
+  "overleaf_project_url": "https://www.overleaf.com/project/6b0e8cfcd14fc97b31b0eea1",
+  "online_status": "Compile finished; downloaded original online PDF through browser",
+  "body_pages": 6,
+  "total_pages": 8,
+  "style_url": "https://media.nips.cc/Conferences/2015/Styles/nips15submit_e.sty",
+  "style_sha256": "75f96d2d1f3d84b39eced83b47957d2a3b8f70da541aa37832aa7775f199baa0",
+  "online_pdf_sha256": "166788c337753185aa378f4b0fc77ffad632ab04147bc0fba3bfc3f0269f0e8f",
+  "local_compilation": "Tectonic success; no overfull boxes; underfull spacing warnings remain",
+  "reference_answers_in_upload": false
+}

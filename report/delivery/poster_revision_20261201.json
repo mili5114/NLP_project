@@ -1,12 +1,15 @@
 {
   "report/poster.pdf": {
     "before_words": 503,
-    "after_words": 238,
-    "page_count": 1
+    "after_words": 282,
+    "page_count": 1,
+    "minimal_revision_words": 238
   },
   "report/poster/poster_A2_portrait.pdf": {
     "before_words": 332,
-    "after_words": 157,
-    "page_count": 1
-  }
+    "after_words": 194,
+    "page_count": 1,
+    "minimal_revision_words": 157
+  },
+  "revision_goal": "Clear question, method, shared setup, results and conclusion with moderate text density"
 }

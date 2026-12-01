@@ -40,3 +40,9 @@ A/B/C/D成功19/22/23/24。C相对B输入token低1.53%，相对D低1.24%，但�
 ## 2026-12-01：海报精简版
 
 两版均改为图示优先：A1文字约503→238词、A2约332→157词（PDF提取词数）。正文只保留方法对照、成功率图、输入成本/消融和一个真实案例，细节放报告与demo。印刷尺寸不变，正式结果和局限不变。A1保留输入token柱图；A2进一步聚焦C/D取舍。
+
+## 2026-12-01: Overleaf and balanced poster revision
+
+Project: https://www.overleaf.com/project/6b0e8cfcd14fc97b31b0eea1 . report/final_report.pdf is the online-compiled PDF: six body pages, one reference page, one appendix page. The earlier review layout is archived as final_report_review_layout.pdf. The official 2015 style is unchanged.
+
+Current posters restore the question, method, common setup and conclusion: approximately 282 words (A1), 194 words (A2). The earlier 238/157-word figures describe the previous sparse revision. Dimensions, frozen methods and results are unchanged.
