@@ -1,10 +1,10 @@
 {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "scope": "C presentation and audited public results",
   "batch": "eval_freeze_v1_20261130_020552",
   "runner_commit": "a02fdd9bd122238ad925e93c03135d3eaf9c26ba",
   "open_items": [
-    "course poster size and registered author names",
+    "board selection and registered author names",
     "TA demo/recording format",
     "team review of integrated report",
     "original environment verification and complete resource ledger attachments"
@@ -60,7 +60,7 @@
     },
     {
       "path": "report/delivery/README.md",
-      "sha256": "ab4014b3a340ce00a89eb1012ccebd46c81a1642d63c7147395d808e4aca65af"
+      "sha256": "174a5a7ae93a637d7b4d0aaa76f70505aee866d11b860bfbdda9ff19bfd026f2"
     },
     {
       "path": "report/delivery/report_validation.json",
@@ -143,8 +143,20 @@
       "sha256": "a1d3d2573a25cfbdb754b3bdb1d206aeb9e3db60ee126a09ecec158eae6cd7f1"
     },
     {
+      "path": "report/poster/build_small_poster.py",
+      "sha256": "a8e6fe604fe8655e5c495988dcb68f782bc95967e91e0cff67c9cddd4f1eb491"
+    },
+    {
+      "path": "report/poster/poster_A2_portrait.pdf",
+      "sha256": "ea9c1797c94ee3470c52a667b305776d8cbcf7415af6aa0f0729836dd9b7055d"
+    },
+    {
       "path": "report/poster/preview.png",
       "sha256": "f855bf5c151f6dc47e63c13d1e1928110cbb697499299e49be51de9115a2f5bf"
+    },
+    {
+      "path": "report/poster/preview_A2.png",
+      "sha256": "591ffa3437a78b63a185beec1edbb035104252a811885f78712208062496bfad"
     },
     {
       "path": "report/poster.pdf",
