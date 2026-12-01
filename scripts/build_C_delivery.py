@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,hashlib,zipfile
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'report/delivery';OUT.mkdir(exist_ok=True)
-files=[ROOT/'report/poster.pdf',ROOT/'report/sections/03_results.md',ROOT/'report/final_report.pdf',ROOT/'report/final_report.md',ROOT/'scripts/build_final_report.py',OUT/'resource_accounting.csv',OUT/'report_validation.json',OUT/'README.md']
+files=[ROOT/'report/poster.pdf',ROOT/'report/sections/03_results.md',ROOT/'report/final_report.pdf',ROOT/'report/final_report.md',ROOT/'scripts/build_final_report.py',OUT/'resource_accounting.csv',OUT/'report_validation.json',OUT/'poster_revision_20261201.json',OUT/'README.md']
 for directory in ['report/poster','report/demo','report/figures/eval_freeze_v1','docs/evidence/eval_freeze_v1_20261130']:
  files.extend(p for p in (ROOT/directory).rglob('*') if p.is_file() and '__pycache__' not in p.parts)
 files=sorted(set(files));manifest={'date':'2026-12-01','scope':'C presentation and audited public results','batch':'eval_freeze_v1_20261130_020552','runner_commit':'a02fdd9bd122238ad925e93c03135d3eaf9c26ba','open_items':['board selection and registered author names','TA demo/recording format','team review of integrated report','original environment verification and complete resource ledger attachments'],'files':[{'path':p.relative_to(ROOT).as_posix(),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in files]}

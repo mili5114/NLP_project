@@ -36,3 +36,7 @@ A/B/C/D成功19/22/23/24。C相对B输入token低1.53%，相对D低1.24%，但�
 ## 重建和便携包
 
 海报/静态备份构建需要Python reportlab（本次使用Codex bundled Python），demo构建只需要标准库和完整仓库原始轨迹。便携包C_delivery_20261130.zip包含已生成的PDF/HTML/讲稿和公开证据；解压后直接打开report/demo/index.html即可回放。源文件重建仍需完整仓库。包由scripts/build_C_delivery.py生成，公开文件hash在manifest.json中；zip本身不作为唯一原始证据。
+
+## 2026-12-01：海报精简版
+
+两版均改为图示优先：A1文字约503→238词、A2约332→157词（PDF提取词数）。正文只保留方法对照、成功率图、输入成本/消融和一个真实案例，细节放报告与demo。印刷尺寸不变，正式结果和局限不变。A1保留输入token柱图；A2进一步聚焦C/D取舍。

@@ -1,74 +1,111 @@
-"""Editable vector poster source. Render: bundled Python build_poster.py."""
+"""Sparse vector posters: render A1 landscape or A2 portrait from audited CSV."""
 from pathlib import Path
-import csv,json
+import csv
 from reportlab.pdfgen import canvas
-from reportlab.lib.colors import HexColor,Color,white
+from reportlab.lib.colors import HexColor
 from reportlab.platypus import Paragraph
 from reportlab.lib.styles import ParagraphStyle
 ROOT=Path(__file__).resolve().parents[2]
-W,H=2383.94,1683.78 # A1 landscape; adaptable layout, not an asserted course size
-NAVY='#102B3A';TEAL='#087E8B';CORAL='#B84936';MUTED='#536876';PAPER='#F1F5F5';BORDER='#D4E0E4'
-OUT=ROOT/'report/poster.pdf';c=canvas.Canvas(str(OUT),pagesize=(W,H));c.setTitle('Less redundant feedback. A better CodeAct agent?');c.setAuthor('AIAA4051 Project 14 team')
-def rect(x,y,w,h,color,r=0):
- c.setFillColor(HexColor(color));c.setStrokeColor(HexColor(color));c.roundRect(x,H-y-h,w,h,r,fill=1,stroke=0)
-def text(s,x,y,w,size=23,color=NAVY,bold=False,leading=None):
- style=ParagraphStyle('p',fontName='Helvetica-Bold' if bold else 'Helvetica',fontSize=size,leading=leading or size*1.3,textColor=HexColor(color))
- p=Paragraph(s,style);_,h=p.wrap(w,H);p.drawOn(c,x,H-y-h);return h
-def section(title,x,y,w,h):
- rect(x,y,w,h,'#FFFFFF',16);text(title,x+24,y+22,w-48,29,bold=True);rect(x+24,y+72,54,5,TEAL)
-def line(s,x,y,size=22,color=NAVY,bold=False):
- c.setFont('Helvetica-Bold' if bold else 'Helvetica',size);c.setFillColor(HexColor(color));c.drawString(x,H-y-size,s)
-rect(0,0,W,H,PAPER);rect(0,0,W,218,NAVY)
-text('Less redundant feedback.<br/>A better CodeAct agent?',60,28,1800,57,'#FFFFFF',True,64)
-text('AIAA4051 | Project 14',1850,42,470,25,'#74D2D3',True)
-text('SibeiLYU  /  xuzhueor  /  Qidan Zheng',60,170,1800,22,'#C9DCDF')
-text('FROZEN HELD-OUT EVALUATION  |  27 tasks per condition  |  every failure retained',60,239,2200,21,MUTED,True)
-summary=list(csv.DictReader((ROOT/'docs/evidence/eval_freeze_v1_20261130/condition_summary.csv').open()))
-for i,s in enumerate(summary):
- x=60+i*574;rect(x,284,542,108,'#FFFFFF',12);rect(x,284,8,108,TEAL if s['condition']=='C' else NAVY,3)
- text(s['condition']+'  '+{'A':'Official output','B':'Full Trace','C':'Python-first + filter','D':'Python-first, no filter'}[s['condition']],x+26,296,500,22,bold=True)
- text(s['success_count']+'/27',x+26,328,230,38,TEAL if s['condition']=='C' else NAVY,True)
- text(f"{int(s['success_count'])/27:.2%} success",x+260,342,255,25,MUTED)
-L,C,R=60,742,1704
-section('01  Question & mechanism',L,424,650,460)
-text('Can removing already-visible tool returns reduce cost without losing useful context?',L+24,514,602,27,bold=True)
-text('CodeAct alternates Python actions, real tool calls and feedback. Feedback is part of the next model input.',L+24,627,602,24)
-text('<b>C:</b> Python output first. Remove a successful return from the trace only when its complete normalized text is already visible and at least 24 characters long.',L+24,714,602,23)
-text('<b>D:</b> Same format and budget, with filtering disabled. Errors and blocked calls stay visible.',L+24,819,602,21)
-section('02  Controlled comparison',L,914,650,570)
-y=1004
-for head,body in [('Model','Qwen3.5-4B; BF16, greedy, non-thinking; one fixed revision and seed (4051).'),('Selection','16 DEV tasks; thresholds 12 / 24 / 48. All 14/16; C2 wins the prespecified tie-break.'),('Common budgets','12 interaction calls + final-only; 384 / 128 output tokens; 3072 total; 180 seconds/task.'),('Feedback','2000 characters total; Python body up to 1000; trace fills the remaining room.'),('Reused vs changed','Reused official CodeAct tasks/tools. A built the runner; B changed feedback; C built offline scoring, audit and analysis.')]:
- text(head,L+24,y,602,22,TEAL,True);h=text(body,L+24,y+32,602,21);y+=h+44
-section('03  Results: quality and cost',C,424,930,620)
-text('C is not the most accurate condition.',C+24,514,882,32,bold=True)
-text('Filtering saves a little input, but loses one success against its matched ablation.',C+24,563,882,23,MUTED)
-# Vector success bars; full 0..100% axis.
-bx=C+102;by=662;bw=700;bh=190
-for tick in (0,25,50,75,100):
- yy=by+bh-bh*tick/100;rect(bx,yy,bw,1,BORDER);text(str(tick)+'%',C+24,yy-11,70,17,MUTED)
-for i,s in enumerate(summary):
- x=bx+42+i*174;value=int(s['success_count'])/27;rect(x,by+bh-bh*value,98,bh*value,TEAL if s['condition']=='C' else NAVY,4);text(s['condition'],x+30,by+bh+10,65,23,bold=True);text(str(s['success_count'])+'/27',x+12,by+bh-bh*value-34,115,20,bold=True)
-xs=[C+24,C+162,C+350,C+550,C+730]
-for x,label in zip(xs,['Condition','Input tokens','Output tokens','Calls','Correct']):text(label,x,910,185,19,MUTED,True)
-for i,s in enumerate(summary):
- y=946+25*i
- for x,val in zip(xs,[s['condition'],f"{float(s['mean_input_tokens']):,.2f}",f"{float(s['mean_output_tokens']):,.2f}",f"{float(s['mean_model_calls']):.2f}",s['success_count']+'/27']):text(val,x,y,185,19)
-section('04  Paired trajectory: a quality regression',C,1076,930,408)
-text('grand_tour_vacation  |  C versus D',C+24,1163,882,25,bold=True)
-text('Turn 1: same four flight calls. C omits event 4 because its return is already in Python output. Visible feedback: <b>768 vs 992 characters</b>.',C+24,1210,882,23)
-text('Final outcome: <b>C incorrect, D correct</b>; both use 7 calls. Input tokens: 13,606 vs 16,030. A smaller feedback does not guarantee a better answer.',C+24,1300,882,23)
-text('C vs D: 23 both correct / 0 C-only / 1 D-only / 3 both wrong. This descriptive pair is not proof of a single causal failure mechanism.',C+24,1400,882,20,MUTED)
-section('05  What the ablation says',R,424,620,466)
-text('1.24% less input',R+24,522,572,44,TEAL,True)
-text('1 fewer correct task',R+24,590,572,35,CORAL,True)
-text('C relative to D on EVAL. Compared with B, C has one extra success and uses 1.53% fewer input tokens.',R+24,662,572,24)
-text('D has the highest observed success rate. We retain the DEV-selected C2 and report this negative accuracy result.',R+24,770,572,23,bold=True)
-section('06  Evidence & boundaries',R,922,620,562)
-y=1010
-for head,body in [('Audit','108/108 slots; zero errors/warnings. 619 action feedbacks independently reconstructed.'),('Failures retained','No answer: A 5; B/C/D 2 each. No retry-to-success or EVAL retuning.'),('Limits','27 fixed tasks, one model/seed. Only one discordant pair per comparison. No real 180-second cutoff triggered.'),('Next small experiment','On a new development split, test whether keeping tool identity beside deduplicated returns preserves associations.')]:
- text(head,R+24,y,572,22,TEAL,True);h=text(body,R+24,y+32,572,21);y+=h+44
-rect(60,1518,W-120,108,NAVY,12)
-text('REPRODUCE  github.com/mili5114/NLP_project',84,1534,2200,22,'#FFFFFF',True)
-text('runner a02fdd9  |  data fa071d0  |  batch eval_freeze_v1_20261130_020552  |  C2 threshold 24',84,1571,2200,18,'#C9DCDF')
-text('Wang et al. Executable Code Actions Elicit Better LLM Agents, ICML 2024.  |  Evidence: docs/evidence/eval_freeze_v1_20261130/',60,1643,2250,16,MUTED)
-c.showPage();c.save();print(OUT)
+INK='#102B3A';TEAL='#087E8B';CORAL='#B84936';MUTED='#536876';PALE='#E5F1F0';BG='#F3F6F6';LINE='#D4E0E4'
+NAMES={'A':'Official output','B':'Full Trace','C':'Python-first + filter','D':'Python-first, no filter'}
+ROWS=list(csv.DictReader((ROOT/'docs/evidence/eval_freeze_v1_20261130/condition_summary.csv').open()))
+class Poster:
+ def __init__(self,path,w,h):
+  self.w,self.h=w,h;self.c=canvas.Canvas(str(path),pagesize=(w,h));self.c.setTitle('Does redundancy filtering help CodeAct?');self.c.setAuthor('AIAA4051 Project 14 team')
+ def box(self,x,y,w,h,color,r=0):
+  self.c.setFillColor(HexColor(color));self.c.roundRect(x,self.h-y-h,w,h,r,fill=1,stroke=0)
+ def text(self,s,x,y,w,size=27,bold=False,color=INK):
+  p=Paragraph(s,ParagraphStyle('p',fontName='Helvetica-Bold' if bold else 'Helvetica',fontSize=size,leading=size*1.23,textColor=HexColor(color)));_,h=p.wrap(w,2000);p.drawOn(self.c,x,self.h-y-h);return h
+ def line(self,x1,y1,x2,y2,color=LINE,width=2):
+  self.c.setStrokeColor(HexColor(color));self.c.setLineWidth(width);self.c.line(x1,self.h-y1,x2,self.h-y2)
+ def arrow(self,x1,y,x2):
+  self.line(x1,y,x2,y,TEAL,3);self.line(x2-10,y-7,x2,y,TEAL,3);self.line(x2-10,y+7,x2,y,TEAL,3)
+ def panel(self,title,x,y,w,h):
+  self.box(x,y,w,h,'#FFFFFF',16);self.text(title,x+24,y+24,w-48,30,True);self.box(x+24,y+76,50,5,TEAL)
+ def finish(self):self.c.showPage();self.c.save()
+def chart(p,x,y,w,h,metric,small=False):
+ # Absolute baselines make the small differences visible without truncated axes.
+ maximum=100 if metric=='success' else 14000
+ ticks=(0,50,100) if metric=='success' else (0,7000,14000)
+ left=78;bw=w-left-12;f=19 if small else 23
+ for tick in ticks:
+  yy=y+h-h*tick/maximum;p.line(x+left,yy,x+w,yy,LINE,1);p.text(str(tick)+('%' if metric=='success' else ''),x,yy-12,left-5,f-4,color=MUTED)
+ step=bw/4
+ for i,r in enumerate(ROWS):
+  value=int(r['success_count'])/27*100 if metric=='success' else float(r['mean_input_tokens'])
+  xx=x+left+step*i+step*.23;bar=step*.55;bh=h*value/maximum
+  p.box(xx,y+h-bh,bar,bh,TEAL if r['condition']=='C' else INK,4)
+  label=r['success_count']+'/27' if metric=='success' else f'{value:,.0f}'
+  p.text(label,xx-15,y+h-bh-36,bar+70,f,True)
+  p.text(r['condition'],xx+bar/2-12,y+h+15,65,f+4,True)
+def schematic(p,x,y,w,size=26):
+ # Schematic return r is not a synthetic result mixed into evaluation data.
+ p.text('Same executed tools',x,y,w,size,True,color=TEAL)
+ gap=30;half=(w-gap)/2
+ for i,cond in enumerate(('C','D')):
+  xx=x+i*(half+gap);p.box(xx,y+63,half,225,PALE,12)
+  p.text(cond+' feedback',xx+18,y+78,half-36,size,True)
+  p.text('Python: return r',xx+18,y+134,half-36,size-3)
+  p.text('Trace: other events',xx+18,y+177,half-36,size-3)
+  if cond=='D':p.text('+ repeated return r',xx+18,y+220,half-36,size-3)
+  else:p.text('duplicate removed',xx+18,y+220,half-36,size-3,True,TEAL)
+ p.text('Schematic: r is already visible in Python output.',x,y+309,w,size-5,color=MUTED)
+def landscape():
+ p=Poster(ROOT/'report/poster.pdf',2383.94,1683.78)
+ p.box(0,0,p.w,p.h,BG);p.box(0,0,p.w,220,INK)
+ p.text('Does redundancy filtering help CodeAct?',60,38,2260,65,True,'#FFFFFF')
+ p.text('Selective tool feedback  |  AIAA4051 Project 14',60,127,2100,30,color='#BBDDDD')
+ p.text('SibeiLYU / xuzhueor / Qidan Zheng',60,180,2100,23,color='#FFFFFF')
+ for i,label in enumerate(['Qwen3.5-4B','16 DEV / 27 EVAL','Same tools + budgets','Frozen threshold: 24']):
+  x=60+i*574;p.box(x,253,542,76,'#FFFFFF',12);p.text(label,x+22,274,500,27,True)
+ L,C,R=60,742,1704
+ p.panel('01  Remove the duplicate',L,370,650,1060)
+ p.text('Less repetition.<br/>Keep useful context.',L+24,478,602,36,True)
+ schematic(p,L+24,616,602,26)
+ p.text('C filters a complete, visible return<br/>only when it is at least 24 characters.',L+24,1010,602,28)
+ p.text('D keeps every trace event.<br/>Same format. Same character budget.',L+24,1130,602,28,True)
+ p.text('Errors and blocked calls stay visible.<br/>Filtering does not cancel tool execution.',L+24,1288,602,24,color=MUTED)
+ p.panel('02  Success on 27 held-out tasks',C,370,930,580)
+ chart(p,C+26,548,850,258,'success')
+ p.text('A: Official output  |  B: Full Trace',C+32,863,850,23,color=MUTED)
+ p.text('C: Python-first + filter  |  D: Python-first, no filter',C+32,903,850,23,color=MUTED)
+ p.panel('03  Mean input tokens per task',C,988,930,442)
+ chart(p,C+26,1147,850,173,'input')
+ p.panel('04  The matched ablation',R,370,620,1060)
+ p.text('C versus D',R+24,478,572,30,True,color=TEAL)
+ p.text('1.24%',R+24,549,572,82,True,color=TEAL)
+ p.text('less input',R+24,652,572,32)
+ p.text('1 fewer',R+24,753,572,57,True,color=CORAL)
+ p.text('correct task',R+24,825,572,32)
+ p.line(R+24,920,R+596,920)
+ p.text('One real trajectory',R+24,959,572,29,True)
+ p.text('grand_tour_vacation',R+24,1008,572,25,color=MUTED)
+ for y,c,ch,outcome,color in [(1082,'C','768','incorrect',CORAL),(1190,'D','992','correct',TEAL)]:
+  p.box(R+24,y,572,82,PALE,10);p.text(c+'   '+ch+' chars',R+43,y+12,320,29,True);p.text(outcome,R+365,y+20,215,25,True,color)
+ p.text('Same first four flight calls; 7 model calls each.<br/>This pair does not establish a unique cause.',R+24,1310,572,22,color=MUTED)
+ p.box(60,1470,2264,118,INK,14)
+ p.text('Small token savings; no accuracy gain over the matched ablation.',86,1494,2200,37,True,'#FFFFFF')
+ p.text('108 audited runs  /  619 feedback checks  /  one model and seed',60,1609,2200,23,color=MUTED)
+ p.text('github.com/mili5114/NLP_project  |  runner a02fdd9  |  data fa071d0  |  CodeAct: Wang et al., ICML 2024',60,1650,2264,18,color=MUTED)
+ p.finish()
+def portrait():
+ p=Poster(ROOT/'report/poster/poster_A2_portrait.pdf',1190.55,1683.78)
+ p.box(0,0,p.w,p.h,BG);p.box(0,0,p.w,210,INK)
+ p.text('Less feedback.<br/>Better CodeAct agents?',40,22,1110,49,True,'#FFFFFF')
+ p.text('AIAA4051 Project 14  |  SibeiLYU / xuzhueor / Qidan Zheng',40,163,1110,19,color='#FFFFFF')
+ p.text('Qwen3.5-4B  /  16 DEV -> 27 EVAL  /  fixed tools & budgets',40,244,1110,23,True)
+ p.panel('01  Same output, less repetition',40,309,1110,450)
+ schematic(p,64,410,1062,26)
+ p.panel('02  Success on 27 held-out tasks',40,772,1110,374)
+ chart(p,64,908,1020,140,'success',True)
+ p.text('A Official output   /   B Full Trace   /   C Python-first + filter   /   D Python-first, no filter',64,1105,1062,19,color=MUTED)
+ p.panel('03  C versus matched no-filter D',40,1182,1110,268)
+ p.text('1.24%',64,1294,430,57,True,TEAL);p.text('less input',64,1370,430,27)
+ p.text('1 fewer',610,1294,500,57,True,CORAL);p.text('correct task',610,1370,500,27)
+ p.text('Case: grand_tour_vacation | C: 768 chars, wrong; D: 992 chars, correct.',64,1415,1062,18,color=MUTED)
+ p.box(40,1486,1110,98,INK,12)
+ p.text('Small savings; no accuracy gain over D.',62,1509,1066,32,True,'#FFFFFF')
+ p.text('C: visible returns >=24 chars only; errors / blocked calls retained.',40,1605,1110,19,color=MUTED)
+ p.text('108 audited runs | one model / seed | Wang et al., ICML 2024 | github.com/mili5114/NLP_project',40,1644,1110,15,color=MUTED)
+ p.finish()
+if __name__=='__main__':landscape()
