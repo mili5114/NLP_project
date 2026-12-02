@@ -136,11 +136,11 @@
     },
     {
       "path": "report/final_report.md",
-      "sha256": "f6423743f2bd9057d5a85701d2a11867a1212aaffee02d87881329d123aac06e"
+      "sha256": "7233d92e0d5366ab2eda1ea97d9a21f76608863050abb59eb7c96ff340264f38"
     },
     {
       "path": "report/final_report.pdf",
-      "sha256": "166788c337753185aa378f4b0fc77ffad632ab04147bc0fba3bfc3f0269f0e8f"
+      "sha256": "bcf6e811156053e647c2b3676614244d8fca63a243cb2d02525c17bc68767db4"
     },
     {
       "path": "report/overleaf/figures/token_cost.pdf",
@@ -148,11 +148,11 @@
     },
     {
       "path": "report/overleaf/main.pdf",
-      "sha256": "1f738894a3547e2f003036db23397c4cb100066d4eb36372049aede16d74b998"
+      "sha256": "bcf6e811156053e647c2b3676614244d8fca63a243cb2d02525c17bc68767db4"
     },
     {
       "path": "report/overleaf/main.tex",
-      "sha256": "6eaf43c46c2395d29060560eb8ac6a38c379b97a7d19a5caaacc11eb461ac739"
+      "sha256": "be2254a940e176425b809cfe5459ac9d9af2a5af432951f542805fa0813962ff"
     },
     {
       "path": "report/overleaf/nips15submit_e.sty",
@@ -172,7 +172,7 @@
     },
     {
       "path": "report/overleaf_project.zip",
-      "sha256": "9694c996efda78cbfdc49cfa43ccb115b96e89a314c447a39049ad4cdfe76d7d"
+      "sha256": "3d1796defcc1e2c30601c34361586da94dfc5586540981dc64177c648bb8ad79"
     },
     {
       "path": "report/poster/build_poster.py",
@@ -208,7 +208,7 @@
     },
     {
       "path": "scripts/build_overleaf.py",
-      "sha256": "d0262aa6f7fa26598a9adf9c86288e20a41ae355a6612b0a267c487221de10c3"
+      "sha256": "f3e5e15bf418c2ac635bcbe5fd34eece1405025e8ae273680ff2bc28d44196d3"
     }
   ]
 }

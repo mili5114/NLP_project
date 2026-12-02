@@ -3,7 +3,7 @@
 
 AIAA4051 Project 14 | Team review copy | 30 November 2026
 
-Team identifiers: SibeiLYU / xuzhueor / Qidan Zheng. Replace identifiers with course-registered names before submission.
+Authors: Sibei Lyu / Zhuoer Xu / Qidan Zheng. Confirm student IDs before submission.
 
 ### Abstract
 
@@ -212,3 +212,4 @@ To reproduce offline results, run the commands in docs/C_EVAL_REVIEW_20261130.md
 ### Appendix B. Items to confirm before course submission
 
 Replace team identifiers with registered author names and student IDs. Verify that report/poster/demo formats satisfy the course announcement. Store original environment-build and GPU-verification logs and complete sacct resource exports, including development/validation costs. The integrated PDF contains six body pages; references and appendices follow separately. It is a team review copy, not evidence that the course submission has already occurred. Do not alter the DEV-selected strategy or run new EVAL-based tuning while finalizing presentation.
+

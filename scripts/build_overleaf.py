@@ -15,7 +15,7 @@ out=[r'''\documentclass{article}
 \usepackage[hidelinks]{hyperref}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \title{Selective Tool Feedback for CodeAct:\\A Frozen Evaluation of Redundancy Filtering}
-\author{SibeiLYU \And xuzhueor \And Qidan Zheng\\AIAA4051 Project 14}
+\author{Sibei Lyu \And Zhuoer Xu \And Qidan Zheng}
 \date{}
 \begin{document}
 \maketitle
@@ -54,3 +54,4 @@ while i<len(lines):
  if refs and re.match(r'^\[\d+\]',s):flush();out.append(''.join('\\url{'+x+'}' if x.startswith('https://') else esc(x) for x in re.split(r'(https://\S+)',s))+'\n\n');continue
  buf.append(s)
 flush();out.append('\\end{document}\n');(OUT/'main.tex').write_text(''.join(out),encoding='utf8');print('Generated Overleaf main.tex')
+
