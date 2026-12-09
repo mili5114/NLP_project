@@ -55,7 +55,7 @@ def landscape():
  p.box(0,0,p.w,p.h,BG);p.box(0,0,p.w,220,INK)
  p.text('Does redundancy filtering help CodeAct?',60,38,2260,65,True,'#FFFFFF')
  p.text('Selective tool feedback  |  AIAA4051 Project 14',60,127,2100,30,color='#BBDDDD')
- p.text('SibeiLYU / xuzhueor / Qidan Zheng',60,180,2100,23,color='#FFFFFF')
+ p.text('Sibei Lyu / Zhuoer Xu / Qidan Zheng',60,180,2100,23,color='#FFFFFF')
  for i,label in enumerate(['Qwen3.5-4B','16 DEV / 27 EVAL','Same tools + budgets','Frozen threshold: 24']):
   x=60+i*574;p.box(x,253,542,76,'#FFFFFF',12);p.text(label,x+22,274,500,27,True)
  L,C,R=60,742,1704
@@ -90,11 +90,11 @@ def landscape():
  p.text('108 audited runs / 619 feedback checks. One model and seed; limited evidence for generalization.',60,1609,2200,23,color=MUTED)
  p.text('github.com/mili5114/NLP_project | runner a02fdd9 | data fa071d0 | CodeAct: Wang et al., ICML 2024',60,1650,2264,18,color=MUTED)
  p.finish()
-def portrait():
- p=Poster(ROOT/'report/poster/poster_A2_portrait.pdf',1190.55,1683.78)
+def portrait(path=None):
+ p=Poster(path or ROOT/'report/poster/poster_A2_portrait.pdf',1190.55,1683.78)
  p.box(0,0,p.w,p.h,BG);p.box(0,0,p.w,195,INK)
  p.text('Does redundancy filtering<br/>help CodeAct?',40,22,1110,47,True,'#FFFFFF')
- p.text('AIAA4051 Project 14 | SibeiLYU / xuzhueor / Qidan Zheng',40,153,1110,19,color='#FFFFFF')
+ p.text('AIAA4051 Project 14 | Sibei Lyu / Zhuoer Xu / Qidan Zheng',40,153,1110,19,color='#FFFFFF')
  p.text('Qwen3.5-4B / 16 DEV + 27 EVAL / same model, tools and budgets',40,226,1110,22,True)
  p.text('01  Research question',40,280,1110,27,True)
  p.text('Can removing repeated tool returns save input tokens without reducing task success?',40,326,1110,25)
