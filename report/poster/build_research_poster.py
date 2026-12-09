@@ -31,35 +31,35 @@ def bullet(s,x,y,w,size=20):
  txt('&#8226; '+s,x,y,w,size)
 
 rect(0,0,W,H,WHITE)
-rect(0,0,W,145,NAVY)
-txt('Selective Tool Feedback for CodeAct',47,30,W-95,49,True,WHITE)
-txt('A frozen evaluation of redundancy filtering',50,94,W-100,30,False,'#E8E1EE')
-rect(0,145,W,67,BLUE)
-txt('Sibei Lyu  |  Zhuoer Xu  |  Qidan Zheng',50,161,W-100,24,True,WHITE)
-txt('AIAA4051 · Project 14',50,222,W-100,21,False,MUTED)
+rect(0,0,W,200,NAVY)
+txt('Selective Tool Feedback for CodeAct',47,39,W-95,55,True,WHITE)
+txt('A frozen evaluation of redundancy filtering',50,120,W-100,34,False,'#E8E1EE')
+rect(0,200,W,74,BLUE)
+txt('Sibei Lyu  |  Zhuoer Xu  |  Qidan Zheng',50,219,W-100,27,True,WHITE)
+txt('AIAA4051 · Project 14',50,282,W-100,22,False,MUTED)
 
 M=50;gap=36;col=(W-2*M-gap)/2;xl=M;xr=M+col+gap
 
-band('Research question & contribution',xl,270,col)
-txt('Can a code-action agent receive less repeated tool feedback without losing task success?',xl+4,325,col-8,29,True,PURPLE)
-txt('CodeAct executes generated Python between model turns. A tool return may appear both in Python output and in an ordered call trace. We study whether omitting the already-visible copy reduces input cost.',xl+4,418,col-8,21)
-small_title('What our team built',xl+4,550,col-8)
-bullet('A runnable, fixed-budget CodeAct evaluation for four feedback conditions.',xl+4,603,col-8)
-bullet('A conservative duplicate-return rule selected on DEV, then frozen.',xl+4,686,col-8)
-bullet('A matched C/D ablation and offline audit of 108 EVAL episodes.',xl+4,768,col-8)
-txt('We retain per-task model calls, generated code, tool returns, the exact feedback shown to the model, and final answers for later inspection.',xl+4,852,col-8,18,False,MUTED)
+band('Research question & contribution',xl,335,col)
+txt('Can a code-action agent receive less repeated tool feedback without losing task success?',xl+4,390,col-8,29,True,PURPLE)
+txt('CodeAct executes generated Python between model turns. A tool return may appear both in Python output and in an ordered call trace. We study whether omitting the already-visible copy reduces input cost.',xl+4,478,col-8,21)
+small_title('What our team built',xl+4,603,col-8)
+bullet('A runnable, fixed-budget CodeAct evaluation for four feedback conditions.',xl+4,652,col-8)
+bullet('A conservative duplicate-return rule selected on DEV, then frozen.',xl+4,719,col-8)
+bullet('A matched C/D ablation and offline audit of 108 EVAL episodes.',xl+4,786,col-8)
+txt('We retain per-task model calls, generated code, tool returns, the exact feedback shown to the model, and final answers for later inspection.',xl+4,854,col-8,18,False,MUTED)
 
-band('Study design',xr,270,col)
-txt('16 DEV tasks select the rule; 27 held-out EVAL tasks test it. All four conditions use Qwen3.5-4B, the same task set, tools, prompts, seed and budgets.',xr+4,326,col-8,21)
-txt('Each task permits 12 interaction turns plus a final-only answer, at most 32 tool-call attempts, 2,000 feedback characters per turn and 180 seconds.',xr+4,412,col-8,17,False,MUTED)
+band('Study design',xr,335,col)
+txt('16 DEV tasks select the rule; 27 held-out EVAL tasks test it. All four conditions use Qwen3.5-4B, the same task set, tools, prompts, seed and budgets.',xr+4,390,col-8,21)
+txt('Each task permits 12 interaction turns plus a final-only answer, at most 32 tool-call attempts, 2,000 feedback characters per turn and 180 seconds.',xr+4,476,col-8,17,False,MUTED)
 for i,(name,detail) in enumerate([
  ('A  Official output','Course baseline feedback.'),
  ('B  Full Trace','All ordered tool-call returns.'),
  ('C  Filtered trace','Python-first rendering; omit qualified duplicates.'),
  ('D  No-filter match','Same renderer as C, filtering disabled.')]):
-  yy=488+i*92;rect(xr+4,yy,53,48,PURPLE if i<2 else TEAL);txt(name[0],xr+21,yy+9,30,24,True,WHITE)
+  yy=548+i*77;rect(xr+4,yy,53,48,PURPLE if i<2 else TEAL);txt(name[0],xr+21,yy+9,30,24,True,WHITE)
   txt(name[3:],xr+70,yy-2,col-80,23,True,PURPLE);txt(detail,xr+70,yy+31,col-80,19)
-txt('The C/D pair isolates the filter within one feedback renderer.',xr+4,861,col-8,22,True,TEAL)
+txt('The C/D pair isolates the filter within one feedback renderer.',xr+4,862,col-8,22,True,TEAL)
 
 band('Method: remove only visible duplicates',M,944,W-2*M)
 txt('Keep tool order, arguments, exceptions and blocked calls. For a successful tool call, omit its trace return only if the complete return is already visible in Python output and has at least 24 characters.',M+4,1002,W-2*M-8,23)
