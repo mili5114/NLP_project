@@ -11,7 +11,7 @@ OUT = ROOT / 'report/poster/poster_research_56x86.pdf'
 ROWS = list(csv.DictReader((ROOT/'docs/evidence/eval_freeze_v1_20261130/condition_summary.csv').open()))
 CM = 72/2.54
 W,H = 56*CM,86*CM
-NAVY='#27243E'; PURPLE='#49305A'; MAGENTA='#AC3586'; BLUE='#5E78A2'; TEAL='#166E75'; DARK='#292C3A'; MUTED='#556273'; RULE='#CED4DF'; LIGHT='#F2F3F7'; WHITE='#FFFFFF'; RED='#A94041'
+NAVY='#27243E'; PURPLE='#49305A'; MAGENTA='#AC3586'; BLUE='#5E78A2'; TEAL='#166E75'; DARK='#20212B'; MUTED='#20212B'; RULE='#CED4DF'; LIGHT='#F2F3F7'; WHITE='#FFFFFF'; RED='#A94041'
 c=canvas.Canvas(str(OUT),pagesize=(W,H))
 c.setTitle('Selective Tool Feedback for CodeAct')
 c.setAuthor('Sibei Lyu; Zhuoer Xu; Qidan Zheng')
@@ -36,7 +36,7 @@ txt('Selective Tool Feedback for CodeAct',47,39,W-95,55,True,WHITE)
 txt('A frozen evaluation of redundancy filtering',50,120,W-100,34,False,'#E8E1EE')
 rect(0,200,W,74,BLUE)
 txt('Sibei Lyu  |  Zhuoer Xu  |  Qidan Zheng',50,219,W-100,27,True,WHITE)
-txt('AIAA4051 · Project 14',50,282,W-100,22,False,MUTED)
+txt('AIAA4051 · Project 14  |  Code and evidence: github.com/mili5114/NLP_project',50,282,W-100,22,False,DARK)
 
 M=50;gap=36;col=(W-2*M-gap)/2;xl=M;xr=M+col+gap
 
@@ -76,29 +76,39 @@ txt('Schematic r illustrates duplication; it is not a measured task outcome.',M+
 
 band('Held-out results: all 27 tasks per condition',M,1480,W-2*M)
 small_title('Task success',xl+4,1545,col-8)
-top=1655;chart_h=325;axis_x=xl+75;axis_w=col-105
-for rate in (0,.5,1):
- y=top+chart_h*(1-rate);line(axis_x,y,axis_x+axis_w,y,RULE,1);txt(f'{int(rate*100)}%',xl+4,y-13,65,17,False,MUTED)
+axis_x=xl+82;axis_w=col-235
 for i,row in enumerate(ROWS):
- rate=int(row['success_count'])/27;bw=axis_w/6;bx=axis_x+(i+.55)*axis_w/4;bh=rate*chart_h
- rect(bx,top+chart_h-bh,bw,bh,TEAL if row['condition']=='C' else PURPLE)
- txt(row['success_count']+'/27',bx-8,top+chart_h-bh-41,bw+30,22,True)
- txt(row['condition'],bx+12,top+chart_h+12,bw+16,23,True)
+ y=1655+i*70;rate=int(row['success_count'])/27;color=TEAL if row['condition']=='C' else PURPLE
+ txt(row['condition'],xl+6,y-17,45,25,True,color)
+ line(axis_x,y,axis_x+axis_w,y,RULE,3)
+ line(axis_x,y,axis_x+axis_w*rate,y,color,5)
+ c.setFillColor(HexColor(color));c.circle(axis_x+axis_w*rate,H-y,12,stroke=0,fill=1)
+ txt(f"{row['success_count']}/27",axis_x+axis_w+20,y-16,110,21,True,DARK)
+line(axis_x,1935,axis_x+axis_w,1935,RULE,1)
+for rate in (0,.5,1):txt(f'{int(rate*100)}%',axis_x+axis_w*rate-19,1939,60,15,False,DARK)
 small_title('Mean input tokens / task',xr+4,1545,col-8)
 for i,row in enumerate(ROWS):
- yy=1644+i*91;v=float(row['mean_input_tokens']);wid=(col-230)*v/14000
- txt(row['condition'],xr+5,yy+1,35,22,True);rect(xr+48,yy+3,wid,28,TEAL if row['condition']=='C' else BLUE)
- txt(f'{v:,.0f}',xr+58+wid,yy-1,135,21,True)
-txt('Paired tasks: C/B = 22 both correct, 1 C-only, 0 B-only, 4 both wrong. C/D = 23 both correct, 0 C-only, 1 D-only, 3 both wrong.',M+4,2020,W-2*M-8,18)
-txt('By category, C/D correct: decoding 2/2 vs 2/2; trade 4/5 vs 4/5; travel 8/9 vs 9/9; web 9/11 vs 9/11. Means include failures.',M+4,2070,W-2*M-8,18)
-txt('Mean output tokens / task: A 823, B 595, C 592, D 606. Mean model calls: A 8.44, B 6.56, C 6.74, D 6.74.',M+4,2103,W-2*M-8,16,False,MUTED)
+ y=1655+i*70;v=float(row['mean_input_tokens']);color=TEAL if row['condition']=='C' else BLUE
+ txt(row['condition'],xr+6,y-17,45,25,True,color)
+ line(xr+82,y,xr+82+axis_w,y,RULE,3)
+ line(xr+82,y,xr+82+axis_w*v/14000,y,color,5)
+ c.setFillColor(HexColor(color));c.circle(xr+82+axis_w*v/14000,H-y,12,stroke=0,fill=1)
+ txt(f'{v:,.0f}',xr+82+axis_w+18,y-16,120,21,True,DARK)
+line(xr+82,1935,xr+82+axis_w,1935,RULE,1)
+for v in (0,7000,14000):txt(f'{v/1000:g}k',xr+82+axis_w*v/14000-17,1939,60,15,False,DARK)
+txt('Paired tasks: C/B = 22 both correct, 1 C-only, 0 B-only, 4 both wrong. C/D = 23 both correct, 0 C-only, 1 D-only, 3 both wrong.',M+4,1970,W-2*M-8,18)
+txt('By category, C/D correct: decoding 2/2 vs 2/2; trade 4/5 vs 4/5; travel 8/9 vs 9/9; web 9/11 vs 9/11. Means include failures.',M+4,2017,W-2*M-8,18)
+txt('Mean output tokens / task: A 823, B 595, C 592, D 606. Mean model calls: A 8.44, B 6.56, C 6.74, D 6.74.',M+4,2050,W-2*M-8,16,False,DARK)
 
-band('Matched ablation: a cost-quality trade-off',M,2130,W-2*M)
-txt('C vs D',M+4,2192,180,30,True,PURPLE)
-txt('1.24% fewer input tokens',M+180,2194,560,27,True,TEAL)
-txt('but 1 fewer correct task',M+760,2194,650,27,True,RED)
-txt('In grand_tour_vacation, both conditions made the same four flight calls. C omitted an already-visible return (768 feedback characters) and answered incorrectly; D retained it (992 characters) and answered correctly. One case cannot establish a unique cause.',M+4,2252,W-2*M-8,20)
-line(M,2340,W-M,2340)
-txt('Takeaway  Conservative filtering saves a small amount of input; this matched test does not show an accuracy gain. Feedback compression should be judged with task success, not token cost alone.',M+4,2350,W-2*M-8,17,True,PURPLE)
-txt('Evidence: 108 audited EVAL records · one model and seed · frozen DEV choice · full traces and code: github.com/mili5114/NLP_project',M+4,2412,W-2*M-8,12,False,MUTED)
+band('Matched ablation: a cost-quality trade-off',M,2080,W-2*M)
+txt('C vs D',M+4,2138,180,29,True,PURPLE)
+txt('1.24% fewer input tokens',M+180,2140,560,27,True,TEAL)
+txt('1 fewer correct task',M+760,2140,650,27,True,RED)
+small_title('Why the match matters',xl+4,2190,col-8)
+txt('C and D share the Python-first renderer and all run limits. Their only configured difference is whether an already-visible return is removed. D succeeds on one travel task that C misses; neither condition has other unique wins.',xl+4,2236,col-8,18)
+small_title('A trajectory to inspect',xr+4,2190,col-8)
+txt('In grand_tour_vacation both runs make four flight calls. C shows 768 feedback characters and fails; D shows 992 and succeeds. The model then follows different actions. This illustrates a possible cost-quality trade-off, not a proven single cause.',xr+4,2236,col-8,18)
+line(M,2325,W-M,2325)
+txt('Takeaway',M+4,2336,230,28,True,PURPLE)
+txt('Conservative filtering saves a small amount of input, yet the matched no-filter condition solves one more task. A shorter feedback message does not guarantee a shorter or better full trajectory: subsequent model actions can change. The next experiment should preserve a cue for each omitted call and test whether that recovers useful context.',M+4,2373,W-2*M-8,18,False,DARK)
 c.showPage();c.save();print(OUT)
