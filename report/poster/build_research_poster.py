@@ -47,9 +47,11 @@ small_title('What our team built',xl+4,550,col-8)
 bullet('A runnable, fixed-budget CodeAct evaluation for four feedback conditions.',xl+4,603,col-8)
 bullet('A conservative duplicate-return rule selected on DEV, then frozen.',xl+4,686,col-8)
 bullet('A matched C/D ablation and offline audit of 108 EVAL episodes.',xl+4,768,col-8)
+txt('We retain per-task model calls, generated code, tool returns, the exact feedback shown to the model, and final answers for later inspection.',xl+4,852,col-8,18,False,MUTED)
 
 band('Study design',xr,270,col)
 txt('16 DEV tasks select the rule; 27 held-out EVAL tasks test it. All four conditions use Qwen3.5-4B, the same task set, tools, prompts, seed and budgets.',xr+4,326,col-8,21)
+txt('Each task permits 12 interaction turns plus a final-only answer, at most 32 tool-call attempts, 2,000 feedback characters per turn and 180 seconds.',xr+4,412,col-8,17,False,MUTED)
 for i,(name,detail) in enumerate([
  ('A  Official output','Course baseline feedback.'),
  ('B  Full Trace','All ordered tool-call returns.'),
@@ -61,15 +63,16 @@ txt('The C/D pair isolates the filter within one feedback renderer.',xr+4,861,co
 
 band('Method: remove only visible duplicates',M,944,W-2*M)
 txt('Keep tool order, arguments, exceptions and blocked calls. For a successful tool call, omit its trace return only if the complete return is already visible in Python output and has at least 24 characters.',M+4,1002,W-2*M-8,23)
-small_title('Same execution, different visible feedback',M+4,1131,W-2*M-8)
+txt('DEV selection compared three thresholds under the same success-first criterion; the 24-character rule was frozen before EVAL. The method does not suppress new return values or alter executed tool effects.',M+4,1086,W-2*M-8,18,False,MUTED)
+small_title('Same execution, different visible feedback',M+4,1150,W-2*M-8)
 half=(W-2*M-gap)/2
 for x,head,rows,accent in [
  (xl,'C · filter ON',['Python output: return r','Trace: ordered call, return omitted','Model sees r once'],TEAL),
  (xr,'D · filter OFF',['Python output: return r','Trace: ordered call, return r','Model sees r twice'],MAGENTA)]:
- rect(x,1205,col,187,LIGHT);rect(x,1205,col,7,accent)
- txt(head,x+17,1224,col-34,25,True,accent)
- for j,row in enumerate(rows):txt(row,x+17,1271+j*37,col-34,20)
-txt('Schematic r illustrates duplication; it is not a measured task outcome.',M+4,1410,W-2*M-8,17,False,MUTED)
+ rect(x,1223,col,187,LIGHT);rect(x,1223,col,7,accent)
+ txt(head,x+17,1242,col-34,25,True,accent)
+ for j,row in enumerate(rows):txt(row,x+17,1289+j*37,col-34,20)
+txt('Schematic r illustrates duplication; it is not a measured task outcome.',M+4,1428,W-2*M-8,17,False,MUTED)
 
 band('Held-out results: all 27 tasks per condition',M,1480,W-2*M)
 small_title('Task success',xl+4,1545,col-8)
@@ -86,7 +89,9 @@ for i,row in enumerate(ROWS):
  yy=1644+i*91;v=float(row['mean_input_tokens']);wid=(col-230)*v/14000
  txt(row['condition'],xr+5,yy+1,35,22,True);rect(xr+48,yy+3,wid,28,TEAL if row['condition']=='C' else BLUE)
  txt(f'{v:,.0f}',xr+58+wid,yy-1,135,21,True)
-txt('Success: A 19, B 22, C 23, D 24. Mean token counts include wrong and missing answers.',M+4,2048,W-2*M-8,20)
+txt('Paired tasks: C/B = 22 both correct, 1 C-only, 0 B-only, 4 both wrong. C/D = 23 both correct, 0 C-only, 1 D-only, 3 both wrong.',M+4,2020,W-2*M-8,18)
+txt('By category, C/D correct: decoding 2/2 vs 2/2; trade 4/5 vs 4/5; travel 8/9 vs 9/9; web 9/11 vs 9/11. Means include failures.',M+4,2070,W-2*M-8,18)
+txt('Mean output tokens / task: A 823, B 595, C 592, D 606. Mean model calls: A 8.44, B 6.56, C 6.74, D 6.74.',M+4,2103,W-2*M-8,16,False,MUTED)
 
 band('Matched ablation: a cost-quality trade-off',M,2130,W-2*M)
 txt('C vs D',M+4,2192,180,30,True,PURPLE)
