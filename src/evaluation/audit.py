@@ -95,7 +95,7 @@ def audit_episodes(
     """
     if not conditions:
         raise InputError("conditions must not be empty")
-    unknown_conditions = [c for c in conditions if c not in {"A", "B", "C", "D"}]
+    unknown_conditions = [c for c in conditions if c not in {"A", "B", "C", "D", "E"}]
     if unknown_conditions:
         raise InputError(f"unknown conditions: {unknown_conditions}")
 

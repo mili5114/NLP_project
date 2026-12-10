@@ -252,7 +252,7 @@ def paired_comparison(
     rows: list[dict], *, base: str, target: str, expected_tasks: list[str],
     synthetic: bool, audit_complete: bool,
 ) -> dict:
-    """Task-aligned C vs B / C vs D counts and token deltas (target - base)."""
+    """Task-aligned paired counts and token deltas (target - base)."""
     by_key = {(r["task_id"], r["condition"]): r for r in rows}
     outcome_rows: list[dict] = []
     counts = {outcome: 0 for outcome in PAIRED_OUTCOMES}
@@ -304,6 +304,12 @@ def paired_comparison(
             "C vs B changes BOTH information organization/ordering AND filtering; "
             "do NOT attribute the whole effect to filtering. Use C vs D for that."
         )
+    elif (base, target) == ("E", "D"):
+        interpretation = (
+            "E vs D holds the course protocol and Python-first ordering fixed; "
+            "E shortens eligible duplicate return bodies while retaining call structure. "
+            "This follow-up was designed after EVAL inspection, so later EVAL is exploratory."
+        )
     else:
         interpretation = "Descriptive pair only; no causal attribution assumed."
 
@@ -339,10 +345,11 @@ def write_summary(
     paths = {
         "per_task": str(out / "per_task.csv"),
         "condition_summary": str(out / "condition_summary.csv"),
-        "paired_C_vs_B": str(out / "paired_C_vs_B.csv"),
-        "paired_C_vs_D": str(out / "paired_C_vs_D.csv"),
         "summary_json": str(out / "summary.json"),
     }
+    for pair in paired.values():
+        name = f"paired_{pair['base']}_vs_{pair['target']}"
+        paths[name] = str(out / f"{name}.csv")
     _write_csv(out / "per_task.csv", PER_TASK_FIELDS, rows)
     _write_csv(out / "condition_summary.csv", SUMMARY_FIELDS, condition_summaries)
     for name, pair in paired.items():

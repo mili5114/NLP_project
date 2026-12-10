@@ -74,13 +74,13 @@ def _feedback_config(
     course_sha = cfg.hashes.get("runtime_settings.json")
     if condition in {"A", "B"}:
         if method_config is not None:
-            raise ValueError("Method configuration applies to conditions C and D")
+            raise ValueError("Method configuration applies to conditions C, D and E")
         return settings, {"config_sha256": course_sha}
 
-    if condition not in {"C", "D"}:
+    if condition not in {"C", "D", "E"}:
         raise ValueError(f"Unknown condition: {condition}")
     if not isinstance(method_config, dict) or method_config.keys() != {"min_match_chars"}:
-        raise ValueError("C/D require a method configuration containing only min_match_chars")
+        raise ValueError("C/D/E require a method configuration containing only min_match_chars")
     threshold = method_config["min_match_chars"]
     if type(threshold) is not int or threshold < 1:
         raise ValueError("min_match_chars must be a positive integer")
@@ -559,8 +559,8 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="跑一个 condition 下的若干 episode")
     ap.add_argument("--task", action="append", help="task_id，可重复；不给则按 --split 取全部")
     ap.add_argument("--split", default="DEV")
-    ap.add_argument("--condition", type=str.upper, choices=("A", "B", "C", "D"), default="A")
-    ap.add_argument("--method-config", type=Path, help="C/D method configuration JSON file")
+    ap.add_argument("--condition", type=str.upper, choices=("A", "B", "C", "D", "E"), default="A")
+    ap.add_argument("--method-config", type=Path, help="C/D/E method configuration JSON file")
     ap.add_argument("--model-dir", default=os.environ.get("MODEL_DIR", os.path.expanduser("~/models/Qwen3.5-4B")))
     ap.add_argument("--runs-root", default="runs/dev_baselines")
     ap.add_argument("--limit", type=int, default=0, help="只跑前 N 个任务（pilot 用）")

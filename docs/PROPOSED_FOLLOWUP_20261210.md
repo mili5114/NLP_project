@@ -1,4 +1,6 @@
-# Follow-up proposal for team review — not authorized to run
+# Original follow-up proposal (superseded by the fixed protocol)
+
+The user authorized this experiment on 2026-12-10. The operative, pre-registered protocol is `docs/FOLLOWUP_E_PROTOCOL_20261210.md`; this file is retained as the original proposal record.
 
 This proposal extends, but does not replace, the frozen Project 14 result. The existing EVAL 27 × 4 batch, C2 threshold 24 and its report remain unchanged. The 27 EVAL tasks have already been inspected; any new run on them is exploratory replication, not a fresh held-out test.
 
