@@ -7,7 +7,7 @@
 | 完整报告审阅版 | report/final_report.pdf + final_report.md | 正文6页，参考/附录另2页；待团队署名与资源附件确认 |
 | 海报PDF | report/poster.pdf | A1横版84.1×59.4cm，适配120×90cm大白板；模板不限 |
 | 小白板海报 | report/poster/poster_A2_portrait.pdf | A2竖版42×59.4cm，适配56×86cm小白板 |
-| 56×86 cm 海报（扩充版） | report/poster/poster_research_56x86_v5.pdf | 竖版单页；含研究问题、方法流程、四条件结果、放大的类别成功率图、配对结果图与真实反馈案例 |
+| 56×86 cm 海报（扩充版） | report/poster/poster_research_56x86_rev7.pdf | 竖版单页；突出 C/D 核心结果，平衡方法区块并放大类别成功率图 |
 | 扩充版海报预览 | report/poster/preview_research_56x86.png | 屏幕预览，打印请使用对应 PDF |
 | 可编辑海报源 | report/poster/build_poster.py | 修改文本/尺寸/作者显示后重新导出；数据来自正式CSV |
 | 真实轨迹demo | report/demo/index.html | 双击离线打开，无GPU、服务器、CDN或参考答案 |
@@ -23,7 +23,7 @@
 
 Poster已渲染并视觉检查，修正文本越界；当前扩充版为56×86 cm竖版单页。Demo六案例、前后切换、末轮边界、390px窄屏和浏览器JS错误检查通过。没有内嵌私有reference；所有展示来自已公开的正式轨迹和独立评分标记。Demo明确标注recorded replay，不是现场推理。
 
-2026-12-10：最新扩充版海报为 report/poster/poster_research_56x86_v5.pdf，已重新生成、视觉检查并确认 PDF 为 56×86 cm 单页。图表包括四条件总成功/输入成本、放大的四类任务成功率、C/D 配对结果、实验反馈流程及真实轨迹示例。结果仅来自已冻结且已审计的 108 条记录；后续 E/D 实验仍未运行。
+2026-12-10：最新扩充版海报为 report/poster/poster_research_56x86_rev7.pdf，已重新生成、视觉检查并确认 PDF 为 56×86 cm 单页。结果区先呈现冻结 A/B/C/D 的 C/D 成功率与输入 token 权衡，再展示完整条件柱点图、分类结果和配对轨迹。E 后续实验仍在运行，尚未纳入本版海报。结果仅来自已冻结且已审计的 108 条记录。
 
 ## 团队仍需完成的收尾
 
@@ -49,4 +49,4 @@ A/B/C/D成功19/22/23/24。C相对B输入token低1.53%，相对D低1.24%，但�
 
 Project: https://www.overleaf.com/project/6b0e8cfcd14fc97b31b0eea1 . report/final_report.pdf is the online-compiled PDF: six body pages, one reference page, one appendix page. The earlier review layout is archived as final_report_review_layout.pdf. The official 2015 style is unchanged.
 
-Current posters restore the question, method, common setup and conclusion: approximately 282 words (A1), 194 words (A2). The earlier 238/157-word figures describe the previous sparse revision. Dimensions, frozen methods and results are unchanged. The newer research-density 56×86 cm version is `report/poster/poster_research_56x86_v5.pdf`.
+Current posters restore the question, method, common setup and conclusion: approximately 282 words (A1), 194 words (A2). The earlier 238/157-word figures describe the previous sparse revision. Dimensions, frozen methods and results are unchanged. The newest research-density 56×86 cm version is `report/poster/poster_research_56x86_rev7.pdf`.

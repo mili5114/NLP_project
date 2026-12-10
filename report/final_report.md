@@ -184,7 +184,7 @@ Raw formal batch: runs/eval/eval_freeze_v1_20261130_020552/. Original data commi
 
 Method implementation: src/feedback/selective.py. Frozen handoff: configs/frozen/freeze_manifest.json and condition_config_shas.json. Offline scoring/audit: src/evaluation/ and scripts/score.py, audit_results.py, summarize.py. Public evidence contains score flags and reasons, not private reference-answer text.
 
-Six full paired excerpts and evidence paths: report/demo/case_analysis.md. Offline recorded replay: report/demo/index.html. Research-density 56×86 cm poster: report/poster/poster_research_56x86_v5.pdf (single portrait page; derived from the same frozen results). Individual contribution records are maintained separately; they should be finalized by their respective owners.
+Six full paired excerpts and evidence paths: report/demo/case_analysis.md. Offline recorded replay: report/demo/index.html. Research-density 56×86 cm poster: report/poster/poster_research_56x86_rev7.pdf (single portrait page; derived from the same frozen A/B/C/D results). The exploratory E follow-up is in progress and is not represented in this poster yet. Individual contribution records are maintained separately; they should be finalized by their respective owners.
 
 ### Team contribution summary
 
