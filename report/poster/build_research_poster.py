@@ -7,7 +7,7 @@ from reportlab.platypus import Paragraph
 from reportlab.lib.styles import ParagraphStyle
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'report/poster/poster_research_56x86.pdf'
+OUT = ROOT / 'report/poster/poster_research_56x86_v5.pdf'
 ROWS = list(csv.DictReader((ROOT/'docs/evidence/eval_freeze_v1_20261130/condition_summary.csv').open()))
 CM = 72/2.54
 W,H = 56*CM,86*CM
@@ -30,6 +30,9 @@ def small_title(title,x,y,w):
 def bullet(s,x,y,w,size=20):
  txt('&#8226; '+s,x,y,w,size)
 
+def section_label(label,x,y,w):
+ rect(x,y,w,35,TEAL);txt(label,x+10,y+5,w-20,21,True,WHITE)
+
 rect(0,0,W,H,WHITE)
 rect(0,0,W,200,NAVY)
 txt('Selective Tool Feedback for CodeAct',47,39,W-95,55,True,WHITE)
@@ -41,74 +44,101 @@ txt('AIAA4051 · Project 14  |  Code and evidence: github.com/mili5114/NLP_proje
 M=50;gap=36;col=(W-2*M-gap)/2;xl=M;xr=M+col+gap
 
 band('Research question & contribution',xl,335,col)
-txt('Can a code-action agent receive less repeated tool feedback without losing task success?',xl+4,390,col-8,29,True,PURPLE)
-txt('CodeAct executes generated Python between model turns. A tool return may appear both in Python output and in an ordered call trace. We study whether omitting the already-visible copy reduces input cost.',xl+4,478,col-8,21)
-small_title('What our team built',xl+4,603,col-8)
-bullet('A runnable, fixed-budget CodeAct evaluation for four feedback conditions.',xl+4,652,col-8)
-bullet('A conservative duplicate-return rule selected on DEV, then frozen.',xl+4,719,col-8)
-bullet('A matched C/D ablation and offline audit of 108 EVAL episodes.',xl+4,786,col-8)
-txt('We retain per-task model calls, generated code, tool returns, the exact feedback shown to the model, and final answers for later inspection.',xl+4,854,col-8,18,False,MUTED)
+txt('Can an agent receive less repeated tool feedback without losing task success?',xl+4,390,col-8,29,True,PURPLE)
+txt('CodeAct executes generated Python between model turns. Successful tool returns can appear in both interpreter output and an ordered call trace. We test whether removing only the repeated copy reduces measured input while retaining task performance.',xl+4,466,col-8,20)
+section_label('OUR CONTRIBUTIONS',xl+4,598,col-8)
+bullet('A reproducible local runner for the prescribed CodeAct tasks, with fixed budgets and per-turn event logs.',xl+8,650,col-16,18)
+bullet('A conservative duplicate-return filter, selected among three thresholds on DEV and frozen before EVAL.',xl+8,718,col-16,18)
+bullet('A matched C/D ablation, offline scoring pipeline, and independent audit of all 108 episodes.',xl+8,786,col-16,18)
+section_label('WHAT IS MEASURED',xl+4,872,col-8)
+txt('For every task we retain generated actions, actual tool calls, visible feedback, model-call/token use and final answers. Failures and no-answer episodes stay in the denominator.',xl+8,925,col-16,18)
+txt('We change feedback presentation only; we do not retrain the model, add tools, or change tool execution.',xl+8,1031,col-16,18,True,TEAL)
+section_label('WHY THE QUESTION MATTERS',xl+4,1120,col-8)
+txt('A duplicated return costs context, but the trace links results to tool names and arguments. Compression may save prompt space while removing a useful association. We measure both cost and success.',xl+8,1170,col-16,18)
 
-band('Study design',xr,335,col)
-txt('16 DEV tasks select the rule; 27 held-out EVAL tasks test it. All four conditions use Qwen3.5-4B, the same task set, tools, prompts, seed and budgets.',xr+4,390,col-8,21)
-txt('Each task permits 12 interaction turns plus a final-only answer, at most 32 tool-call attempts, 2,000 feedback characters per turn and 180 seconds.',xr+4,476,col-8,17,False,MUTED)
+band('Study design & conditions',xr,335,col)
+txt('16 DEV tasks select the rule; 27 fixed EVAL tasks test the frozen choice. All conditions use Qwen3.5-4B, the same tools, prompts, seed, runtime and task budgets.',xr+4,390,col-8,20)
+section_label('FOUR FEEDBACK CONDITIONS',xr+4,506,col-8)
 for i,(name,detail) in enumerate([
  ('A  Official output','Course baseline feedback.'),
- ('B  Full Trace','All ordered tool-call returns.'),
- ('C  Filtered trace','Python-first rendering; omit qualified duplicates.'),
- ('D  No-filter match','Same renderer as C, filtering disabled.')]):
-  yy=548+i*77;rect(xr+4,yy,53,48,PURPLE if i<2 else TEAL);txt(name[0],xr+21,yy+9,30,24,True,WHITE)
-  txt(name[3:],xr+70,yy-2,col-80,23,True,PURPLE);txt(detail,xr+70,yy+31,col-80,19)
-txt('The C/D pair isolates the filter within one feedback renderer.',xr+4,862,col-8,22,True,TEAL)
+ ('B  Full Trace','Every ordered tool return.'),
+ ('C  Filtered trace','Python first; omit qualified duplicate returns.'),
+ ('D  Matched control','Same Python-first format, without filtering.')]):
+ yy=558+i*75;rect(xr+4,yy,45,43,PURPLE if i<2 else TEAL);txt(name[0],xr+18,yy+8,30,23,True,WHITE)
+ txt(name[3:],xr+62,yy-2,col-70,21,True,PURPLE);txt(detail,xr+62,yy+27,col-70,17)
+section_label('SHARED COURSE BUDGETS',xr+4,885,col-8)
+for i,(v,label) in enumerate([('12 + 1','interaction + final-only model calls'),('384 / 128','output tokens per interaction / final'),('32','tool attempts per task, including blocked'),('180 s','task wall-clock limit; hard stop'),('2,000','feedback characters per turn')]):
+ yy=936+i*52;txt(v,xr+8,yy,116,22,True,TEAL);txt(label,xr+132,yy+2,col-148,17)
+section_label('MATCHED ABLATION',xr+4,1190,col-8)
+txt('C vs D isolates filtering: same Python-first renderer and limits, with filtering enabled only in C. A/B also change feedback organization.',xr+8,1235,col-16,16)
 
-band('Method: remove only visible duplicates',M,944,W-2*M)
-txt('Keep tool order, arguments, exceptions and blocked calls. For a successful tool call, omit its trace return only if the complete return is already visible in Python output and has at least 24 characters.',M+4,1002,W-2*M-8,23)
-txt('DEV selection compared three thresholds under the same success-first criterion; the 24-character rule was frozen before EVAL. The method does not suppress new return values or alter executed tool effects.',M+4,1086,W-2*M-8,18,False,MUTED)
-small_title('Same execution, different visible feedback',M+4,1150,W-2*M-8)
-half=(W-2*M-gap)/2
-for x,head,rows,accent in [
- (xl,'C · filter ON',['Python output: return r','Trace: ordered call, return omitted','Model sees r once'],TEAL),
- (xr,'D · filter OFF',['Python output: return r','Trace: ordered call, return r','Model sees r twice'],MAGENTA)]:
- rect(x,1223,col,187,LIGHT);rect(x,1223,col,7,accent)
- txt(head,x+17,1242,col-34,25,True,accent)
- for j,row in enumerate(rows):txt(row,x+17,1289+j*37,col-34,20)
-txt('Schematic r illustrates duplication; it is not a measured task outcome.',M+4,1428,W-2*M-8,17,False,MUTED)
+band('How feedback is selected and shown',M,1300,W-2*M)
+flow=[('1','Run action','Execute Python; record each tool event in order.'),('2','Show Python','Keep the visible output within its fixed budget.'),('3','Check return','Match only complete successful returns of at least 24 characters.'),('4','Render trace','C omits a qualified duplicate; D retains the full event.'),('5','Continue','Send exact feedback to the next model turn; retain all task effects.')]
+fw=(W-2*M-4*18)/5
+for i,(n,title,body) in enumerate(flow):
+ xx=M+i*(fw+18);rect(xx,1364,fw,212,LIGHT);rect(xx,1364,fw,8,TEAL if i in (1,3) else PURPLE)
+ rect(xx+14,1390,42,42,TEAL if i in (1,3) else PURPLE);txt(n,xx+28,1398,20,22,True,WHITE)
+ txt(title,xx+14,1450,fw-28,21,True,PURPLE);txt(body,xx+14,1495,fw-28,17)
+ if i<4:
+  line(xx+fw+3,1494,xx+fw+14,1494,MAGENTA,2)
+txt('Eligibility rule is deterministic. Errors, blocked events, short values, opaque values and truncated returns are retained.',M+5,1600,W-2*M-10,18,True,DARK)
 
-band('Held-out results: all 27 tasks per condition',M,1480,W-2*M)
-small_title('Task success',xl+4,1545,col-8)
+band('Held-out EVAL results · 27 tasks per condition',M,1635,W-2*M)
+small_title('Task success',xl+4,1690,col-8)
 axis_x=xl+82;axis_w=col-235
 for i,row in enumerate(ROWS):
- y=1655+i*70;rate=int(row['success_count'])/27;color=TEAL if row['condition']=='C' else PURPLE
+ y=1760+i*34;rate=int(row['success_count'])/27;color=TEAL if row['condition']=='C' else PURPLE
  txt(row['condition'],xl+6,y-17,45,25,True,color)
  line(axis_x,y,axis_x+axis_w,y,RULE,3)
  line(axis_x,y,axis_x+axis_w*rate,y,color,5)
  c.setFillColor(HexColor(color));c.circle(axis_x+axis_w*rate,H-y,12,stroke=0,fill=1)
  txt(f"{row['success_count']}/27",axis_x+axis_w+20,y-16,110,21,True,DARK)
-line(axis_x,1935,axis_x+axis_w,1935,RULE,1)
-for rate in (0,.5,1):txt(f'{int(rate*100)}%',axis_x+axis_w*rate-19,1939,60,15,False,DARK)
-small_title('Mean input tokens / task',xr+4,1545,col-8)
+line(axis_x,1910,axis_x+axis_w,1910,RULE,1)
+for rate in (0,.5,1):txt(f'{int(rate*100)}%',axis_x+axis_w*rate-19,1914,60,15,False,DARK)
+small_title('Mean input tokens / task',xr+4,1690,col-8)
 for i,row in enumerate(ROWS):
- y=1655+i*70;v=float(row['mean_input_tokens']);color=TEAL if row['condition']=='C' else BLUE
+ y=1760+i*34;v=float(row['mean_input_tokens']);color=TEAL if row['condition']=='C' else BLUE
  txt(row['condition'],xr+6,y-17,45,25,True,color)
  line(xr+82,y,xr+82+axis_w,y,RULE,3)
  line(xr+82,y,xr+82+axis_w*v/14000,y,color,5)
  c.setFillColor(HexColor(color));c.circle(xr+82+axis_w*v/14000,H-y,12,stroke=0,fill=1)
  txt(f'{v:,.0f}',xr+82+axis_w+18,y-16,120,21,True,DARK)
-line(xr+82,1935,xr+82+axis_w,1935,RULE,1)
-for v in (0,7000,14000):txt(f'{v/1000:g}k',xr+82+axis_w*v/14000-17,1939,60,15,False,DARK)
-txt('Paired tasks: C/B = 22 both correct, 1 C-only, 0 B-only, 4 both wrong. C/D = 23 both correct, 0 C-only, 1 D-only, 3 both wrong.',M+4,1970,W-2*M-8,18)
-txt('By category, C/D correct: decoding 2/2 vs 2/2; trade 4/5 vs 4/5; travel 8/9 vs 9/9; web 9/11 vs 9/11. Means include failures.',M+4,2017,W-2*M-8,18)
-txt('Mean output tokens / task: A 823, B 595, C 592, D 606. Mean model calls: A 8.44, B 6.56, C 6.74, D 6.74.',M+4,2050,W-2*M-8,16,False,DARK)
+line(xr+82,1910,xr+82+axis_w,1910,RULE,1)
+for v in (0,7000,14000):txt(f'{v/1000:g}k',xr+82+axis_w*v/14000-17,1914,60,15,False,DARK)
 
-band('Matched ablation: a cost-quality trade-off',M,2080,W-2*M)
-txt('C vs D',M+4,2138,180,29,True,PURPLE)
-txt('1.24% fewer input tokens',M+180,2140,560,27,True,TEAL)
-txt('1 fewer correct task',M+760,2140,650,27,True,RED)
-small_title('Why the match matters',xl+4,2190,col-8)
-txt('C and D share the Python-first renderer and all run limits. Their only configured difference is whether an already-visible return is removed. D succeeds on one travel task that C misses; neither condition has other unique wins.',xl+4,2236,col-8,18)
-small_title('A trajectory to inspect',xr+4,2190,col-8)
-txt('In grand_tour_vacation both runs make four flight calls. C shows 768 feedback characters and fails; D shows 992 and succeeds. The model then follows different actions. This illustrates a possible cost-quality trade-off, not a proven single cause.',xr+4,2236,col-8,18)
-line(M,2325,W-M,2325)
-txt('Takeaway',M+4,2336,230,28,True,PURPLE)
-txt('Conservative filtering saves a small amount of input, yet the matched no-filter condition solves one more task. A shorter feedback message does not guarantee a shorter or better full trajectory: subsequent model actions can change. The next experiment should preserve a cue for each omitted call and test whether that recovers useful context.',M+4,2373,W-2*M-8,18,False,DARK)
+section_label('WHERE THE CONDITIONS DIFFER · CATEGORY SUCCESS',M,1950,W-2*M)
+cats=list(csv.DictReader((ROOT/'docs/evidence/eval_freeze_v1_20261130/category_summary.csv').open()))
+cat_names=[('message_decoder','Message decoding'),('trade_calculator','Trade calculation'),('travel_itinerary_planning','Travel planning'),('web_browsing','Web browsing')]
+cat_positions=[(M+6,1992),(W*.51,1992),(M+6,2095),(W*.51,2095)]
+cat_panel_w=(W-2*M-34)/2
+for (key,label),(xx,top) in zip(cat_names,cat_positions):
+ vals={r['condition']:r for r in cats if r['category']==key};n=int(vals['A']['N'])
+ txt(label,xx,top,cat_panel_w,17,True,PURPLE)
+ gx=xx+54;gw=cat_panel_w-145;gy=top+29
+ for cond,j in [('A',0),('B',1),('C',2),('D',3)]:
+  yy=gy+j*17;rate=int(vals[cond]['successes'])/n;cc=TEAL if cond=='C' else (BLUE if cond=='D' else PURPLE)
+  txt(cond,xx+4,yy-8,28,14,True,cc);line(gx,yy,gx+gw,yy,RULE,1.8)
+  c.setFillColor(HexColor(cc));c.circle(gx+gw*rate,H-yy,5.4,stroke=0,fill=1)
+  txt(f"{vals[cond]['successes']}/{n}",gx+gw+8,yy-8,48,14,True,cc)
+ for tick in (0,.5,1):
+  tx=gx+gw*tick;line(tx,gy-5,tx,gy+57,RULE,.7);txt(f'{int(tick*100)}%',tx-10,top+96,40,11,False,DARK)
+
+band('Paired outcomes & what the trajectories show',M,2210,W-2*M)
+txt('MATCHED C/D · 27 paired tasks',M+8,2262,W*.46,19,True,PURPLE)
+legend=[('Both correct',23,TEAL),('D only',1,RED),('Both wrong',3,'#AEB6C2')]
+barx=M+160;barw=W*.35
+for ri,(label,count,color) in enumerate(legend):
+ yy=2303+ri*26;txt(label,M+8,yy-11,145,15,True,color)
+ rect(barx,yy-7,barw,18,LIGHT);rect(barx,yy-7,barw*count/27,18,color)
+ txt(str(count),barx+barw*count/27+8,yy-11,36,15,True,DARK)
+txt('One discordant pair; 26/27 outcomes agree. Descriptive evidence, not a significance claim.',M+8,2382,W*.46,13,True,RED)
+line(W*.51,2255,W*.51,2398,RULE,1)
+txt('Observed feedback change · grand_tour_vacation',W*.54,2262,W*.42,19,True,PURPLE)
+rect(W*.55,2295,W*.38,54,LIGHT);rect(W*.55,2295,W*.19,54,'#E5EDF3');rect(W*.74,2295,W*.19,54,'#E8F2F1')
+txt('D · full trace',W*.56,2300,W*.17,14,True,BLUE);txt('4 flight returns\n992 visible chars',W*.56,2322,W*.17,12)
+txt('C · filtered trace',W*.75,2300,W*.17,14,True,TEAL);txt('one duplicate hidden\n768 visible chars',W*.75,2322,W*.17,12)
+txt('Same four calls. C was wrong and D correct, but later calls differed; this single case cannot prove why.',W*.55,2360,W*.38,13)
+
+rect(M,2408,W-2*M,22,NAVY)
+txt('TAKEAWAY  ·  C saves 1.24% mean input tokens vs D, while D solves one more task. No accuracy gain is established.',M+10,2410,W-2*M-20,12,True,WHITE)
 c.showPage();c.save();print(OUT)

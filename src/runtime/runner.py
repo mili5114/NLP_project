@@ -45,6 +45,12 @@ def _git_head() -> str:
         return "unknown"
 
 
+def _runtime_commit() -> str:
+    """Use an explicit immutable source identity for submitted HPC jobs."""
+    import os
+    return os.environ.get("TEAM_COMMIT_OVERRIDE") or _git_head()
+
+
 def _count_tokens(backend: Any, messages: list[dict[str, str]]) -> int:
     fn = getattr(backend, "count_tokens", None)
     if callable(fn):
@@ -152,7 +158,7 @@ def run_episode(
         "model": cfg.model,
         "backend": getattr(backend, "name", type(backend).__name__),
         "upstream_commit": cfg.code_commit,
-        "team_commit": _git_head(),
+        "team_commit": _runtime_commit(),
         "course_hashes": cfg.hashes,
         **feedback_config,
         "limits": {
@@ -449,7 +455,7 @@ def run_episode(
         **feedback_config,
         # C 的审计要求每份正式记录自带版本三元组，不只靠 manifest：
         # 代码提交与模型 revision 逐条核对，缺任一项即 FAIL。
-        "code_commit": _git_head(),
+        "code_commit": _runtime_commit(),
         "model_revision": cfg.model["revision"],
     }
     written_wall = time.time()
@@ -519,7 +525,7 @@ def _record_platform_error(
             "tasks": [task_id],
             "model": cfg.model,
             "upstream_commit": cfg.code_commit,
-            "team_commit": _git_head(),
+            "team_commit": _runtime_commit(),
             "course_hashes": cfg.hashes,
             **feedback_config,
             "aborted": True,

@@ -35,6 +35,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("batch", help="批次目录，例如 runs/dev_full_v3")
     ap.add_argument("--split", default="DEV")
     ap.add_argument("--conditions", nargs="+", default=["A", "B"])
+    ap.add_argument("--expected-tasks-file", help="optional JSON task-id list, for a preregistered pilot subset")
     ap.add_argument("--out", help="默认 <batch>/index.jsonl")
     args = ap.parse_args(argv)
 
@@ -67,6 +68,16 @@ def main(argv: list[str] | None = None) -> int:
     # 唯一槽位 = task × condition，且只允许本 split、本条件
     cfg = load_course_config()
     split_tasks = cfg.task_ids(args.split)
+    if args.expected_tasks_file:
+        expected_path = Path(args.expected_tasks_file)
+        if not expected_path.is_absolute():
+            expected_path = REPO_ROOT / expected_path
+        split_tasks = json.loads(expected_path.read_text(encoding="utf-8"))
+        if (not isinstance(split_tasks, list) or not split_tasks
+                or not all(isinstance(task, str) and task for task in split_tasks)
+                or len(split_tasks) != len(set(split_tasks))):
+            print(f"ERROR: {expected_path} must contain a non-empty unique JSON task-id list", file=sys.stderr)
+            return 2
     seen: dict[tuple[str, str], list[str]] = {}
     foreign: list[dict] = []
     for entry in entries:
