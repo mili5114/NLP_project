@@ -26,6 +26,8 @@ if [ "$actual_commit" != "$dev_commit" ]; then
     echo "DEV used $dev_commit but checkout is $actual_commit; refusing mixed-version EVAL." >&2; exit 2
 fi
 command -v sbatch >/dev/null
+# Keep the offline-only reference path out of the Slurm/model environment.
+unset FOLLOWUP_REFERENCES
 TASK_LIST=$(python - "$repo" <<'PY'
 import json,pathlib,sys
 p=pathlib.Path(sys.argv[1])/'configs/course/split_manifest.json'

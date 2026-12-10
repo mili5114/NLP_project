@@ -10,6 +10,8 @@ if [ -n "$(git -C "$repo" status --porcelain)" ]; then
     exit 2
 fi
 command -v sbatch >/dev/null
+# Keep the offline-only reference path out of the Slurm/model environment.
+unset FOLLOWUP_REFERENCES
 
 phase=${FOLLOWUP_PHASE:-pilot}
 if [ "$phase" = pilot ]; then
