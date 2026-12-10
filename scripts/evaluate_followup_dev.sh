@@ -10,6 +10,7 @@ batch=$(cd "$1" && pwd)
 case "$batch" in "$repo"/runs/followup/*/full_dev|"$repo"/runs/followup/*/pilot) ;; *)
     echo "Refusing batch outside runs/followup/*/full_dev or /pilot: $batch" >&2; exit 2;; esac
 if [ -e "$batch/decision" ]; then echo "Refusing existing decision directory: $batch/decision" >&2; exit 2; fi
+bash scripts/collect_followup_resources.sh "$batch"
 mkdir "$batch/decision"
 phase=$(basename "$batch")
 

@@ -89,7 +89,8 @@ PY
             echo "Pilot submission failed for $cond. Preserve previous job records; inspect jobs.tsv." >&2
             exit 3
         fi
-        printf 'pilot-%s\t%s\n' "$cond" "$job" | tee -a "$pilot_output/jobs.tsv"
+        job_id=${job%%;*}
+        printf 'pilot-%s\t%s\n' "$cond" "$job_id" | tee -a "$pilot_output/jobs.tsv"
     done
     echo "Pilot jobs submitted. Inspect output, then evaluate the four pilot slots before full DEV: $pilot_output"
     exit 0
@@ -113,6 +114,7 @@ for cond in D E; do
         echo "Submission failed for $cond. Keep prior jobs and inspect jobs.tsv; do not rerun wholesale." >&2
         exit 3
     fi
-    printf '%s\t%s\n' "$cond" "$job" | tee -a "$output/jobs.tsv"
+    job_id=${job%%;*}
+    printf '%s\t%s\n' "$cond" "$job_id" | tee -a "$full_output/jobs.tsv"
 done
 echo "Submitted matched full DEV jobs. Preserve output directory: $full_output"
