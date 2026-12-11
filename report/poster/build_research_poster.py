@@ -7,11 +7,11 @@ from reportlab.platypus import Paragraph
 from reportlab.lib.styles import ParagraphStyle
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'report/poster/poster_research_56x86_rev7.pdf'
+OUT = ROOT / 'report/poster/poster_research_56x86_rev9.pdf'
 ROWS = list(csv.DictReader((ROOT/'docs/evidence/eval_freeze_v1_20261130/condition_summary.csv').open()))
 CM = 72/2.54
 W,H = 56*CM,86*CM
-NAVY='#27243E'; PURPLE='#49305A'; MAGENTA='#AC3586'; BLUE='#5E78A2'; TEAL='#166E75'; DARK='#20212B'; MUTED='#20212B'; RULE='#CED4DF'; LIGHT='#F2F3F7'; WHITE='#FFFFFF'; RED='#A94041'
+NAVY='#27243E'; PURPLE='#49305A'; MAGENTA='#AC3586'; BLUE='#5E78A2'; TEAL='#166E75'; DGRAY='#6E7785'; DARK='#20212B'; MUTED='#20212B'; RULE='#9AA3B2'; LIGHT='#F2F3F7'; WHITE='#FFFFFF'; RED='#A94041'; CC={'A':PURPLE,'B':BLUE,'C':TEAL,'D':DGRAY}
 c=canvas.Canvas(str(OUT),pagesize=(W,H))
 c.setTitle('Selective Tool Feedback for CodeAct')
 c.setAuthor('Sibei Lyu; Zhuoer Xu; Qidan Zheng')
@@ -64,7 +64,7 @@ for i,(name,detail) in enumerate([
  ('B  Full Trace','Every ordered tool return.'),
  ('C  Filtered trace','Python first; omit qualified duplicate returns.'),
  ('D  Matched control','Same Python-first format, without filtering.')]):
- yy=510+i*60;rect(xr+4,yy,45,43,PURPLE if i<2 else TEAL);txt(name[0],xr+18,yy+8,30,23,True,WHITE)
+ yy=510+i*60;rect(xr+4,yy,45,43,CC[['A','B','C','D'][i]]);txt(name[0],xr+18,yy+8,30,23,True,WHITE)
  txt(name[3:],xr+62,yy-2,col-70,21,True,PURPLE);txt(detail,xr+62,yy+27,col-70,17)
 section_label('SHARED COURSE BUDGETS',xr+4,770,col-8)
 budget_items=[('12 + 1','interaction + final-only calls'),('384 / 128','output tokens: interaction / final'),
@@ -88,67 +88,72 @@ for i,(n,title,body) in enumerate(flow):
 txt('Eligibility is deterministic. Errors, blocked, short, opaque and truncated returns stay in the trace.',M+5,1392,W-2*M-10,18,True,DARK)
 
 band('Frozen A/B/C/D EVAL results · 27 tasks per condition',M,1440,W-2*M)
-rect(xl,1490,col,67,LIGHT);rect(xl,1490,8,67,TEAL)
-txt('MATCHED C/D · TASK SUCCESS',xl+22,1496,col-36,15,True,PURPLE)
-txt('C 23/27  ·  D 24/27  ·  D solves 1 more task',xl+22,1519,col-36,20,True,DARK)
-rect(xr,1490,col,67,LIGHT);rect(xr,1490,8,67,BLUE)
-txt('MATCHED C/D · MEAN INPUT TOKENS / TASK',xr+22,1496,col-36,15,True,PURPLE)
-txt('C 10,983  ·  D 11,121  ·  C uses 1.24% fewer',xr+22,1519,col-36,20,True,DARK)
-small_title('Task success',xl+4,1580,col-8)
+rect(xl,1490,col,88,LIGHT);rect(xl,1490,10,88,TEAL)
+txt('MATCHED C/D · TASK SUCCESS',xl+22,1497,col-36,16,True,PURPLE)
+txt('C 23/27  |  D 24/27',xl+22,1519,col-36,30,True,DARK)
+txt('D solves one additional task',xl+22,1555,col-36,18,True,DGRAY)
+rect(xr,1490,col,88,LIGHT);rect(xr,1490,10,88,TEAL)
+txt('MATCHED C/D · MEAN INPUT TOKENS / TASK',xr+22,1497,col-36,16,True,PURPLE)
+txt('C uses 1.24% fewer input tokens',xr+22,1519,col-36,27,True,TEAL)
+txt('10,983 (C)  |  11,121 (D)',xr+22,1555,col-36,18,True,DARK)
+small_title('Task success',xl+4,1590,col-8)
+txt('HIGHER IS BETTER',xl+4,1634,col-8,17,True,DARK)
 axis_x=xl+82;axis_w=col-235
 for i,row in enumerate(ROWS):
- y=1640+i*34;rate=int(row['success_count'])/27;color=TEAL if row['condition']=='C' else PURPLE
+ y=1668+i*34;rate=int(row['success_count'])/27;color=CC[row['condition']]
  txt(row['condition'],xl+6,y-17,45,25,True,color)
  line(axis_x,y,axis_x+axis_w,y,RULE,3)
  line(axis_x,y,axis_x+axis_w*rate,y,color,5)
  c.setFillColor(HexColor(color));c.circle(axis_x+axis_w*rate,H-y,12,stroke=0,fill=1)
  txt(f"{row['success_count']}/27",axis_x+axis_w+20,y-16,110,21,True,DARK)
 line(axis_x,1790,axis_x+axis_w,1790,RULE,1)
-for rate in (0,.5,1):txt(f'{int(rate*100)}%',axis_x+axis_w*rate-19,1794,60,15,False,DARK)
-small_title('Mean input tokens / task',xr+4,1580,col-8)
+for rate in (0,.5,1):txt(f'{int(rate*100)}%',axis_x+axis_w*rate-19,1794,60,18,False,DARK)
+small_title('Mean input tokens / task',xr+4,1590,col-8)
+txt('LOWER IS BETTER',xr+4,1634,col-8,17,True,DARK)
 for i,row in enumerate(ROWS):
- y=1640+i*34;v=float(row['mean_input_tokens']);color=TEAL if row['condition']=='C' else BLUE
+ y=1668+i*34;v=float(row['mean_input_tokens']);color=CC[row['condition']]
  txt(row['condition'],xr+6,y-17,45,25,True,color)
  line(xr+82,y,xr+82+axis_w,y,RULE,3)
  line(xr+82,y,xr+82+axis_w*v/14000,y,color,5)
  c.setFillColor(HexColor(color));c.circle(xr+82+axis_w*v/14000,H-y,12,stroke=0,fill=1)
  txt(f'{v:,.0f}',xr+82+axis_w+18,y-16,120,21,True,DARK)
 line(xr+82,1790,xr+82+axis_w,1790,RULE,1)
-for v in (0,7000,14000):txt(f'{v/1000:g}k',xr+82+axis_w*v/14000-17,1794,60,15,False,DARK)
+for v in (0,7000,14000):txt(f'{v/1000:g}k',xr+82+axis_w*v/14000-17,1794,60,18,False,DARK)
 
-section_label('WHERE THE CONDITIONS DIFFER · CATEGORY SUCCESS',M,1840,W-2*M)
+section_label('CATEGORY SUCCESS · DESCRIPTIVE ONLY; SMALL PER-CATEGORY N',M,1840,W-2*M)
 cats=list(csv.DictReader((ROOT/'docs/evidence/eval_freeze_v1_20261130/category_summary.csv').open()))
 cat_names=[('message_decoder','Message decoding'),('trade_calculator','Trade calculation'),('travel_itinerary_planning','Travel planning'),('web_browsing','Web browsing')]
-cat_positions=[(M+6,1888),(W*.51,1888),(M+6,1992),(W*.51,1992)]
+cat_positions=[(M+6,1880),(W*.51,1880),(M+6,1996),(W*.51,1996)]
 cat_panel_w=(W-2*M-34)/2
 for (key,label),(xx,top) in zip(cat_names,cat_positions):
  vals={r['condition']:r for r in cats if r['category']==key};n=int(vals['A']['N'])
- txt(label,xx,top,cat_panel_w,17,True,PURPLE)
- gx=xx+54;gw=cat_panel_w-145;gy=top+29
+ txt(f'{label} · N={n}',xx,top,cat_panel_w,19,True,PURPLE)
+ gx=xx+54;gw=cat_panel_w-145;gy=top+34
  for cond,j in [('A',0),('B',1),('C',2),('D',3)]:
-  yy=gy+j*19;rate=int(vals[cond]['successes'])/n;cc=TEAL if cond=='C' else (BLUE if cond=='D' else PURPLE)
-  txt(cond,xx+4,yy-9,28,16,True,cc);line(gx,yy,gx+gw,yy,RULE,2.2)
-  c.setFillColor(HexColor(cc));c.circle(gx+gw*rate,H-yy,6.8,stroke=0,fill=1)
-  txt(f"{vals[cond]['successes']}/{n}",gx+gw+8,yy-9,48,16,True,cc)
+  yy=gy+j*22;rate=int(vals[cond]['successes'])/n;cc=CC[cond]
+  txt(cond,xx+4,yy-10,28,18,True,cc);line(gx,yy,gx+gw,yy,RULE,2.6)
+  c.setFillColor(HexColor(cc));c.circle(gx+gw*rate,H-yy,8,stroke=0,fill=1)
+  txt(f"{vals[cond]['successes']}/{n}",gx+gw+8,yy-10,48,18,True,cc)
  for tick in (0,.5,1):
-  tx=gx+gw*tick;line(tx,gy-5,tx,gy+62,RULE,.9);txt(f'{int(tick*100)}%',tx-10,top+94,40,13,False,DARK)
+  tx=gx+gw*tick;line(tx,gy-5,tx,gy+72,RULE,1.2)
+  if top > 1900: txt(f'{int(tick*100)}%',tx-10,top+111,45,17,False,DARK)
 
-band('Paired outcomes & what the trajectories show',M,2125,W-2*M)
-txt('MATCHED C/D · 27 paired tasks',M+8,2175,W*.46,19,True,PURPLE)
-legend=[('Both correct',23,TEAL),('D only',1,RED),('Both wrong',3,'#AEB6C2')]
+band('Paired outcomes & what the trajectories show',M,2140,W-2*M)
+txt('MATCHED C/D · 27 paired tasks',M+8,2190,W*.46,19,True,PURPLE)
+legend=[('Both correct',23,TEAL),('D only',1,RED),('Both wrong',3,DGRAY)]
 barx=M+160;barw=W*.35
 for ri,(label,count,color) in enumerate(legend):
- yy=2210+ri*25;txt(label,M+8,yy-11,145,15,True,color)
+ yy=2225+ri*25;txt(label,M+8,yy-11,145,15,True,color)
  rect(barx,yy-7,barw,18,LIGHT);rect(barx,yy-7,barw*count/27,18,color)
  txt(str(count),barx+barw*count/27+8,yy-11,36,15,True,DARK)
-txt('One discordant pair; 26/27 outcomes agree. Descriptive evidence, not a significance claim.',M+8,2290,W*.46,13,True,RED)
-line(W*.51,2170,W*.51,2330,RULE,1)
-txt('Observed feedback change · grand_tour_vacation',W*.54,2175,W*.42,19,True,PURPLE)
-rect(W*.55,2205,W*.38,54,LIGHT);rect(W*.55,2205,W*.19,54,'#E5EDF3');rect(W*.74,2205,W*.19,54,'#E8F2F1')
-txt('D · full trace',W*.56,2210,W*.17,14,True,BLUE);txt('4 flight returns\n992 visible chars',W*.56,2232,W*.17,12)
-txt('C · filtered trace',W*.75,2210,W*.17,14,True,TEAL);txt('one duplicate hidden\n768 visible chars',W*.75,2232,W*.17,12)
-txt('Same four calls. C was wrong and D correct, but later calls differed; this single case cannot prove why.',W*.55,2270,W*.38,13)
+txt('One discordant pair; 26/27 outcomes agree. Descriptive evidence, not a significance claim.',M+8,2305,W*.46,13,True,RED)
+line(W*.51,2185,W*.51,2345,RULE,1)
+txt('Observed feedback change · grand_tour_vacation',W*.54,2190,W*.42,23,True,PURPLE)
+rect(W*.55,2222,W*.38,86,LIGHT);rect(W*.55,2222,W*.19,86,'#E5EDF3');rect(W*.74,2222,W*.19,86,'#E8F2F1')
+txt('D · FULL TRACE',W*.56,2232,W*.17,17,True,BLUE);txt('4 flight returns<br/>992 visible chars',W*.56,2255,W*.17,16,False,DARK,leading=20)
+txt('C · FILTERED TRACE',W*.75,2232,W*.17,17,True,TEAL);txt('one duplicate hidden<br/>768 visible chars',W*.75,2255,W*.17,16,False,DARK,leading=20)
+txt('C was wrong and D correct; later turns diverged. One case cannot show why.',W*.55,2320,W*.38,15,False,DARK,leading=19)
 
-rect(M,2335,W-2*M,30,NAVY)
-txt('TAKEAWAY  ·  C saves 1.24% mean input tokens vs D, while D solves one more task. No accuracy gain is established.',M+10,2340,W-2*M-20,15,True,WHITE)
+rect(0,H-91,W,91,NAVY)
+txt('TAKEAWAY  ·  C cuts mean input tokens by 1.24%; D solves one more task. Filtering saves a little context, and no accuracy gain is established.',M,H-80,W-2*M,27,True,WHITE,leading=32)
 c.showPage();c.save();print(OUT)

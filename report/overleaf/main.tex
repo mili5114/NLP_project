@@ -204,10 +204,7 @@ Raw formal batch: runs/eval/eval\_\allowbreak{}freeze\_\allowbreak{}v1\_\allowbr
 
 Method implementation: src/feedback/selective.py. Frozen handoff: configs/frozen/freeze\_\allowbreak{}manifest.json and condition\_\allowbreak{}config\_\allowbreak{}shas.json. Offline scoring/audit: src/evaluation/ and scripts/score.py, audit\_\allowbreak{}results.py, summarize.py. Public evidence contains score flags and reasons, not private reference-answer text.
 
-Six full paired excerpts and evidence paths: report/demo/case\_\allowbreak{}analysis.md. Offline recorded replay: report/demo/index.html. Research-density 56×86 cm poster: report/poster/poster\_research\_56x86\_v5.pdf (single portrait page; derived from the same frozen results). Individual contribution records are maintained separately; they should be finalized by their respective owners.
-
-\section*{Team contribution summary}
-Contributor A implements model/runtime integration, execution budgets, tool observation, records and A/B DEV baselines. Contributor B implements selective C/D rendering, runs DEV candidates and ablation, and prepares the freeze. Contributor C implements offline scoring/audit/aggregation, coordinates formal EVAL, independently analyzes paired results, and prepares the poster/demo and this integrated review copy. Integration does not transfer authorship of the underlying components.
+Six full paired excerpts and evidence paths: report/demo/case\_\allowbreak{}analysis.md. Offline recorded replay: report/demo/index.html. Research-density 56×86 cm poster: report/poster/poster\_\allowbreak{}research\_\allowbreak{}56x86\_\allowbreak{}rev9.pdf (single portrait page; derived from the same frozen A/B/C/D results). Talk track: report/poster/poster\_\allowbreak{}talk\_\allowbreak{}track.md. The exploratory E follow-up is in progress and is not represented in this poster yet. Individual member contributions are stated in Appendix C.
 
 \clearpage\appendix\section{Reproduction identities and checks}
 {\small
@@ -233,6 +230,19 @@ The A/B record hash identifies the course runtime settings; C/D record hashes co
 To reproduce offline results, run the commands in docs/C\_\allowbreak{}EVAL\_\allowbreak{}REVIEW\_\allowbreak{}20261130.md from a checkout containing the data, with the private reference export available locally. First generate the derived local trajectory mapping and source hashes; then audit with the frozen code/model/per-condition hashes, score, bind/aggregate and reconstruct feedback. The mapping changes path resolution only. Compare tables to the committed public evidence.
 
 \section{Items to confirm before course submission}
-Replace team identifiers with registered author names and student IDs. Verify that report/poster/demo formats satisfy the course announcement. Store original environment-build and GPU-verification logs and complete sacct resource exports, including development/validation costs. The integrated PDF contains six body pages; references and appendices follow separately. It is a team review copy, not evidence that the course submission has already occurred. Do not alter the DEV-selected strategy or run new EVAL-based tuning while finalizing presentation.
+Registered author names are on the title page; student IDs and individual contribution statements are listed in Appendix C. Verify that report/poster/demo formats satisfy the course announcement. Store original environment-build and GPU-verification logs and complete sacct resource exports, including development/validation costs. The integrated PDF contains six body pages; references and appendices follow separately. It is a team review copy, not evidence that the course submission has already occurred. Do not alter the DEV-selected strategy or run new EVAL-based tuning while finalizing presentation.
 
+\section*{Appendix C. Individual contributions}
+{\small
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.16}
+\noindent\begin{tabularx}{\linewidth}{p{.24\linewidth}Y}
+\toprule
+\textbf{Member} & \textbf{Individual contribution} \\
+\midrule
+Sibei Lyu (50026860) & Implemented the local Transformers backend, course-budget runner, tool observer and episode-recording pipeline; integrated official A/B feedback baselines; ran the A/B DEV baselines and documented environment/setup. \\
+Zhuoer Xu (50025098) & Designed and implemented the Python-first C/D feedback renderer and conservative duplicate-return filter; ran DEV threshold candidates and the matched D ablation; selected and froze C2 using the DEV-only rule. \\
+Qidan Zheng (50027125) & Built offline scoring, audit, aggregation and visualization tools; independently audited/scored the 108 formal evaluation episodes and analyzed paired/category results; prepared the poster/demo and integrated report. \\
+\bottomrule\end{tabularx}
+}
+\medskip
 \end{document}

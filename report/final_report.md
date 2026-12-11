@@ -3,7 +3,7 @@
 
 AIAA4051 Project 14 | Team review copy | 30 November 2026
 
-Authors: Sibei Lyu / Zhuoer Xu / Qidan Zheng. Confirm student IDs before submission.
+Authors: Sibei Lyu / Zhuoer Xu / Qidan Zheng.
 
 ### Abstract
 
@@ -184,11 +184,7 @@ Raw formal batch: runs/eval/eval_freeze_v1_20261130_020552/. Original data commi
 
 Method implementation: src/feedback/selective.py. Frozen handoff: configs/frozen/freeze_manifest.json and condition_config_shas.json. Offline scoring/audit: src/evaluation/ and scripts/score.py, audit_results.py, summarize.py. Public evidence contains score flags and reasons, not private reference-answer text.
 
-Six full paired excerpts and evidence paths: report/demo/case_analysis.md. Offline recorded replay: report/demo/index.html. Research-density 56×86 cm poster: report/poster/poster_research_56x86_rev7.pdf (single portrait page; derived from the same frozen A/B/C/D results). The exploratory E follow-up is in progress and is not represented in this poster yet. Individual contribution records are maintained separately; they should be finalized by their respective owners.
-
-### Team contribution summary
-
-Contributor A implements model/runtime integration, execution budgets, tool observation, records and A/B DEV baselines. Contributor B implements selective C/D rendering, runs DEV candidates and ablation, and prepares the freeze. Contributor C implements offline scoring/audit/aggregation, coordinates formal EVAL, independently analyzes paired results, and prepares the poster/demo and this integrated review copy. Integration does not transfer authorship of the underlying components.
+Six full paired excerpts and evidence paths: report/demo/case_analysis.md. Offline recorded replay: report/demo/index.html. Research-density 56×86 cm poster: report/poster/poster_research_56x86_rev9.pdf (single portrait page; derived from the same frozen A/B/C/D results). Talk track: report/poster/poster_talk_track.md. The exploratory E follow-up is in progress and is not represented in this poster yet. Individual member contributions are stated in Appendix C.
 
 <!-- PAGE -->
 ### Appendix A. Reproduction identities and checks
@@ -211,5 +207,13 @@ To reproduce offline results, run the commands in docs/C_EVAL_REVIEW_20261130.md
 
 ### Appendix B. Items to confirm before course submission
 
-Replace team identifiers with registered author names and student IDs. Verify that report/poster/demo formats satisfy the course announcement. Store original environment-build and GPU-verification logs and complete sacct resource exports, including development/validation costs. The integrated PDF contains six body pages; references and appendices follow separately. It is a team review copy, not evidence that the course submission has already occurred. Do not alter the DEV-selected strategy or run new EVAL-based tuning while finalizing presentation.
+Registered author names are on the title page; student IDs and individual contribution statements are listed in Appendix C. Verify that report/poster/demo formats satisfy the course announcement. Store original environment-build and GPU-verification logs and complete sacct resource exports, including development/validation costs. The integrated PDF contains six body pages; references and appendices follow separately. It is a team review copy, not evidence that the course submission has already occurred. Do not alter the DEV-selected strategy or run new EVAL-based tuning while finalizing presentation.
 
+
+### Appendix C. Individual contributions
+
+| Member | Individual contribution |
+|---|---|
+| Sibei Lyu (50026860) | Implemented the local Transformers backend, course-budget runner, tool observer and episode-recording pipeline; integrated official A/B feedback baselines; ran the A/B DEV baselines and documented environment/setup. |
+| Zhuoer Xu (50025098) | Designed and implemented the Python-first C/D feedback renderer and conservative duplicate-return filter; ran DEV threshold candidates and the matched D ablation; selected and froze C2 using the DEV-only rule. |
+| Qidan Zheng (50027125) | Built offline scoring, audit, aggregation and visualization tools; independently audited/scored the 108 formal evaluation episodes and analyzed paired/category results; prepared the poster/demo and integrated report. |
