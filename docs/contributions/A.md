@@ -8,13 +8,13 @@
 |---|---|---|
 | 模型后端 | `src/runtime/backend.py` | 本地 Transformers 推理封装，BF16 / greedy / non-thinking，真实 usage 统计 |
 | Runner 与预算 | `src/runtime/runner.py`、`budget.py` | 12+1 轮、3072 tokens、16384 context、180s/15s、首个 Answer 即停、最终回答轮禁工具 |
-| 执行器 | `src/runtime/executor.py` | 每任务新建解释器与 web tools，任务内变量保留，任务间重置 |
+| 执行器 | `src/runtime/repl.py` | 每任务新建解释器与 web tools，任务内变量保留，任务间重置 |
 | 工具观察器 | `src/runtime/observer.py` | 7 字段事件、块内 4 次 / 任务 32 次真实入口计数、blocked 不执行但保留已执行效果 |
 | 记录层 | `src/records/` | `manifest.json` / `turns.jsonl` / `episode.json` 与 token、hash、slug |
 | A/B 基线反馈 | `src/feedback/baselines.py` | 条件 A 官方输出、条件 B Full Trace，共用 2000 字符上限 |
-| 环境与版本 | `docs/setup.md`、`configs/versions.json`、`configs/locks/` | 集群环境、固定版本、依赖冻结、GPU 记录 |
-| DEV 基线 | `runs/dev_baselines/sibei/` | 16 DEV × A/B = 32 次尝试，失败保留 |
-| 报告章节 | `report/sections/background_setup.*` | 背景 / 系统 / 实验设置 |
+| 环境与版本 | `docs/setup.md`、`configs/versions.json`、`configs/locks/`、`docs/gpu_ledger.md` | 集群环境、固定版本、依赖冻结、GPU 记录与原始账目证据 |
+| DEV 基线 | `runs/dev_full_v5/`（另有 `runs/dev_baselines/` 首轮诊断） | 当前协议下 16 DEV × A/B = 32 次尝试，失败保留 |
+| 报告章节 | `report/sections/00_background_setup.md` | 背景 / 系统 / 实验设置 |
 
 ## 2. 可追溯的报告数字
 
@@ -26,6 +26,7 @@
 | 同上：截止时间证据 | `deadline_exceeded`=0，最大落盘延迟 0.016 s | 各 `episode.json` 的 `generation_stopped_at` / `episode_written_at` / `post_generation_seconds` |
 | 同上：唯一无答案 | B `web_browsing/price_of_legendary_potion`，`no_answer_after_turns_exhausted` | `runs/dev_full_v5/DEV/B/.../episode.json` |
 | 工具预算：执行/拦截 | 254 次执行、1 次拦截，每轮执行 ≤4、每任务 ≤32 | `scripts/check_budget_accounting.py --runs runs/dev_full_v5/DEV` |
+| GPU 账目（A 提交作业） | 3.0628 GPU·h / 58 行 `sacct` | `docs/evidence/resource_accounting_20261211/sacct_20261211.psv` → `docs/gpu_ledger.md`；C 的正式 EVAL 另计，不重复 |
 | 解码速度 | 23.6–25.2 tok/s | 作业 14061564 的 `logs/run-14061564.out`（`scripts/env/bench_speed.py`） |
 | 首轮 86 条（仅诊断） | DEV-A 15/16、DEV-B 14/16、EVAL-A 23/27、EVAL-B 25/27 | `runs/dev_baselines/`、`runs/eval_baselines/`、`docs/failure_taxonomy.md` |
 
@@ -47,5 +48,5 @@
 | 项目 | 数值 |
 |---|---|
 | 人力工时 | 约 40 h（工程 30 / 文档 10） |
-| GPU 作业数 / 卡时 | 实际启动 ≈ 20 个作业、≈ 2.3 GPU·h（含失败、预热与被撤销前已启动的作业） |
-| 作业号区间 | 14051595 – 14100889（明细见 `docs/gpu_ledger.md`；课程上限 < 100 GPU·h，已用约 2%） |
+| GPU 作业数 / 卡时 | `sacct` 原始导出 58 行（含未启动取消），`Elapsed` 合计 11026 s = **3.0628 GPU·h**；已启动 25 个作业（含失败、预热、重复），取消未启动 21 个不计卡时 |
+| 作业号区间 | 14051568 – 14129031（明细见 `docs/gpu_ledger.md`；原始证据见 `docs/evidence/resource_accounting_20261211/`；课程上限 < 100 GPU·h，已用约 3.1%） |

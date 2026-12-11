@@ -1,0 +1,59 @@
+JobID|JobName|Partition|Account|AllocCPUS|AllocNodes|Elapsed|Start|End|State|ExitCode|ReqTRES|AllocTRES|NodeList|
+14051568|a-sibei-smoke|i64m1tga800u|root|8|0|00:00:00|None|2026-11-21T16:32:24|CANCELLED by 206594|0:0|billing=8,cpu=8,gres/gpu:a800=1,gres/gpu=1,mem=64G,node=1||None assigned|
+14051595|a-sibei-smoke|debug|root|8|1|00:01:19|2026-11-21T16:36:20|2026-11-21T16:37:39|COMPLETED|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|gpu3-9|
+14051900|a-sibei-run|debug|root|8|1|00:00:26|2026-11-21T17:19:18|2026-11-21T17:19:44|FAILED|1:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|gpu3-9|
+14051945|a-sibei-run|debug|root|8|0|00:00:00|None|2026-11-21T17:29:11|CANCELLED by 206594|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1||None assigned|
+14051965|a-sibei-run|i64m1tga40u|root|4|1|00:10:19|2026-11-21T21:55:09|2026-11-21T22:05:28|COMPLETED|0:0|billing=4,cpu=4,gres/gpu:a40=1,gres/gpu=1,mem=32G,node=1|billing=4,cpu=4,gres/gpu:a40=1,gres/gpu=1,mem=32G,node=1|gpu3-13|
+14060089|bench-speed|i64m1tga40u|root|4|0|00:00:00|None|2026-11-22T15:02:27|CANCELLED by 206594|0:0|billing=4,cpu=4,gres/gpu:a40=1,gres/gpu=1,mem=32G,node=1||None assigned|
+14060163|bench-speed|debug|root|4|1|00:00:42|2026-11-22T15:17:46|2026-11-22T15:18:28|FAILED|1:0|billing=4,cpu=4,gres/gpu:a40=1,gres/gpu=1,mem=32G,node=1|billing=4,cpu=4,gres/gpu:a40=1,gres/gpu=1,mem=32G,node=1|gpu3-9|
+14060276|bench|i64m1tga40u|root|1|1|00:00:01|2026-11-22T17:35:49|2026-11-22T17:35:50|FAILED|1:0|billing=1,cpu=1,gres/gpu=1,mem=4000M,node=1|billing=1,cpu=1,gres/gpu:a40=1,gres/gpu=1,mem=4000M,node=1|gpu3-6|
+14061564|bench|i64m1tga40u|root|8|1|00:02:13|2026-11-22T19:45:56|2026-11-22T19:48:09|COMPLETED|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=48G,node=1|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=48G,node=1|gpu3-6|
+14062952|a-sibei-run|i64m1tga40u|root|8|0|00:00:00|None|2026-11-22T21:32:25|CANCELLED by 206594|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1||None assigned|
+14062953|a-sibei-run|i64m1tga40u|root|8|0|00:00:00|None|2026-11-22T21:32:25|CANCELLED by 206594|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1||None assigned|
+14062955|a-sibei-run|i64m1tga40u|root|8|1|00:11:55|2026-11-23T07:51:30|2026-11-23T08:03:25|COMPLETED|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|gpu3-1|
+14062956|a-sibei-run|i64m1tga40u|root|8|1|00:10:27|2026-11-23T08:03:25|2026-11-23T08:13:52|COMPLETED|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|gpu3-1|
+14062957|a-sibei-run|i64m1tga40u|root|8|1|00:24:54|2026-11-23T08:04:49|2026-11-23T08:29:43|COMPLETED|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|gpu3-6|
+14062958|a-sibei-run|i64m1tga40u|root|8|1|00:17:19|2026-11-23T08:14:12|2026-11-23T08:31:31|COMPLETED|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|gpu3-1|
+14072303|a-sibei-run|i64m1tga40u|root|8|1|00:01:27|2026-11-24T06:22:07|2026-11-24T06:23:34|COMPLETED|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|gpu3-6|
+14086280|fixchk-A|i64m1tga40u|root|8|0|00:00:00|None|2026-11-24T10:52:51|CANCELLED by 206594|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1||None assigned|
+14086281|fixchk-B|i64m1tga40u|root|8|0|00:00:00|None|2026-11-24T10:52:51|CANCELLED by 206594|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1||None assigned|
+14086329|fixchk-A|i64m1tga40u|root|8|1|00:00:57|2026-11-24T11:59:33|2026-11-24T12:00:30|COMPLETED|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|gpu3-6|
+14086330|fixchk-B|i64m1tga40u|root|8|1|00:07:49|2026-11-24T12:39:22|2026-11-24T12:47:11|COMPLETED|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|gpu3-13|
+14089396|fixchk2-A|i64m1tga40u|root|8|1|00:09:22|2026-11-24T13:09:57|2026-11-24T13:19:19|COMPLETED|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|gpu3-13|
+14089397|fixchk2-B|i64m1tga40u|root|8|1|00:10:19|2026-11-24T13:11:38|2026-11-24T13:21:57|COMPLETED|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|gpu3-13|
+14089627|fixchk2-A|i64m1tga40u|root|8|0|00:00:00|None|2026-11-24T13:15:17|CANCELLED by 206594|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1||None assigned|
+14089628|fixchk2-B|i64m1tga40u|root|8|0|00:00:00|None|2026-11-24T13:15:17|CANCELLED by 206594|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1||None assigned|
+14093189|v2chk-A|i64m1tga40u|root|8|1|00:03:36|2026-11-24T18:02:53|2026-11-24T18:06:29|COMPLETED|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|gpu3-13|
+14093190|v2chk-B|i64m1tga40u|root|8|1|00:03:39|2026-11-24T18:02:53|2026-11-24T18:06:32|COMPLETED|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|gpu3-6|
+14100225|fixchk3-A|i64m1tga40u|root|8|0|00:00:00|None|2026-11-24T22:09:58|CANCELLED by 206594|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1||None assigned|
+14100226|fixchk3-B|i64m1tga40u|root|8|0|00:00:00|None|2026-11-24T22:09:58|CANCELLED by 206594|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1||None assigned|
+14100267|devfull3-A|i64m1tga40u|root|8|0|00:00:00|None|2026-11-24T22:09:58|CANCELLED by 206594|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1||None assigned|
+14100268|devfull3-B|i64m1tga40u|root|8|0|00:00:00|None|2026-11-24T22:09:58|CANCELLED by 206594|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1||None assigned|
+14100305|devfull3-A|i64m1tga800u|root|8|0|00:00:00|None|2026-11-24T22:14:49|CANCELLED by 206594|0:0|billing=8,cpu=8,gres/gpu:a800=1,gres/gpu=1,mem=64G,node=1||None assigned|
+14100306|devfull3-B|i64m1tga800u|root|8|0|00:00:00|None|2026-11-24T22:14:49|CANCELLED by 206594|0:0|billing=8,cpu=8,gres/gpu:a800=1,gres/gpu=1,mem=64G,node=1||None assigned|
+14100615|probe1|i64m1tga800u|root|2|0|00:00:00|None|2026-11-24T22:13:16|CANCELLED by 206594|0:0|billing=2,cpu=2,gres/gpu:a800=1,gres/gpu=1,mem=8G,node=1||None assigned|
+14100638|devfull3-A|i64m1tga800u|root|8|0|00:00:00|None|2026-11-24T22:16:13|CANCELLED by 206594|0:0|billing=8,cpu=8,gres/gpu:a800=1,gres/gpu=1,mem=64G,node=1||None assigned|
+14100639|devfull3-B|i64m1tga800u|root|8|0|00:00:00|None|2026-11-24T22:16:13|CANCELLED by 206594|0:0|billing=8,cpu=8,gres/gpu:a800=1,gres/gpu=1,mem=64G,node=1||None assigned|
+14100649|envprobe|debug|root|1|1|00:00:01|2026-11-24T22:15:26|2026-11-24T22:15:27|COMPLETED|0:0|billing=1,cpu=1,mem=4000M,node=1|billing=1,cpu=1,mem=4000M,node=1|gpu3-9|
+14100661|devfull3-A1|debug|root|8|1|00:06:12|2026-11-24T22:16:15|2026-11-24T22:22:27|COMPLETED|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|gpu3-9|
+14100662|devfull3-A2|debug|root|8|1|00:07:52|2026-11-24T22:16:17|2026-11-24T22:24:09|COMPLETED|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|gpu3-9|
+14100663|devfull3-B1|debug|root|8|1|00:09:30|2026-11-24T22:22:27|2026-11-24T22:31:57|COMPLETED|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|gpu3-9|
+14100664|devfull3-B2|debug|root|8|1|00:00:50|2026-11-24T22:24:09|2026-11-24T22:24:59|CANCELLED by 206594|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|gpu3-9|
+14100842|repair-b-maxval|i64m1tga40u|root|8|0|00:00:00|None|2026-11-24T22:32:36|CANCELLED by 206594|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1||None assigned|
+14100845|repair-b-maxval|i64m1tga40u|root|8|0|00:00:00|None|2026-11-24T22:33:42|CANCELLED by 206594|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1||None assigned|
+14100854|repair-b-maxval|i64m1tga800u|root|8|0|00:00:00|None|2026-11-24T22:35:34|CANCELLED by 206594|0:0|billing=8,cpu=8,gres/gpu:a800=1,gres/gpu=1,mem=64G,node=1||None assigned|
+14100878|repair-b-maxval|debug|root|8|1|00:00:56|2026-11-24T22:35:35|2026-11-24T22:36:31|COMPLETED|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|gpu3-9|
+14100888|devv4-A|debug|root|8|1|00:10:59|2026-11-24T22:36:19|2026-11-24T22:47:18|COMPLETED|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|gpu3-9|
+14100889|devv4-B|debug|root|8|1|00:09:27|2026-11-24T22:36:32|2026-11-24T22:45:59|COMPLETED|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|gpu3-9|
+14124895|a-sibei-run|i64m1tga800u|root|8|0|00:00:00|None|2026-11-25T18:09:07|CANCELLED by 206594|0:0|billing=8,cpu=8,gres/gpu:a800=1,gres/gpu=1,mem=64G,node=1||None assigned|
+14124896|a-sibei-run|i64m1tga800u|root|8|0|00:00:00|None|2026-11-25T18:09:07|CANCELLED by 206594|0:0|billing=8,cpu=8,gres/gpu:a800=1,gres/gpu=1,mem=64G,node=1||None assigned|
+14124898|a-sibei-run|i64m1tga800u|root|8|0|00:00:00|None|2026-11-25T19:07:48|CANCELLED by 206594|0:0|billing=8,cpu=8,gres/gpu:a800=1,gres/gpu=1,mem=64G,node=1||None assigned|
+14124899|a-sibei-run|i64m1tga800u|root|8|0|00:00:00|None|2026-11-25T19:07:48|CANCELLED by 206594|0:0|billing=8,cpu=8,gres/gpu:a800=1,gres/gpu=1,mem=64G,node=1||None assigned|
+14125315|a-sibei-run|i64m1tga800u|root|8|0|00:00:00|None|2026-11-25T19:08:25|CANCELLED by 206594|0:0|billing=8,cpu=8,gres/gpu:a800=1,gres/gpu=1,mem=64G,node=1||None assigned|
+14125316|a-sibei-run|i64m1tga800u|root|8|0|00:00:00|None|2026-11-25T19:08:25|CANCELLED by 206594|0:0|billing=8,cpu=8,gres/gpu:a800=1,gres/gpu=1,mem=64G,node=1||None assigned|
+14125317|a-sibei-run|i64m1tga800u|root|8|0|00:00:00|None|2026-11-25T21:47:00|CANCELLED by 206594|0:0|billing=8,cpu=8,gres/gpu:a800=1,gres/gpu=1,mem=64G,node=1||None assigned|
+14125318|a-sibei-run|i64m1tga800u|root|8|0|00:00:00|None|2026-11-25T21:47:00|CANCELLED by 206594|0:0|billing=8,cpu=8,gres/gpu:a800=1,gres/gpu=1,mem=64G,node=1||None assigned|
+14129028|a-sibei-run|i64m1tga40u|root|8|0|00:00:00|None|2026-11-25T21:47:47|CANCELLED by 206594|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1||None assigned|
+14129029|a-sibei-run|i64m1tga40u|root|8|0|00:00:00|None|2026-11-25T21:47:47|CANCELLED by 206594|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1||None assigned|
+14129030|a-sibei-run|i64m1tga40u|root|8|1|00:11:48|2026-11-26T01:54:56|2026-11-26T02:06:44|COMPLETED|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|gpu3-1|
+14129031|a-sibei-run|i64m1tga40u|root|8|1|00:09:27|2026-11-26T04:05:31|2026-11-26T04:14:58|COMPLETED|0:0|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|billing=8,cpu=8,gres/gpu:a40=1,gres/gpu=1,mem=64G,node=1|gpu3-1|
