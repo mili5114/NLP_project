@@ -1,0 +1,17 @@
+task_id,D_success,E_success,input_tokens_saved_by_E
+message_decoder/specific_decoded_character,true,true,0
+message_decoder/maximum_value_decoding,true,true,0
+trade_calculator/interstellar_trade_transaction,true,true,0
+travel_itinerary_planning/cheapest_new_york_trip,true,true,128
+travel_itinerary_planning/new_york_trip_with_specific_preferences,true,true,163
+travel_itinerary_planning/multi_city_business_trip,true,true,299
+web_browsing/email_of_allison_hill,true,true,0
+web_browsing/price_of_legendary_wand,true,true,0
+message_decoder/multi_step_decoding_challenge,false,false,0
+trade_calculator/bulk_trade_quantity_discount,true,true,0
+trade_calculator/optimizing_bulk_purchase_discounts,false,false,0
+travel_itinerary_planning/adventure_trip,true,true,831
+web_browsing/expertise_of_allison_hill,true,true,0
+web_browsing/total_price_of_selected_items_0,true,true,0
+web_browsing/people_in_sales,true,true,0
+web_browsing/price_of_legendary_potion,true,true,0
