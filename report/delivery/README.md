@@ -50,3 +50,7 @@ A/B/C/D成功19/22/23/24。C相对B输入token低1.53%，相对D低1.24%，但�
 Project: https://www.overleaf.com/project/6b0e8cfcd14fc97b31b0eea1 . report/final_report.pdf is the online-compiled PDF: six body pages, one reference page, one appendix page. The earlier review layout is archived as final_report_review_layout.pdf. The official 2015 style is unchanged.
 
 Current posters restore the question, method, common setup and conclusion: approximately 282 words (A1), 194 words (A2). The earlier 238/157-word figures describe the previous sparse revision. Dimensions, frozen methods and results are unchanged. The newest research-density 56×86 cm version is `report/poster/poster_research_56x86_rev9.pdf`.
+
+## 2026-12-12: E/D full DEV supplement
+
+Appendix D in `report/final_report.pdf` summarizes the completed 16-task-per-condition E/D DEV follow-up and shows paired outcomes plus per-task input-token savings. The audit was reported PASS for 32/32 slots, but the pre-registered gate did not pass: E saved 0.99927%, below the required 1% by 0.065 token/task. The original A/B/C/D results remain unchanged. The separate post-hoc E/D EVAL jobs 14470627/14470628 were reported pending; results, if completed, must remain exploratory and separate. See `docs/TEAM_UPDATE_20261212.md` and `docs/evidence/followup_dev_20261210/README.md`; the canonical raw DEV server batch still needs syncing into the repository.

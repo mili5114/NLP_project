@@ -1,5 +1,7 @@
 # Team update and handoff — 2026-12-11
 
+> Historical status note: superseded by [TEAM_UPDATE_20261212.md](TEAM_UPDATE_20261212.md). The full DEV has since completed, and E/D EVAL jobs were separately queued as exploratory work.
+
 ## What changed in this update
 
 - Poster v9 is the current 56 × 86 cm portrait poster. It leads with the matched C/D result, labels chart direction, shows per-category N and the small-sample caveat, uses teal for C and neutral gray for D, and expands the trajectory example panel.

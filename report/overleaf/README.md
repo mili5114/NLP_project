@@ -8,3 +8,5 @@ Registered author names and student IDs are confirmed. Environment/resource atta
 
 Overleaf project: https://www.overleaf.com/project/6b0e8cfcd14fc97b31b0eea1
 No sharing permissions were changed.
+
+The local source and PDF now include Appendix D with the reported post-hoc E/D full DEV summary and paired chart. The gate did not pass the 1% token-saving threshold; this appendix is separate from the frozen A/B/C/D course result. Canonical full DEV audit/scored/gate/trajectory/log/resource files still need to be synchronized from the server. The Overleaf cloud project remains unsynced.
