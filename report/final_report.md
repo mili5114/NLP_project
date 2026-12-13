@@ -3,7 +3,7 @@
 
 AIAA4051 Project 14 | Team review copy | 30 November 2026
 
-Authors: Sibei Lyu / Zhuoer Xu / Qidan Zheng. Confirm student IDs before submission.
+Authors: Sibei Lyu / Zhuoer Xu / Qidan Zheng.
 
 ### Abstract
 
@@ -184,11 +184,7 @@ Raw formal batch: runs/eval/eval_freeze_v1_20261130_020552/. Original data commi
 
 Method implementation: src/feedback/selective.py. Frozen handoff: configs/frozen/freeze_manifest.json and condition_config_shas.json. Offline scoring/audit: src/evaluation/ and scripts/score.py, audit_results.py, summarize.py. Public evidence contains score flags and reasons, not private reference-answer text.
 
-Six full paired excerpts and evidence paths: report/demo/case_analysis.md. Offline recorded replay: report/demo/index.html. Research-density 56×86 cm poster: report/poster/poster_research_56x86_v5.pdf (single portrait page; derived from the same frozen results). Individual contribution records are maintained separately; they should be finalized by their respective owners.
-
-### Team contribution summary
-
-Contributor A implements model/runtime integration, execution budgets, tool observation, records and A/B DEV baselines. Contributor B implements selective C/D rendering, runs DEV candidates and ablation, and prepares the freeze. Contributor C implements offline scoring/audit/aggregation, coordinates formal EVAL, independently analyzes paired results, and prepares the poster/demo and this integrated review copy. Integration does not transfer authorship of the underlying components.
+Six full paired excerpts and evidence paths: report/demo/case_analysis.md. Offline recorded replay: report/demo/index.html. Research-density 56×86 cm poster: report/poster/poster_research_56x86_rev9.pdf (single portrait page; derived from the same frozen A/B/C/D results). Talk track: report/poster/poster_talk_track.md. The separate E/D full DEV summary and paired chart are in docs/evidence/followup_dev_20261210/; they do not alter the poster or the frozen A/B/C/D results. The E/D EVAL jobs are post-hoc exploratory and are tracked separately. Individual member contributions are stated in Appendix C.
 
 <!-- PAGE -->
 ### Appendix A. Reproduction identities and checks
@@ -211,5 +207,34 @@ To reproduce offline results, run the commands in docs/C_EVAL_REVIEW_20261130.md
 
 ### Appendix B. Items to confirm before course submission
 
-Replace team identifiers with registered author names and student IDs. Verify that report/poster/demo formats satisfy the course announcement. Store original environment-build and GPU-verification logs and complete sacct resource exports, including development/validation costs. The integrated PDF contains six body pages; references and appendices follow separately. It is a team review copy, not evidence that the course submission has already occurred. Do not alter the DEV-selected strategy or run new EVAL-based tuning while finalizing presentation.
+Registered author names are on the title page; student IDs and individual contribution statements are listed in Appendix C. Verify that report/poster/demo formats satisfy the course announcement. Store original environment-build and GPU-verification logs and complete sacct resource exports, including development/validation costs. The integrated PDF contains six body pages; references and appendices follow separately. It is a team review copy, not evidence that the course submission has already occurred. The post-hoc E/D follow-up is reported separately in Appendix D; it does not change the DEV-selected course strategy or frozen A/B/C/D EVAL.
 
+
+### Appendix C. Individual contributions
+
+| Member | Individual contribution |
+|---|---|
+| Sibei Lyu (50026860) | Implemented the local Transformers backend, course-budget runner, tool observer and episode-recording pipeline; integrated official A/B feedback baselines; ran the A/B DEV baselines and documented environment/setup. |
+| Zhuoer Xu (50025098) | Designed and implemented the Python-first C/D feedback renderer and conservative duplicate-return filter; ran DEV threshold candidates and the matched D ablation; selected and froze C2 using the DEV-only rule. |
+| Qidan Zheng (50027125) | Built offline scoring, audit, aggregation and visualization tools; independently audited/scored the 108 formal evaluation episodes and analyzed paired/category results; prepared the poster/demo and integrated report. |
+
+<!-- PAGE -->
+### Appendix D. Post-hoc E/D full DEV follow-up
+
+This supplementary batch compares E, which retains tool index/name/arguments/status while replacing an eligible duplicate result with a short marker, against the unfiltered matched renderer D. It uses the fixed 16-task DEV split and is **not an independent held-out test**. The original course result remains the frozen A/B/C/D comparison on 27 EVAL tasks.
+
+| Measure | D | E |
+|---|---:|---:|
+| DEV success | 14/16 (87.5%) | 14/16 (87.5%) |
+| Mean input tokens / task | 8887.75 | 8798.9375 |
+| Mean output tokens / task | 640.1 | 639.9 |
+
+All 16 paired success outcomes agree: 14 tasks are correct under both conditions and two are incorrect under both. The shared failures are `message_decoder/multi_step_decoding_challenge` and `trade_calculator/optimizing_bulk_purchase_discounts`; there are no discordant success outcomes. Input tokens are lower under E on four travel-planning tasks (by 831, 299, 163 and 128 tokens, respectively) and tied on the other 12 tasks. The four savings sum to 1421 tokens across 16 tasks.
+
+The mean reduction is 0.99927%. The pre-registered threshold requires E mean input tokens to be no greater than 99% of D: 8798.8725 tokens. E's mean is 8798.9375, exceeding that limit by 0.065 token per task. Therefore the auditable decision is `gate_pass=false`, `STOP_OR_INCONCLUSIVE`; the displayed `thresholds` booleans in `gate.json` are not the final decision field. This is a near-tie that does not meet the stated 1% practical threshold; we do not round it into a pass or alter the gate after seeing results.
+
+![Paired DEV outcomes and task-level input-token savings from the reported full DEV summary. Positive values mean E uses fewer input tokens than D (D - E).](docs/evidence/followup_dev_20261210/paired_comparison.png)
+
+The executor reported a clean audit (`PASS`, complete, 32/32 D/E slots, zero errors and warnings, non-synthetic), runner commit `ba9058d6edc5a9fca470c41b6ca57214a6390e14`, and D/E configuration hash prefixes `cd413aa1...` / `4a2186f4...`. The canonical server records have not yet been synchronized into this checkout; Appendix D's chart table is transcribed from the executor's independently recomputed gate/paired summary. The privacy-safe summary and explicit sync checklist are in `docs/evidence/followup_dev_20261210/README.md`.
+
+The subsequent E/D EVAL jobs are a separate post-hoc exploratory decision made after observing DEV; their results must remain separate from the original 108 audited A/B/C/D EVAL episodes. They cannot retroactively turn the DEV gate into a pass or support a confirmatory claim.

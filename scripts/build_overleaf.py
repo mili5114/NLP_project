@@ -37,6 +37,7 @@ while i<len(lines):
   if h=='References':out.append('\\clearpage\\label{bodyend}\\section*{References}\n');refs=True
   elif h.startswith('Appendix A.'):out.append('\\clearpage\\appendix\\section{Reproduction identities and checks}\n')
   elif h.startswith('Appendix B.'):out.append('\\section{Items to confirm before course submission}\n')
+  elif h.startswith('Appendix D.'):out.append('\\clearpage\\section*{Appendix D. Post-hoc E/D full DEV follow-up}\n')
   elif re.match(r'^\d+\.\d+',h):out.append('\\subsection{'+esc(re.sub(r'^\d+\.\d+\s*','',h))+'}\n')
   else:out.append('\\section'+('*' if refs else '')+'{'+esc(re.sub(r'^\d+\.\s*','',h))+'}\n')
   continue
@@ -50,7 +51,21 @@ while i<len(lines):
   out.append('{\\small\n\\setlength{\\tabcolsep}{3pt}\\renewcommand{\\arraystretch}{1.16}\n\\noindent\\begin{tabularx}{\\linewidth}{'+cols+'}\n\\toprule\n')
   for j,row in enumerate(rows):out.append(' & '.join(('\\textbf{'+esc(v)+'}') if j==0 else esc(v) for v in row)+r' \\'+'\n'+('\\midrule\n' if j==0 else ''))
   out.append('\\bottomrule\\end{tabularx}\n}\n\\medskip\n');continue
- if s.startswith('!['):flush();out.append(r'\begin{figure}[ht]\centering\includegraphics[width=.68\linewidth]{figures/token_cost.pdf}\caption{Mean input and output tokens per task, including failures. Each condition contains all 27 tasks.}\end{figure}'+'\n');continue
+ if s.startswith('!['):
+  flush()
+  match=re.fullmatch(r'!\[(.*?)\]\((.*?)\)',s)
+  if not match:raise ValueError(f'Unsupported Markdown image syntax: {s}')
+  caption,path=match.groups()
+  if path.endswith('token_cost.png'):
+   image='figures/token_cost.pdf';width='.68'
+  else:
+   source=(ROOT/path).resolve()
+   if not source.is_file():raise FileNotFoundError(source)
+   image_name=source.name
+   shutil.copyfile(source,OUT/'figures'/image_name)
+   image='figures/'+image_name;width='.92'
+  out.append(r'\begin{figure}[ht]\centering\includegraphics[width='+width+r'\linewidth]{'+image+r'}\caption{'+esc(caption)+r'}\end{figure}'+'\n')
+  continue
  if refs and re.match(r'^\[\d+\]',s):flush();out.append(''.join('\\url{'+x+'}' if x.startswith('https://') else esc(x) for x in re.split(r'(https://\S+)',s))+'\n\n');continue
  buf.append(s)
 flush();out.append('\\end{document}\n');(OUT/'main.tex').write_text(''.join(out),encoding='utf8');print('Generated Overleaf main.tex')
