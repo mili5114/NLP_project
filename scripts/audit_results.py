@@ -34,7 +34,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--episodes", required=True, help="episode JSON / JSONL index / directory")
     parser.add_argument("--split", required=True, help="DEV, EVAL, or SYNTHETIC (with --allow-synthetic)")
-    parser.add_argument("--conditions", nargs="+", required=True, choices=["A", "B", "C", "D"])
+    parser.add_argument("--conditions", nargs="+", required=True, choices=["A", "B", "C", "D", "E"])
     parser.add_argument("--out", required=True, help="audit report JSON path")
     parser.add_argument("--allow-synthetic", action="store_true")
     parser.add_argument("--synthetic-tasks", default=None,

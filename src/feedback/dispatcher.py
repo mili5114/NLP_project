@@ -12,13 +12,16 @@ from .baselines import BASELINES, feedback_official_output, feedback_trace_first
 
 FeedbackFn = Callable[..., dict[str, Any]]
 
-CONDITIONS = ("A", "B", "C", "D")
+CONDITIONS = ("A", "B", "C", "D", "E")
 
 
 def _resolve(condition: str) -> FeedbackFn:
     condition = condition.upper()
     if condition in BASELINES:
         return BASELINES[condition]
+    if condition == "E":
+        from .anchored import build_feedback_for_condition  # noqa: PLC0415
+        return build_feedback_for_condition
     # C / D 属于 B 的实现，导入失败要明确报错而不是回退到 A/B
     from . import selective  # noqa: PLC0415
 

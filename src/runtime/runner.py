@@ -45,6 +45,12 @@ def _git_head() -> str:
         return "unknown"
 
 
+def _runtime_commit() -> str:
+    """Use an explicit immutable source identity for submitted HPC jobs."""
+    import os
+    return os.environ.get("TEAM_COMMIT_OVERRIDE") or _git_head()
+
+
 def _count_tokens(backend: Any, messages: list[dict[str, str]]) -> int:
     fn = getattr(backend, "count_tokens", None)
     if callable(fn):
@@ -74,13 +80,13 @@ def _feedback_config(
     course_sha = cfg.hashes.get("runtime_settings.json")
     if condition in {"A", "B"}:
         if method_config is not None:
-            raise ValueError("Method configuration applies to conditions C and D")
+            raise ValueError("Method configuration applies to conditions C, D and E")
         return settings, {"config_sha256": course_sha}
 
-    if condition not in {"C", "D"}:
+    if condition not in {"C", "D", "E"}:
         raise ValueError(f"Unknown condition: {condition}")
     if not isinstance(method_config, dict) or method_config.keys() != {"min_match_chars"}:
-        raise ValueError("C/D require a method configuration containing only min_match_chars")
+        raise ValueError("C/D/E require a method configuration containing only min_match_chars")
     threshold = method_config["min_match_chars"]
     if type(threshold) is not int or threshold < 1:
         raise ValueError("min_match_chars must be a positive integer")
@@ -152,7 +158,7 @@ def run_episode(
         "model": cfg.model,
         "backend": getattr(backend, "name", type(backend).__name__),
         "upstream_commit": cfg.code_commit,
-        "team_commit": _git_head(),
+        "team_commit": _runtime_commit(),
         "course_hashes": cfg.hashes,
         **feedback_config,
         "limits": {
@@ -449,7 +455,7 @@ def run_episode(
         **feedback_config,
         # C 的审计要求每份正式记录自带版本三元组，不只靠 manifest：
         # 代码提交与模型 revision 逐条核对，缺任一项即 FAIL。
-        "code_commit": _git_head(),
+        "code_commit": _runtime_commit(),
         "model_revision": cfg.model["revision"],
     }
     written_wall = time.time()
@@ -519,7 +525,7 @@ def _record_platform_error(
             "tasks": [task_id],
             "model": cfg.model,
             "upstream_commit": cfg.code_commit,
-            "team_commit": _git_head(),
+            "team_commit": _runtime_commit(),
             "course_hashes": cfg.hashes,
             **feedback_config,
             "aborted": True,
@@ -559,8 +565,8 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="跑一个 condition 下的若干 episode")
     ap.add_argument("--task", action="append", help="task_id，可重复；不给则按 --split 取全部")
     ap.add_argument("--split", default="DEV")
-    ap.add_argument("--condition", type=str.upper, choices=("A", "B", "C", "D"), default="A")
-    ap.add_argument("--method-config", type=Path, help="C/D method configuration JSON file")
+    ap.add_argument("--condition", type=str.upper, choices=("A", "B", "C", "D", "E"), default="A")
+    ap.add_argument("--method-config", type=Path, help="C/D/E method configuration JSON file")
     ap.add_argument("--model-dir", default=os.environ.get("MODEL_DIR", os.path.expanduser("~/models/Qwen3.5-4B")))
     ap.add_argument("--runs-root", default="runs/dev_baselines")
     ap.add_argument("--limit", type=int, default=0, help="只跑前 N 个任务（pilot 用）")

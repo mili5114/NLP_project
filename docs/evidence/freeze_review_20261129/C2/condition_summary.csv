@@ -1,0 +1,2 @@
+condition,N_expected,N_recorded,N_scored,missing_slots,success_count,success_rate,mean_input_tokens,mean_output_tokens,mean_model_calls,mean_wall_seconds,n_with_usage,n_with_output_usage,status,banner
+C,16,16,16,0,14,0.875,10318.0,731.125,6.4375,35.9463,16,16,COMPLETE,

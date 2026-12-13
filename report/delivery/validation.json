@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-30",
+  "poster_pages": 1,
+  "poster_dimensions": "A1 landscape, presentation choice pending course format",
+  "backup_pdf_pages": 3,
+  "visual_review": "all PDF pages rendered and inspected; poster overflow corrected",
+  "demo_browser": "Edge headless: 6 cases, previous/next, end boundary, desktop and 390px mobile, no page errors or horizontal overflow",
+  "category_metrics": "sum N=27 and success counts/weighted input means agree with condition summary",
+  "zip_hashes": "all 32 content files verified; no private reference file paths",
+  "no_new_gpu_inference": true
+}

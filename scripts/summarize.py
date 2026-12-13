@@ -42,7 +42,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--scored", required=True, help="scored JSONL from scripts/score.py")
     parser.add_argument("--audit", required=True, help="audit JSON from scripts/audit_results.py")
     parser.add_argument("--split", required=True, help="DEV, EVAL, or SYNTHETIC")
-    parser.add_argument("--conditions", nargs="+", required=True, choices=["A", "B", "C", "D"])
+    parser.add_argument("--conditions", nargs="+", required=True, choices=["A", "B", "C", "D", "E"])
     parser.add_argument("--out-dir", required=True)
     parser.add_argument("--allow-synthetic", action="store_true")
     parser.add_argument("--synthetic-tasks", default=None,
@@ -84,7 +84,7 @@ def main(argv: list[str] | None = None) -> int:
             audit_complete=complete, synthetic=synthetic,
         )
         paired: dict[str, dict] = {}
-        for base, target in (("C", "B"), ("C", "D")):
+        for base, target in (("C", "B"), ("C", "D"), ("E", "D")):
             if base in args.conditions and target in args.conditions:
                 paired[f"{base}_vs_{target}"] = paired_comparison(
                     rows, base=base, target=target, expected_tasks=expected_tasks,

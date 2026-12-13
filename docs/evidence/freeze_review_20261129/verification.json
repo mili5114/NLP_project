@@ -1,0 +1,36 @@
+{
+  "handoff_commit": "00f4182",
+  "runner_commit": "a02fdd9bd122238ad925e93c03135d3eaf9c26ba",
+  "issues": [],
+  "batches": {
+    "C1": {
+      "success": 14,
+      "n": 16,
+      "mean_input_tokens": 10405.5,
+      "feedbacks_reconstructed": 85
+    },
+    "C2": {
+      "success": 14,
+      "n": 16,
+      "mean_input_tokens": 10318.0,
+      "feedbacks_reconstructed": 83
+    },
+    "C3": {
+      "success": 14,
+      "n": 16,
+      "mean_input_tokens": 10318.0,
+      "feedbacks_reconstructed": 83
+    },
+    "D": {
+      "success": 14,
+      "n": 16,
+      "mean_input_tokens": 10574.875,
+      "feedbacks_reconstructed": 83
+    }
+  },
+  "feedbacks_reconstructed": 334,
+  "selected_candidate": "C2",
+  "c2_d_successes_identical": true,
+  "input_reduction_relative_to_D": 0.024291067270298727,
+  "scope": "DEV freeze verification only; remote environment and EVAL not executed"
+}

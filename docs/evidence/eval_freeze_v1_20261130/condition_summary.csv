@@ -1,0 +1,5 @@
+condition,N_expected,N_recorded,N_scored,missing_slots,success_count,success_rate,mean_input_tokens,mean_output_tokens,mean_model_calls,mean_wall_seconds,n_with_usage,n_with_output_usage,status,banner
+A,27,27,27,0,19,0.7037,12572.2222,823.4074,8.4444,39.9276,27,27,COMPLETE,
+B,27,27,27,0,22,0.8148,11153.8148,594.7037,6.5556,29.2514,27,27,COMPLETE,
+C,27,27,27,0,23,0.8519,10982.9259,591.8519,6.7407,28.4416,27,27,COMPLETE,
+D,27,27,27,0,24,0.8889,11120.7407,605.6667,6.7407,29.525,27,27,COMPLETE,

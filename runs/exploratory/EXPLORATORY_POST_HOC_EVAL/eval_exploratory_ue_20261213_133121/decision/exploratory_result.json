@@ -1,0 +1,13 @@
+{
+  "label": "EXPLORATORY_POST_HOC_EVAL",
+  "denominator_per_condition": 27,
+  "D_successes": 23,
+  "E_successes": 23,
+  "D_mean_input_tokens": 10474.0741,
+  "E_mean_input_tokens": 10363.1481,
+  "paired_outcomes_E_vs_D": {
+    "both_success": 23,
+    "both_fail": 4
+  },
+  "interpretation": "Exploratory follow-up on previously inspected tasks; not a fresh held-out test."
+}

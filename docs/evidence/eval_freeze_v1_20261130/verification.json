@@ -1,0 +1,102 @@
+{
+  "source_data_commit": "fa071d0",
+  "runtime_commit": "a02fdd9bd122238ad925e93c03135d3eaf9c26ba",
+  "counts": {
+    "A": 27,
+    "B": 27,
+    "C": 27,
+    "D": 27
+  },
+  "issues": [],
+  "reconstructed_feedbacks": {
+    "A": 193,
+    "B": 145,
+    "C": 140,
+    "D": 141
+  },
+  "terminations": {
+    "A": {
+      "answer": 20,
+      "no_answer_after_turns_exhausted": 5,
+      "final_answer_after_turns_exhausted": 1,
+      "final_answer_after_tool_budget_exhausted": 1
+    },
+    "B": {
+      "answer": 24,
+      "final_answer_after_turns_exhausted": 1,
+      "no_answer_after_turns_exhausted": 2
+    },
+    "C": {
+      "final_answer_after_turns_exhausted": 2,
+      "answer": 23,
+      "no_answer_after_turns_exhausted": 2
+    },
+    "D": {
+      "final_answer_after_turns_exhausted": 2,
+      "answer": 23,
+      "no_answer_after_turns_exhausted": 2
+    }
+  },
+  "final_only_count": 18,
+  "max_final_tokens": 128,
+  "final_tool_events": 0,
+  "max_wall_seconds": 93.246,
+  "tool_coverage": {
+    "convert_hex_to_ascii": 49,
+    "caesar_decode": 25,
+    "string_length": 26,
+    "reverse_string": 14,
+    "convert_currency": 46,
+    "calculate_tariff": 42,
+    "estimate_final_value": 49,
+    "calculator": 32,
+    "find_maximum": 8,
+    "find_flights": 108,
+    "book_hotel": 130,
+    "min": 6,
+    "budget_calculator": 61,
+    "view": 44,
+    "click_url": 222,
+    "go_to_previous_page": 27,
+    "minimum_value": 3,
+    "find_minimum": 3,
+    "sum": 12
+  },
+  "paired": {
+    "B": {
+      "outcomes": {
+        "C_only": 1,
+        "both_correct": 22,
+        "both_wrong": 4
+      },
+      "discordant_tasks": [
+        {
+          "task_id": "message_decoder/length_based_decoding_puzzle",
+          "C_success": true,
+          "target_success": false,
+          "C_input": 14883,
+          "target_input": 2405
+        }
+      ],
+      "C_input_reduction_relative_to_target": 0.015321115844769917
+    },
+    "D": {
+      "outcomes": {
+        "both_correct": 23,
+        "both_wrong": 3,
+        "D_only": 1
+      },
+      "discordant_tasks": [
+        {
+          "task_id": "travel_itinerary_planning/grand_tour_vacation",
+          "C_success": false,
+          "target_success": true,
+          "C_input": 13606,
+          "target_input": 16030
+        }
+      ],
+      "C_input_reduction_relative_to_target": 0.012392593085992165
+    }
+  },
+  "reference_text_published": false
+}

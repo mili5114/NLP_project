@@ -106,6 +106,22 @@ class EpisodeTest(unittest.TestCase):
         self.assertEqual(ep["tool_attempts_executed"], 1)
         self.assertEqual(ep["tool_attempts_blocked"], 0)
 
+    def test_e_condition_runs_with_distinct_config_identity(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="nlp-e-smoke-") as tmp:
+            backend = FakeBackend(replies=[action("print(find_flights('E', 'A', '2023-12-25'))"),
+                                           "Answer: 450"], stop_text=self.cfg.stop_text)
+            result = run_episode(
+                task_id=TASK, condition="E", cfg=self.cfg, backend=backend,
+                runs_root=tmp, split="DEV", method_config={"min_match_chars": 24},
+            )
+            episode = result["episode"]
+            self.assertEqual(episode["condition"], "E")
+            self.assertEqual(episode["model_calls"], 2)
+            self.assertEqual(episode["tool_attempts_executed"], 1)
+            turns_path = next(Path(tmp).rglob("turns.jsonl"))
+            turns = [json.loads(line) for line in turns_path.read_text(encoding="utf8").splitlines()]
+            self.assertEqual(turns[0]["feedback_metadata"]["selected_event_indices"], [1])
+
     def test_turn_budget_exhausted_then_final_answer(self) -> None:
         replies = [action("print('thinking')")] * self.cfg.limits.interaction_turns + ["Answer: 42"]
         result, _root, backend = self.run_episode(replies)
