@@ -1,0 +1,6 @@
+14508484|c-followup-ed-eval-ue-D|i64m1tga800ue|COMPLETED|00:14:07|8|64G|billing=8,cpu=8,gres/gpu:a800=1,gres/gpu=1,mem=64G,node=1||0:0|2026-12-13T14:18:59|2026-12-13T14:33:06
+14508484.batch|batch||COMPLETED|00:14:07|8||cpu=8,gres/gpu:a800=1,gres/gpu=1,mem=64G,node=1|5291540K|0:0|2026-12-13T14:18:59|2026-12-13T14:33:06
+14508484.extern|extern||COMPLETED|00:14:07|8||billing=8,cpu=8,gres/gpu:a800=1,gres/gpu=1,mem=64G,node=1|716K|0:0|2026-12-13T14:18:59|2026-12-13T14:33:06
+14508485|c-followup-ed-eval-ue-E|i64m1tga800ue|COMPLETED|00:12:55|8|64G|billing=8,cpu=8,gres/gpu:a800=1,gres/gpu=1,mem=64G,node=1||0:0|2026-12-13T14:34:00|2026-12-13T14:46:55
+14508485.batch|batch||COMPLETED|00:12:55|8||cpu=8,gres/gpu:a800=1,gres/gpu=1,mem=64G,node=1|1662424K|0:0|2026-12-13T14:34:00|2026-12-13T14:46:55
+14508485.extern|extern||COMPLETED|00:12:55|8||billing=8,cpu=8,gres/gpu:a800=1,gres/gpu=1,mem=64G,node=1|716K|0:0|2026-12-13T14:34:00|2026-12-13T14:46:55

@@ -1,0 +1,37 @@
+{
+  "job_records": [
+    {
+      "job_id": "14508484",
+      "job_name": "c-followup-ed-eval-ue-D",
+      "partition": "i64m1tga800ue",
+      "state": "COMPLETED",
+      "elapsed": "00:14:07",
+      "allocated_gpus": 1,
+      "gpu_hours": 0.23527777777777778,
+      "allocated_cpus": "8",
+      "requested_memory": "64G",
+      "max_rss": "",
+      "exit_code": "0:0",
+      "start": "2026-12-13T14:18:59",
+      "end": "2026-12-13T14:33:06"
+    },
+    {
+      "job_id": "14508485",
+      "job_name": "c-followup-ed-eval-ue-E",
+      "partition": "i64m1tga800ue",
+      "state": "COMPLETED",
+      "elapsed": "00:12:55",
+      "allocated_gpus": 1,
+      "gpu_hours": 0.2152777777777778,
+      "allocated_cpus": "8",
+      "requested_memory": "64G",
+      "max_rss": "",
+      "exit_code": "0:0",
+      "start": "2026-12-13T14:34:00",
+      "end": "2026-12-13T14:46:55"
+    }
+  ],
+  "job_count": 2,
+  "allocated_gpu_hours": 0.4505555555555556,
+  "note": "Allocated job GPU-hours from top-level sacct records; queue delay excluded. Failed/cancelled jobs remain listed."
+}

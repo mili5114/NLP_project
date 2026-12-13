@@ -198,3 +198,7 @@ Thumbs.db
 !/runs/eval/eval_freeze_v1_20261130_020552/EVAL/D/**/manifest.json
 !/runs/eval/eval_freeze_v1_20261130_020552/EVAL/D/**/turns.jsonl
 !/runs/eval/eval_freeze_v1_20261130_020552/jobs/*
+
+# Exploratory post-hoc EVAL evidence (separate from frozen 108 EVAL)
+!/runs/exploratory/
+!/runs/exploratory/**

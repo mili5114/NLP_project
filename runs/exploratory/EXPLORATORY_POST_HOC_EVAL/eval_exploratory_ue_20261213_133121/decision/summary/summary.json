@@ -1,0 +1,341 @@
+{
+  "N_recorded": 54,
+  "audit_errors": 0,
+  "audit_status": "PASS",
+  "audit_warnings": 0,
+  "banner": "",
+  "binding": {
+    "audit_complete": true,
+    "audit_fingerprint": "7805a1549cc1e5b6db556e417dcbb11619ff1ae428923cd8216ee7d336cc0315",
+    "complete": true,
+    "config_identity_match": true,
+    "fingerprint_match": true,
+    "problems": [],
+    "run_identity_match": true,
+    "scored_fingerprint": "7805a1549cc1e5b6db556e417dcbb11619ff1ae428923cd8216ee7d336cc0315",
+    "slot_match": true
+  },
+  "complete": true,
+  "condition_summary": [
+    {
+      "N_expected": 27,
+      "N_recorded": 27,
+      "N_scored": 27,
+      "banner": "",
+      "condition": "D",
+      "mean_input_tokens": 10474.0741,
+      "mean_model_calls": 6.4444,
+      "mean_output_tokens": 593.5185,
+      "mean_wall_seconds": 28.1508,
+      "missing_slots": 0,
+      "n_with_output_usage": 27,
+      "n_with_usage": 27,
+      "status": "COMPLETE",
+      "success_count": 23,
+      "success_rate": 0.8519
+    },
+    {
+      "N_expected": 27,
+      "N_recorded": 27,
+      "N_scored": 27,
+      "banner": "",
+      "condition": "E",
+      "mean_input_tokens": 10363.1481,
+      "mean_model_calls": 6.4074,
+      "mean_output_tokens": 601.8889,
+      "mean_wall_seconds": 27.8394,
+      "missing_slots": 0,
+      "n_with_output_usage": 27,
+      "n_with_usage": 27,
+      "status": "COMPLETE",
+      "success_count": 23,
+      "success_rate": 0.8519
+    }
+  ],
+  "conditions": [
+    "D",
+    "E"
+  ],
+  "expected_slot_count": 54,
+  "expected_tasks": [
+    "message_decoder/length_based_decoding_puzzle",
+    "message_decoder/shortest_caesar_decoded_message",
+    "trade_calculator/comparative_profit_analysis",
+    "trade_calculator/currency_fluctuation_hedging",
+    "trade_calculator/optimal_trade_route_multiple_commodities",
+    "trade_calculator/taxed_commodity_export",
+    "trade_calculator/variable_tariff_profit_maximization",
+    "travel_itinerary_planning/budget_trip_to_paris",
+    "travel_itinerary_planning/grand_tour_vacation",
+    "travel_itinerary_planning/last_minute_tokyo_trip",
+    "travel_itinerary_planning/leisure_and_business_combo",
+    "travel_itinerary_planning/leisure_multi_city_trip",
+    "travel_itinerary_planning/london_business_trip",
+    "travel_itinerary_planning/luxury_tokyo_trip",
+    "travel_itinerary_planning/new_york_holiday_season",
+    "travel_itinerary_planning/three_city_european_tour",
+    "web_browsing/email_of_henry_santiago",
+    "web_browsing/email_of_kimberly_dudley",
+    "web_browsing/email_of_meredith_barnes",
+    "web_browsing/expertise_of_henry_santiago",
+    "web_browsing/expertise_of_kimberly_dudley",
+    "web_browsing/expertise_of_meredith_barnes",
+    "web_browsing/price_of_legendary_crystal_ball",
+    "web_browsing/price_of_legendary_spellbook",
+    "web_browsing/total_price_of_selected_items_1",
+    "web_browsing/total_price_of_selected_items_2",
+    "web_browsing/total_price_of_selected_items_3"
+  ],
+  "note": "Token means sum all model calls per task first, then average over tasks. Missing usage is excluded, never filled with 0. Failures stay in the denominator.",
+  "paired": {
+    "E_vs_D": {
+      "banner": "",
+      "base": "E",
+      "counts": {
+        "base_only": 0,
+        "both_fail": 4,
+        "both_success": 23,
+        "missing_base": 0,
+        "missing_target": 0,
+        "target_only": 0
+      },
+      "interpretation": "E vs D holds the course protocol and Python-first ordering fixed; E shortens eligible duplicate return bodies while retaining call structure. This follow-up was designed after EVAL inspection, so later EVAL is exploratory.",
+      "rows": [
+        {
+          "base_success": true,
+          "input_tokens_delta": 0,
+          "outcome": "both_success",
+          "output_tokens_delta": 0,
+          "target_success": true,
+          "task_id": "message_decoder/length_based_decoding_puzzle"
+        },
+        {
+          "base_success": true,
+          "input_tokens_delta": 0,
+          "outcome": "both_success",
+          "output_tokens_delta": 0,
+          "target_success": true,
+          "task_id": "message_decoder/shortest_caesar_decoded_message"
+        },
+        {
+          "base_success": true,
+          "input_tokens_delta": 0,
+          "outcome": "both_success",
+          "output_tokens_delta": 0,
+          "target_success": true,
+          "task_id": "trade_calculator/comparative_profit_analysis"
+        },
+        {
+          "base_success": true,
+          "input_tokens_delta": 0,
+          "outcome": "both_success",
+          "output_tokens_delta": 0,
+          "target_success": true,
+          "task_id": "trade_calculator/currency_fluctuation_hedging"
+        },
+        {
+          "base_success": true,
+          "input_tokens_delta": 0,
+          "outcome": "both_success",
+          "output_tokens_delta": 0,
+          "target_success": true,
+          "task_id": "trade_calculator/optimal_trade_route_multiple_commodities"
+        },
+        {
+          "base_success": true,
+          "input_tokens_delta": 0,
+          "outcome": "both_success",
+          "output_tokens_delta": 0,
+          "target_success": true,
+          "task_id": "trade_calculator/taxed_commodity_export"
+        },
+        {
+          "base_success": false,
+          "input_tokens_delta": 0,
+          "outcome": "both_fail",
+          "output_tokens_delta": 0,
+          "target_success": false,
+          "task_id": "trade_calculator/variable_tariff_profit_maximization"
+        },
+        {
+          "base_success": true,
+          "input_tokens_delta": 115,
+          "outcome": "both_success",
+          "output_tokens_delta": -1,
+          "target_success": true,
+          "task_id": "travel_itinerary_planning/budget_trip_to_paris"
+        },
+        {
+          "base_success": true,
+          "input_tokens_delta": 359,
+          "outcome": "both_success",
+          "output_tokens_delta": -214,
+          "target_success": true,
+          "task_id": "travel_itinerary_planning/grand_tour_vacation"
+        },
+        {
+          "base_success": true,
+          "input_tokens_delta": 1703,
+          "outcome": "both_success",
+          "output_tokens_delta": 35,
+          "target_success": true,
+          "task_id": "travel_itinerary_planning/last_minute_tokyo_trip"
+        },
+        {
+          "base_success": true,
+          "input_tokens_delta": 148,
+          "outcome": "both_success",
+          "output_tokens_delta": 9,
+          "target_success": true,
+          "task_id": "travel_itinerary_planning/leisure_and_business_combo"
+        },
+        {
+          "base_success": true,
+          "input_tokens_delta": 180,
+          "outcome": "both_success",
+          "output_tokens_delta": -63,
+          "target_success": true,
+          "task_id": "travel_itinerary_planning/leisure_multi_city_trip"
+        },
+        {
+          "base_success": true,
+          "input_tokens_delta": 194,
+          "outcome": "both_success",
+          "output_tokens_delta": 8,
+          "target_success": true,
+          "task_id": "travel_itinerary_planning/london_business_trip"
+        },
+        {
+          "base_success": true,
+          "input_tokens_delta": 234,
+          "outcome": "both_success",
+          "output_tokens_delta": 0,
+          "target_success": true,
+          "task_id": "travel_itinerary_planning/luxury_tokyo_trip"
+        },
+        {
+          "base_success": true,
+          "input_tokens_delta": 62,
+          "outcome": "both_success",
+          "output_tokens_delta": 0,
+          "target_success": true,
+          "task_id": "travel_itinerary_planning/new_york_holiday_season"
+        },
+        {
+          "base_success": false,
+          "input_tokens_delta": 0,
+          "outcome": "both_fail",
+          "output_tokens_delta": 0,
+          "target_success": false,
+          "task_id": "travel_itinerary_planning/three_city_european_tour"
+        },
+        {
+          "base_success": true,
+          "input_tokens_delta": 0,
+          "outcome": "both_success",
+          "output_tokens_delta": 0,
+          "target_success": true,
+          "task_id": "web_browsing/email_of_henry_santiago"
+        },
+        {
+          "base_success": true,
+          "input_tokens_delta": 0,
+          "outcome": "both_success",
+          "output_tokens_delta": 0,
+          "target_success": true,
+          "task_id": "web_browsing/email_of_kimberly_dudley"
+        },
+        {
+          "base_success": true,
+          "input_tokens_delta": 0,
+          "outcome": "both_success",
+          "output_tokens_delta": 0,
+          "target_success": true,
+          "task_id": "web_browsing/email_of_meredith_barnes"
+        },
+        {
+          "base_success": true,
+          "input_tokens_delta": 0,
+          "outcome": "both_success",
+          "output_tokens_delta": 0,
+          "target_success": true,
+          "task_id": "web_browsing/expertise_of_henry_santiago"
+        },
+        {
+          "base_success": true,
+          "input_tokens_delta": 0,
+          "outcome": "both_success",
+          "output_tokens_delta": 0,
+          "target_success": true,
+          "task_id": "web_browsing/expertise_of_kimberly_dudley"
+        },
+        {
+          "base_success": true,
+          "input_tokens_delta": 0,
+          "outcome": "both_success",
+          "output_tokens_delta": 0,
+          "target_success": true,
+          "task_id": "web_browsing/expertise_of_meredith_barnes"
+        },
+        {
+          "base_success": true,
+          "input_tokens_delta": 0,
+          "outcome": "both_success",
+          "output_tokens_delta": 0,
+          "target_success": true,
+          "task_id": "web_browsing/price_of_legendary_crystal_ball"
+        },
+        {
+          "base_success": true,
+          "input_tokens_delta": 0,
+          "outcome": "both_success",
+          "output_tokens_delta": 0,
+          "target_success": true,
+          "task_id": "web_browsing/price_of_legendary_spellbook"
+        },
+        {
+          "base_success": false,
+          "input_tokens_delta": 0,
+          "outcome": "both_fail",
+          "output_tokens_delta": 0,
+          "target_success": false,
+          "task_id": "web_browsing/total_price_of_selected_items_1"
+        },
+        {
+          "base_success": true,
+          "input_tokens_delta": 0,
+          "outcome": "both_success",
+          "output_tokens_delta": 0,
+          "target_success": true,
+          "task_id": "web_browsing/total_price_of_selected_items_2"
+        },
+        {
+          "base_success": false,
+          "input_tokens_delta": 0,
+          "outcome": "both_fail",
+          "output_tokens_delta": 0,
+          "target_success": false,
+          "task_id": "web_browsing/total_price_of_selected_items_3"
+        }
+      ],
+      "status": "COMPLETE",
+      "target": "D"
+    }
+  },
+  "recorded_failures": [
+    {
+      "has_answer": false,
+      "slot": "web_browsing/total_price_of_selected_items_3|D",
+      "status": "no_answer",
+      "termination_reason": "no_answer_after_turns_exhausted"
+    },
+    {
+      "has_answer": false,
+      "slot": "web_browsing/total_price_of_selected_items_3|E",
+      "status": "no_answer",
+      "termination_reason": "no_answer_after_turns_exhausted"
+    }
+  ],
+  "split": "EVAL",
+  "synthetic": false
+}
