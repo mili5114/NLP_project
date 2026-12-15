@@ -1,9 +1,9 @@
 # Selective Tool Feedback for CodeAct
 ## A Frozen Evaluation of Redundancy Filtering
 
-AIAA4051 Project 14 | Team review copy | 30 November 2026
+AIAA4051 Project 14 | 15 2026
 
-Authors: Sibei Lyu / Zhuoer Xu / Qidan Zheng. Confirm student IDs before submission.
+Authors: Sibei Lyu / Zhuoer Xu / Qidan Zheng.
 
 ### Abstract
 
@@ -17,7 +17,7 @@ CodeAct represents actions as executable Python code and supports multi-turn rev
 
 ### 1.1 Contributions and evaluation logic
 
-We provide a local model runner with ordered tool-event records, a shared C/D feedback renderer, and a DEV-only threshold selection procedure. A separate offline toolchain validates task coverage, protocol/version identity and score-to-audit binding before producing results. The formal run contains every planned task, including wrong answers and no-answer episodes. Six contrasting trajectory cases support the behavioral analysis.
+We measure success and cumulative input tokens on the same tasks, including retries and failures.
 
 C versus B compares both presentation order and filtering. It cannot isolate deduplication. C versus D holds the renderer and budgets fixed while disabling only the filtering rule; this is the central ablation. A supplies the official-output baseline. We retain the DEV-selected C even though D later has higher EVAL success, avoiding post-EVAL strategy selection.
 
@@ -98,7 +98,7 @@ The acceptance gate checks 108 unique official slots, code/model/configuration i
 
 C has one more success than B with 1.53% fewer mean input tokens. Since their ordering and filtering both differ, this contrast cannot attribute the difference solely to deduplication. In the matched C/D ablation, C has one fewer success and only 1.24% fewer input tokens. D is the most accurate observed condition. We therefore report a small aggregate input-cost reduction accompanied by lower accuracy against the matched ablation.
 
-![Figure 1. Formal EVAL mean input/output token usage. Each denominator is 27; cost includes unsuccessful tasks.](figures/eval_freeze_v1/token_cost.png)
+![Held-out changes relative to each baseline. Only D to C isolates filtering.](overleaf/figures/feedback_comparisons.pdf)
 
 | Category (number of tasks) | A correct | B correct | C correct | D correct |
 |---|---:|---:|---:|---:|
@@ -123,9 +123,9 @@ We selected six explanatory cases after EVAL, including both discordant tasks, c
 | total_price_of_selected_items_1, vs D | Both no-answer; 13 calls each | 34180 / 34180 |
 | shortest_caesar_decoded_message, vs D | Both correct; 6 calls, no aligned feedback difference | 6949 / 6949 |
 
-#### 5.1 A compact feedback can accompany a worse result
+#### 5.1 When shorter feedback precedes a failure
 
-In grand_tour_vacation, turn 1 executes the same four find_flights calls in C/D. C removes trace event 4 because its return is visible in Python output; the visible feedback is 768 characters versus D's 992. This is a real filtering trigger with a real change in model input, rather than a hypothetical example.
+Both C and D average 6.74 calls. C uses fewer input tokens on eight tasks, more on one and the same on 18. The median change is zero. Only grand_tour_vacation changes correctness. Both agents begin with four identical flight queries. C drops the fourth trace event because Python prints its return, shortening feedback from 992 to 768 characters.
 
 The next hotel calls use different strings: C emits book_hotel("C", "high rating"), while D emits book_hotel("C", "high_rating"). Both trajectories subsequently retry hotel calls. Later, C's budget calculation uses hotel values 95/130/150/120, whereas D's earlier budget calls use 110/135/160/120. C ends incorrect and D correct. The records support behavioral and information-use differences, including invalid arguments and retries. They do not establish that necessary information was absent, or that filtering alone caused the final error.
 
@@ -159,9 +159,13 @@ The evidence is limited to one model, one seed and 27 fixed held-out tasks. Four
 
 Early DEV v4 and initial pre-freeze EVAL records remain diagnostic history, excluded from the final batch. The v4 runtime continued interaction after using the task-attempt budget; C's audit detected this, A repaired the transition, and a subsequent DEV batch was independently accepted before method freeze. Formal records are not repaired by deleting excess turns or subtracting tokens.
 
-#### 6.3 Conclusion and a small future experiment
+#### 6.3 Exploratory follow-up and conclusion
 
-Conservative redundancy filtering produces a small input-token reduction but does not improve success over its matched no-filter renderer here. Preserving the ablation and failed cases is central to that conclusion. A next experiment, on a new development split, would preserve a compact tool-name/argument label when suppressing duplicate return bodies, measuring association errors alongside trajectory tokens under the same budgets. This proposal has not been tested on the current EVAL.
+Could we preserve the link between each call and its result? After the frozen study, variant E retained call identifiers, arguments and status while marking duplicate returns. E and D solved the same 14 of 16 DEV tasks. Mean input fell from 8,887.75 to 8,798.9375 tokens. The 0.99927% saving missed the preset 1% threshold.
+
+We then revisited EVAL for exploratory analysis (jobs 14508484 and 14508485). E and a fresh D solved the same 23 tasks. All 2,995 tokens saved (1.059%) came from eight travel tasks, with 57% from one itinerary. Fresh D solved one fewer task than frozen D. These runs cannot replace the original comparison or reverse the DEV decision.
+
+On this split, C saved 1.24% of input tokens against D at the cost of one success. The unfiltered Python-first renderer solved the most tasks. A new split with more travel tasks could test whether savings persist across itineraries.
 
 <!-- PAGE -->
 ### References
@@ -176,21 +180,14 @@ Conservative redundancy filtering produces a small input-token reduction but doe
 
 [5] Xingyao Wang, Zihan Wang, Jiateng Liu, Yangyi Chen, Lifan Yuan, Hao Peng, and Heng Ji. MINT: Evaluating LLMs in Multi-turn Interaction with Tools and Language Feedback. ICLR 2024. arXiv:2309.10691v3. https://arxiv.org/abs/2309.10691
 
-### Artifact and evidence index
+### Individual contributions
 
-Repository: https://github.com/mili5114/NLP_project
+| Member | Individual contribution |
+|---|---|
+| Sibei Lyu (50026860) | Implemented the local Transformers backend, course-budget runner, tool observer and episode-recording pipeline; integrated official A/B feedback baselines; ran the A/B DEV baselines and documented environment/setup. |
+| Zhuoer Xu (50025098) | Designed and implemented the Python-first C/D feedback renderer and conservative duplicate-return filter; ran DEV threshold candidates and the matched D ablation; selected and froze C2 using the DEV-only rule. |
+| Qidan Zheng (50027125) | Built offline scoring, audit, aggregation and visualization tools; independently audited/scored the 108 formal evaluation episodes and analyzed paired/category results; prepared the poster/demo and integrated report. |
 
-Raw formal batch: runs/eval/eval_freeze_v1_20261130_020552/. Original data commit: fa071d0. Independent accepted evidence: docs/evidence/eval_freeze_v1_20261130/ (audit.json, summary.json, per_task.csv, category_summary.csv, paired tables, sources.json and verification.json).
-
-Method implementation: src/feedback/selective.py. Frozen handoff: configs/frozen/freeze_manifest.json and condition_config_shas.json. Offline scoring/audit: src/evaluation/ and scripts/score.py, audit_results.py, summarize.py. Public evidence contains score flags and reasons, not private reference-answer text.
-
-Six full paired excerpts and evidence paths: report/demo/case_analysis.md. Offline recorded replay: report/demo/index.html. Research-density 56×86 cm poster: report/poster/poster_research_56x86_v5.pdf (single portrait page; derived from the same frozen results). Individual contribution records are maintained separately; they should be finalized by their respective owners.
-
-### Team contribution summary
-
-Contributor A implements model/runtime integration, execution budgets, tool observation, records and A/B DEV baselines. Contributor B implements selective C/D rendering, runs DEV candidates and ablation, and prepares the freeze. Contributor C implements offline scoring/audit/aggregation, coordinates formal EVAL, independently analyzes paired results, and prepares the poster/demo and this integrated review copy. Integration does not transfer authorship of the underlying components.
-
-<!-- PAGE -->
 ### Appendix A. Reproduction identities and checks
 
 | Item | Fixed identity / location |
@@ -209,7 +206,13 @@ The A/B record hash identifies the course runtime settings; C/D record hashes co
 
 To reproduce offline results, run the commands in docs/C_EVAL_REVIEW_20261130.md from a checkout containing the data, with the private reference export available locally. First generate the derived local trajectory mapping and source hashes; then audit with the frozen code/model/per-condition hashes, score, bind/aggregate and reconstruct feedback. The mapping changes path resolution only. Compare tables to the committed public evidence.
 
-### Appendix B. Items to confirm before course submission
+### Artifact and evidence index
 
-Replace team identifiers with registered author names and student IDs. Verify that report/poster/demo formats satisfy the course announcement. Store original environment-build and GPU-verification logs and complete sacct resource exports, including development/validation costs. The integrated PDF contains six body pages; references and appendices follow separately. It is a team review copy, not evidence that the course submission has already occurred. Do not alter the DEV-selected strategy or run new EVAL-based tuning while finalizing presentation.
+Repository: https://github.com/mili5114/NLP_project
+
+Raw formal batch: runs/eval/eval_freeze_v1_20261130_020552/. Original data commit: fa071d0. Independent accepted evidence: docs/evidence/eval_freeze_v1_20261130/ (audit.json, summary.json, per_task.csv, category_summary.csv, paired tables, sources.json and verification.json).
+
+Method implementation: src/feedback/selective.py. Frozen handoff: configs/frozen/freeze_manifest.json and condition_config_shas.json. Offline scoring/audit: src/evaluation/ and scripts/score.py, audit_results.py, summarize.py. Public evidence contains score flags and reasons, not private reference-answer text.
+
+Paired examples and replay: report/demo/case_analysis.md and report/demo/index.html. Follow-up summaries: docs/evidence/followup_dev_20261210/ and report/overleaf/explore.csv.
 
