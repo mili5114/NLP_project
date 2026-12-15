@@ -1,0 +1,16 @@
+{
+  "commit": "ba9058d6edc5a9fca470c41b6ca57214a6390e14",
+  "split": "EVAL",
+  "conditions": [
+    "D",
+    "E"
+  ],
+  "exploratory_post_hoc": true,
+  "dev_gate_pass": false,
+  "dev_gate_decision": "STOP_OR_INCONCLUSIVE",
+  "dev_gate_sha256": "8d4773a1f90982372697b2d6b23c958c2d05ae4c8ace9656f0468955084fd3a4",
+  "gate_guard_bypassed_reason": "team decided post-hoc exploratory EVAL after inspecting DEV; gate remains FAILED, not modified",
+  "original_frozen_108_records_preserved": true,
+  "partition": "i64m1tga800ue",
+  "parallel_shadow_of": "eval_exploratory_20261212_101531 (u-line, jobs 14470627/14470628, left untouched)"
+}
